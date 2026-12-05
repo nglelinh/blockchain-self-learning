@@ -22,11 +22,7 @@
           <!-- Header Actions: Language Toggle and GitHub Link -->
           <div class="header-actions">
             <div class="language-toggle">
-              {% if page.lang == 'vi' %}
-                <a href="/blockchain-self-learning/contents/en/chapter00/" class="language-switch" title="Switch to English">Switch to English</a>
-              {% else %}
-                <a href="/blockchain-self-learning/contents/vi/chapter00/" class="language-switch" title="Switch to Vietnamese">Switch to Vietnamese</a>
-              {% endif %}
+              {% language_switch %}
             </div>
             {% include mezon-login.html %}
             <a class="github-logo__wrapper" target="_blank" href="https://github.com/nglelinh/blockchain-self-learning" title="Github">
