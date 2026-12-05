@@ -1,0 +1,4 @@
+# Cloudflare Pages static redirects (served by the CDN, no Pages Function runs).
+# Old GitHub Pages address https://nglelinh.github.io/blockchain-self-learning/ -> same page at the domain root.
+/blockchain-self-learning/*  /:splat  301
+/blockchain-self-learning  /  301
