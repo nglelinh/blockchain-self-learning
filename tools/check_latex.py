@@ -16,8 +16,11 @@ Codes
                  Almost always a non-raw Python string: "\\theta" -> TAB+"heta", "\\frac" -> FF+"rac".
   ERROR TEXOUT   a TeX command (\\mathbb, \\frac, \\sigma ...) in markdown text outside any math delimiters.
   ERROR LOSTBS   backslash lost before a TeX command inside math (imes, heta, rac{ ...).
+  ERROR SINGLE   $...$ math in markdown without the inline_math_escape plugin (kramdown turns _ * into <em>, drops \\ { |), or $...$ in HTML
+                 on a site whose MathJax config does not enable $...$. Use $$..$$ in markdown, \\(..\\) or $..$ (if enabled) in HTML.
   ERROR PIPE     '|' inside inline math on the first line of a markdown paragraph (or in a table cell):
                  kramdown turns that line into a TABLE and the math breaks. Use \\lvert x\\rvert / \\vert.
+  ERROR HTMLDBS  \\\\( \\\\) inside a raw HTML block (only markdown text is unescaped; HTML keeps both backslashes).
   ERROR DOLLAR   odd number of $$ in a file (an unclosed display/inline math swallows the following text).
   ERROR H-TAG    built page: HTML tag (td, em, strong, br ...) inside a math span (table hijack, markdown inside math).
   ERROR H-PROSE  built page: Vietnamese prose inside a math span (a span swallowed text between two formulas).
@@ -25,7 +28,6 @@ Codes
   ERROR H-RAW    built page: unrendered delimiter ($$, \\( \\) \\[ \\]) or a TeX command left outside math.
   ERROR H-CTRL / H-LOSTBS  same as CTRL / LOSTBS on the built page.
   WARN  HTMLDD   $$ used inside a raw HTML block (convention: single $...$ inside HTML blocks).
-  WARN  DOLLAR1  odd number of single $ in a paragraph (currency? unclosed math?).
   WARN  TABLEBAR table cell math uses \\| (kramdown turns it into a single bar, not a norm).
   WARN  H-LONG   built page: a math span longer than 1500 characters.
   WARN  PYSTR    non-raw python string containing \\t \\f \\b \\r \\a \\v followed by a TeX command name.
@@ -39,12 +41,13 @@ SKIP_DIRS = {'_site', '.git', 'node_modules', 'vendor', '.bundle', 'media', 'tes
 VI = re.compile(r'[àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]', re.I)
 CTRL = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f]|\r(?!\n)')
 CTRL_MATH = re.compile('[\x00-\x08\x09\x0b\x0c\x0e-\x1f]|\r')
-LOSTBS = re.compile(r'(?<![\\A-Za-z])(?:(?<=\n)(?:eq\b|abla|otin)|imes|heta|rac\{|egin\{|ext\{|ightarrow|eftarrow|ambda|nd\{align|approx\b)')
+LOSTBS = re.compile(r'(?<![\\A-Za-z])(?:(?<=\n)(?:eq\b|abla|otin)|imes|heta|rac\{|egin\{|ext\{|ightarrow|eftarrow|ambda)')
 LOSTNL = re.compile(r'\n[ \t]*(mid\b|angle|ight|vert|Vert|floor|ceil|ho\b|eq\b|abla|otin|eg\b)')
 LOSTNL_R = ('angle', 'ight', 'vert', 'Vert', 'floor', 'ceil', 'ho')
 TEXTLIKE = re.compile(r'\\(?:text|textbf|textit|textrm|mathrm|mbox|hbox|operatorname|mathit|mathbf|textsf)\s*\{')
 TEX_OUTSIDE = re.compile(r'\\(?:frac|dfrac|begin|end|mathbb|mathcal|mathbf|operatorname|left|right|sqrt|sum|int|prod|lim|cdot|times|infty|alpha|beta|gamma|zeta|sigma|theta|lambda|partial|nabla|vec|hat|overline)\b')
 HTMLTAG_IN_MATH = re.compile(r'</?(?:td|tr|th|table|tbody|thead|p|em|strong|br|a|li|ul|ol|div|span|i|b|code|h[1-6])\b[^>]*>', re.I)
+PYESC_N = re.compile(r'(?<!\\)(?:\\\\)*\\(n)(abla|eq\b|otin|eg\b|mid\b|exists)')
 PYESC = re.compile(r'(?<!\\)(?:\\\\)*\\([tfbrav])(heta|au|imes|ext|ilde|op\b|eta|ar\b|inom|egin|rac|orall|lat|ho\b|ight|angle|ef\b|arphi|ec\b|ee\b|arepsilon|artheta|arsigma|rightarrow|lambda|pprox|lpha|ngle|rg\b|lpha|nd)')
 
 class Out:
@@ -63,6 +66,7 @@ def blank_code(text):
     def blank(m): return re.sub(r'[^\n]', ' ', m.group(0))
     text = re.sub(r'^(```|~~~)[^\n]*\n.*?^\1[ \t]*$', blank, text, flags=re.S | re.M)
     text = re.sub(r'`[^`\n]*`', blank, text)
+    text = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', blank, text, flags=re.S | re.I)
     return text
 
 def math_spans(text, single=True):
@@ -123,6 +127,41 @@ def fix_ctrl(path, rel):
         out.append(raw[last:])
         open(path, 'w', encoding='utf8', newline='').write(''.join(out))
         print('FIXED-CTRL', rel, n, 'span(s)')
+
+def fix_display_blank(path, rel):
+    """Blank lines (or bare '>' lines) inside a $$ ... $$ display end the paragraph and break the math: drop them."""
+    try: raw = open(path, encoding='utf8', newline='').read()
+    except Exception: return
+    off, has_fm = split_front(raw)
+    if not has_fm: return
+    lines = raw.split('\n'); bl = blank_code(raw).split('\n'); start = raw.count('\n', 0, off)
+    strip = lambda l: re.sub(r'^([ \t]*>)+[ \t]?', '', l)
+    drop = set(); open_ln = None; i = start
+    while i < len(lines):
+        t = strip(bl[i])
+        if open_ln is not None and t.strip() == '':
+            # look ahead for the closing $$ before another blank line
+            j = i + 1
+            while j < len(lines) and j - i < 40 and strip(bl[j]).strip() != '' and strip(bl[j]).count('$$') % 2 == 0: j += 1
+            if j < len(lines) and j - i < 40 and strip(bl[j]).count('$$') % 2 == 1:
+                drop.add(i); i += 1; continue
+            open_ln = None
+        if t.count('$$') % 2: open_ln = i if open_ln is None else None
+        i += 1
+    if drop:
+        open(path, 'w', encoding='utf8', newline='').write('\n'.join(l for k, l in enumerate(lines) if k not in drop))
+        print('FIXED-DISPLAYBLANK %s %d line(s)' % (rel, len(drop)))
+
+def fix_lone_dollar(path, rel):
+    """A line that is only '$' (block math written with single dollars on their own lines) -> '$$'."""
+    try: raw = open(path, encoding='utf8', newline='').read()
+    except Exception: return
+    lines = raw.split('\n'); blanked = blank_code(raw).split('\n'); n = 0
+    for i, l in enumerate(lines):
+        if blanked[i].strip() == '$' and l.strip() == '$':
+            lines[i] = l.replace('$', '$$'); n += 1
+    if n and n % 2 == 0:
+        open(path, 'w', encoding='utf8', newline='').write('\n'.join(lines)); print('FIXED-LONEDOLLAR %s %d line(s)' % (rel, n))
 
 def fix_dollar(path, rel):
     """Lines like  '... $$x$ ...'  (closing $$ typed as $): turn the lone $ after an unclosed $$ into $$."""
@@ -209,7 +248,82 @@ def fix_delims(path, rel):
         open(path, 'w', encoding='utf8', newline='').write('\n'.join(res))
         print('FIXED-DELIMS', rel, n, 'place(s)')
 
-def scan_markdown(path, rel, out, has_plugin, fix):
+def repo_single_dollar(root):
+    """Does this repo's MathJax/KaTeX config enable $...$ ? (looks at _includes, _layouts, js config)."""
+    cands = []
+    for sub in ('_includes', '_layouts', os.path.join('public', 'js'), ''):
+        d = os.path.join(root, sub)
+        if os.path.isdir(d):
+            for f in os.listdir(d):
+                if f.endswith(('.html', '.js')) and ('config' in f.lower() or f.endswith('.html')):
+                    cands.append(os.path.join(d, f))
+    for fp in cands:
+        try: t = open(fp, encoding='utf8', errors='replace').read()
+        except Exception: continue
+        m = re.search(r'inlineMath\s*:\s*(\[\s*\[[^\]]*\]\s*(?:,\s*\[[^\]]*\]\s*)*\])', t)
+        if m and re.search(r"""\[\s*['"]\$['"]\s*,""", m.group(1)): return True
+        if re.search(r"""left\s*:\s*['"]\$['"]\s*,\s*right\s*:\s*['"]\$['"]\s*,\s*display\s*:\s*false""", t): return True
+    return False
+
+SINGLE_RE = re.compile(r'(?<![\\$\w])\$(?!\$)(?=[^\s$])((?:\\.|[^$\n\\])+?)(?:(?<![\s$])|(?<=vert ))\$(?!\$)')
+def looks_math(inner):
+    if inner.startswith('{') or re.match(r'^[\d.,\s]+$', inner) or len(inner) > 200: return False
+    t = re.sub(r'\\[A-Za-z]+', ' ', inner)
+    t = re.sub(r'\\(?:text|mathrm|mbox|operatorname)\s*\{[^}]*\}', ' ', inner)
+    t = re.sub(r'\\[A-Za-z]+', ' ', t)
+    if re.search(r'[A-Za-z]{4,}', t) and not re.search(r'[_^{}=<>\\]', inner): return False   # prose like "$20 million ... $"
+    return bool(re.search(r'[A-Za-z\\]', inner))
+
+_TAGS = r'(div|details|table|ul|ol|section|figure|blockquote|aside|nav|p|center|dl|form)'
+def html_line_set(masked):
+    """Indices of lines inside raw HTML blocks (not parsed by kramdown): block tag without markdown=."""
+    out = set(); stack = []
+    for i, m in enumerate(masked):
+        inside = bool(stack)
+        if not inside and re.match(r'^\s*<' + _TAGS + r'\b([^>]*)>', m, re.I) and 'markdown=' not in m.split('>')[0]: inside = True
+        if inside:
+            out.add(i)
+            for t in re.finditer(r'<(/?)' + _TAGS + r'\b[^>]*?(/?)>', m, re.I):
+                if t.group(3): continue
+                if t.group(1):
+                    if stack and stack[-1] == t.group(2).lower(): stack.pop()
+                else: stack.append(t.group(2).lower())
+    return out
+
+def unescape_legacy(math):
+    return math.replace('\\\\\\\\', '\\\\').replace("\\'", "'").replace('\\\\#', '\\#')
+
+def fix_single(path, rel, has_single, has_plugin):
+    """Markdown (no inline_math_escape plugin): $x$ -> $$x$$ (kramdown eats _ * \\ { | inside single $).
+    Raw HTML blocks: leave $x$ if the site enables it, else -> \\(x\\)."""
+    try: raw = open(path, encoding='utf8', newline='').read()
+    except Exception: return
+    off, has_fm = split_front(raw)
+    if not has_fm or '$' not in raw: return
+    lines = raw.split('\n'); masked = blank_code(raw).split('\n'); start = raw.count('\n', 0, off)
+    hl = html_line_set(masked); n = 0; in_disp = False
+    for i in range(start, len(lines)):
+        m = masked[i]; in_html = i in hl
+        if not in_html:
+            if in_disp:
+                if '$$' in m: in_disp = False
+                continue
+            if m.strip().startswith('$$') and m.count('$$') % 2 == 1: in_disp = True; continue
+        if '$' not in m: continue
+        if in_html and has_single: continue
+        if not in_html and has_plugin: continue
+        def rep(mt):
+            inner = mt.group(1)
+            if not looks_math(inner): return mt.group(0)
+            return ('\\(' + inner + '\\)') if in_html else ('$$' + unescape_legacy(inner) + '$$')
+        parts = re.split(r'(\$\$.*?\$\$|`[^`\n]*`)', lines[i])
+        new = ''.join(p if k % 2 else SINGLE_RE.sub(rep, p) for k, p in enumerate(parts))
+        if new != lines[i]: lines[i] = new; n += 1
+    if n:
+        open(path, 'w', encoding='utf8', newline='').write('\n'.join(lines))
+        print('FIXED-SINGLE', rel, n, 'line(s)')
+
+def scan_markdown(path, rel, out, has_plugin, fix, has_single=True):
     try: raw = open(path, encoding='utf8').read()
     except Exception: return
     off, has_fm = split_front(raw)
@@ -218,8 +332,13 @@ def scan_markdown(path, rel, out, has_plugin, fix):
     for m in CTRL.finditer(raw):
         out.add('ERROR', 'CTRL', rel, line_of(raw, m.start()), 'control character %r in file' % m.group(0)); break
     text = blank_code(raw)
+    rawlines = text.split('\n')   # keeps '>' markers (for first-line-of-paragraph logic)
+    # blockquote markers are blanked (same length) so '>$$ ...' and '> |x|' are analysed as ordinary text
+    text = re.sub(r'(?m)^([ \t]*>)+[ \t]?', lambda m: ' ' * len(m.group(0)), text)
+    text = re.sub(r'(?<![\\$])\\\\\$(?!\$)', '   ', text)   # \\$ in markdown -> \$ in HTML: a literal dollar
     lines = text.split('\n')
     start_line = raw.count('\n', 0, off)
+    prev_bq = False
     # display-block + html-block + paragraph tracking
     in_disp = False; html_stack = []; prev_blank = True; table_run = False
     fixes = []  # (lineno, new line)
@@ -231,20 +350,35 @@ def scan_markdown(path, rel, out, has_plugin, fix):
         if m: out.add('ERROR', 'CTRL', rel, line_of(text, a + 1 + m.start()), 'control char %r inside math (non-raw python string?): %s' % (m.group(0), inner[:50].replace('\n', ' ')))
         m = LOSTBS.search(inner) or LOSTNL.search(inner)
         if m: out.add('ERROR', 'LOSTBS', rel, line_of(text, a), 'lost backslash before %r in math: %s' % (m.group(0).strip(), inner[:50].replace('\n', ' ')))
+    hl = html_line_set(lines)
+    for ln in sorted(hl):
+        if ln < start_line or ln >= len(lines): continue
+        if re.search(r'(?<!\\)\\\\[()\[\]]', lines[ln]):
+            out.add('ERROR', 'HTMLDBS', rel, ln + 1, 'double backslash \\\\( in a raw HTML block is shown literally (HTML is not unescaped by kramdown); use \\( \\): ' + lines[ln].strip()[:60])
+    for (a, b, kind, inner) in spans_all:
+        if kind != 's' or a < off or not looks_math(inner): continue
+        ln = line_of(text, a) - 1
+        if ln in hl:
+            if not has_single:
+                out.add('ERROR', 'SINGLE', rel, ln + 1, "$...$ inside an HTML block is not rendered on this site (its MathJax config lacks $...$); use \\(..\\): $" + inner[:40] + '$')
+        elif not has_plugin:
+            out.add('ERROR', 'SINGLE', rel, ln + 1, "single-dollar math in markdown: kramdown eats _ * \\ { | inside it (or the site does not render $...$); use $$..$$: $" + inner[:40] + '$')
     body = text[off:]
     for ln2 in range(start_line, len(lines)):
         if '$$$' in lines[ln2]: out.add('ERROR', 'DOLLAR', rel, ln2 + 1, 'three $ in a row ($$$): ' + lines[ln2].strip()[:70])
+    for ln2 in range(start_line, len(lines)):
+        if lines[ln2].strip() == '$': out.add('ERROR', 'DOLLAR', rel, ln2 + 1, "line with a lone '$' (block math must use $$ on its own lines)")
+    # $$ must pair up inside one paragraph (kramdown math may span lines, but not a blank line)
     open_ln = None
     for ln2 in range(start_line, len(lines)):
-        l2 = lines[ln2]; c2 = l2.count('$$'); s2 = l2.strip()
-        if c2 % 2 == 0: continue
-        if s2 == '$$' or s2.startswith('$$') or s2.endswith('$$'):
-            if open_ln is None: open_ln = ln2
-            else: open_ln = None
-        else:
-            out.add('ERROR', 'DOLLAR', rel, ln2 + 1, 'stray $$ (odd count) in the middle of a line, e.g. $$x$ or a lost closing $$: ' + s2[:70])
+        l2 = lines[ln2]
+        if l2.strip() == '' and open_ln is not None:
+            out.add('ERROR', 'DOLLAR', rel, open_ln + 1, '$$ opened here is not closed before the paragraph ends (stray $$, $$x$ or lost closing $$): ' + lines[open_ln].strip()[:70])
+            open_ln = None; continue
+        if l2.count('$$') % 2:
+            open_ln = ln2 if open_ln is None else None
     if open_ln is not None:
-        out.add('ERROR', 'DOLLAR', rel, open_ln + 1, 'display math opened with $$ is never closed')
+        out.add('ERROR', 'DOLLAR', rel, open_ln + 1, '$$ opened here is never closed')
     line_starts = [0]
     for l in lines: line_starts.append(line_starts[-1] + len(l) + 1)
     para_first = True
@@ -252,8 +386,9 @@ def scan_markdown(path, rel, out, has_plugin, fix):
         line = lines[ln]; s = line.strip()
         pos0 = line_starts[ln]
         if s == '':
-            prev_blank = True; table_run = False; continue
-        is_first = prev_blank or bool(re.match(r'^\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s', line)) or s.startswith('>'); prev_blank = False
+            prev_blank = True; table_run = False; prev_bq = False; continue
+        in_bq = rawlines[ln].lstrip().startswith('>')
+        is_first = prev_blank or bool(re.match(r'^\s*(?:[-*+]|\d+[.)])\s', line)) or (in_bq and not prev_bq); prev_blank = False; prev_bq = in_bq
         # inside raw html block
         if html_stack:
             if '$$' in line: out.add('WARN', 'HTMLDD', rel, ln + 1, '$$ inside a raw HTML block (use single $...$): ' + s[:60])
@@ -316,26 +451,29 @@ def scan_markdown(path, rel, out, has_plugin, fix):
             if masked[k] != '\n': masked[k] = ' '
     masked = ''.join(masked)
     mline = masked.split('\n')
+    env_open = None
     for ln3 in range(start_line, len(lines)):
         l3 = mline[ln3]
+        # bare \begin{align}..\end{align} is valid MathJax (processEnvironments); the built-page check catches real breakage
+        me = re.search(r'\\begin\{([a-zA-Z*]+)\}', l3)
+        if env_open is None and me: env_open = me.group(1)
+        in_env = env_open is not None
+        if env_open is not None and re.search(r'\\end\{' + re.escape(env_open) + r'\}', l3): env_open = None
+        if in_env: continue
+        if ln3 in hl: continue   # raw HTML block: \\( \\) and $..$ are handled by MathJax directly
         if '\\' not in l3 or re.match(r'^\s*<', l3): continue
         l3 = re.sub(r'<[^>]*>', ' ', l3)
         m3 = TEX_OUTSIDE.search(l3)
         if m3: out.add('ERROR', 'TEXOUT', rel, ln3 + 1, 'TeX command %r outside any $$..$$ (lost delimiters?): %s' % (m3.group(0), l3.strip()[max(0, m3.start() - 30):m3.start() + 40]))
-    # odd single $ per paragraph (warn)
-    for para in re.split(r'\n\s*\n', body):
-        if '$' not in para: continue
-        t = re.sub(r'\$\$.*?\$\$', '', para, flags=re.S)
-        t = t.replace('\\$', '')
-        if t.count('$') % 2 and '$$' not in t:
-            out.add('WARN', 'DOLLAR1', rel, line_of(text, off + body.find(para[:30])) if para[:30] in body else 1, 'odd number of single $ in paragraph: ' + para.strip()[:50].replace('\n', ' '))
     if fix and fixes:
         L = raw.split('\n')
         for (ln, a, b, k, inner) in sorted(fixes, key=lambda x: (x[0], -x[1])):
             seg = L[ln][a:b]
             if k == 'tbl': seg = seg.replace('\\|', '\\vert ')
-            new = re.sub(r'(?<!\\)\|\|', lambda m: '\\Vert ', seg)
-            new = re.sub(r'(?<!\\)\|', lambda m: '\\vert ', new)
+            new = re.sub(r'(?<!\\)\|\|(?=[A-Za-z])', lambda m: '\\Vert ', seg)
+            new = re.sub(r'(?<!\\)\|\|', lambda m: '\\Vert', new)
+            new = re.sub(r'(?<!\\)\|(?=[A-Za-z])', lambda m: '\\vert ', new)
+            new = re.sub(r'(?<!\\)\|', lambda m: '\\vert', new)
             L[ln] = L[ln][:a] + new + L[ln][b:]
         open(path, 'w', encoding='utf8').write('\n'.join(L))
         print('FIXED', rel, len(fixes), 'span(s)')
@@ -350,7 +488,7 @@ def scan_py(path, rel, out):
             m = re.match(r'^([a-zA-Z]*)(\'\'\'|"""|\'|")', t)
             if not m or 'r' in m.group(1).lower(): continue
             body = t[len(m.group(0)):]
-            mm = PYESC.search(body)
+            mm = PYESC.search(body) or (PYESC_N.search(body) if '$' in body else None)
             if mm: out.add('WARN', 'PYSTR', rel, tok.start[0], 'non-raw string has \\%s%s... (use r"..." or double the backslash)' % (mm.group(1), mm.group(2)))
     except Exception: pass
 
@@ -383,6 +521,7 @@ def scan_html(path, rel, out, site_dir='.'):
     if '$' not in raw and '\\(' not in raw and '\\[' not in raw: 
         for m in CTRL.finditer(raw): out.add('ERROR', 'H-CTRL', rel, line_of(raw, m.start()), 'control char %r' % m.group(0)); break
         return
+    if re.search(r'mathjax/2\.|TeX-AMS|MathJax\.Hub|jupyter', raw, re.I): return   # self-contained export with its own MathJax 2 config
     single = single_dollar_enabled(raw, site_dir)
     text = strip_html(re.sub(r'<head\b.*?</head>', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), raw, flags=re.S | re.I))
     i = 0; n = len(text); spans = []; rest = []; last = 0
@@ -436,11 +575,13 @@ def scan_html(path, rel, out, site_dir='.'):
             while k < len(t) and depth:
                 depth += (t[k] == '{') - (t[k] == '}'); k += 1
             t = t[:mt.start()] + ' ' + t[k:]
-        if VI.search(t): add('ERROR', 'H-PROSE', a, 'Vietnamese text inside math (outside \\text): %s' % sn)
+        if len({w for w in re.findall(r'[^\s\\{}$^_=+()\[\],.;:|]+', t) if VI.search(w)}) >= 3: add('ERROR', 'H-PROSE', a, 'Vietnamese text inside math (outside \\text): %s' % sn)
         if LOSTBS.search(inner) or LOSTNL.search(inner): add('ERROR', 'H-LOSTBS', a, 'lost backslash in math: %s' % sn)
         if len(inner) > 1500: add('WARN', 'H-LONG', a, 'math span of %d chars' % len(inner))
     # unrendered delimiters / TeX outside math
     plain = re.sub(r'<[^>]+>', ' ', outside)
+    # bare \begin{env}..\end{env} is rendered by MathJax (processEnvironments)
+    plain = re.sub(r'\\begin\{([a-zA-Z*]+)\}.*?\\end\{\1\}', ' ', plain, flags=re.S)
     if not single and 'tex-chtml' in raw or (not single and 'katex' in raw.lower()):
         m = re.search(r'(?<![\\$\w])\$(?=[^\s$])[^$\n]{1,200}?(?<=[^\s\\])\$(?![\w$])', plain)
         if m and re.search(r'\\[A-Za-z]+|[_^{]', m.group(0)):
@@ -467,17 +608,29 @@ def main():
     a = ap.parse_args()
     root = os.path.abspath(a.root); out = Out(a.quiet, a.max)
     has_plugin = os.path.exists(os.path.join(root, '_plugins', 'inline_math_escape.rb'))
+    has_single = repo_single_dollar(root)
+    # Paths (relative prefixes) that are not Jekyll pages, e.g. Obsidian slides where $..$ is correct.
+    # One per line in <root>/.latexcheckignore ('#' comments allowed).
+    ignore = []
+    ip = os.path.join(root, '.latexcheckignore')
+    if os.path.exists(ip):
+        ignore = [l.strip().rstrip('/') for l in open(ip, encoding='utf-8') if l.strip() and not l.startswith('#')]
     if not a.no_src:
         for dp, dn, fn in os.walk(root):
-            dn[:] = [d for d in dn if d not in SKIP_DIRS and not d.startswith('.')]
+            dn[:] = [d for d in dn if d not in SKIP_DIRS and not d.startswith('.')
+                     and os.path.relpath(os.path.join(dp, d), root) not in ignore]
             for f in fn:
                 p = os.path.join(dp, f); rel = os.path.relpath(p, root)
+                if any(rel == i or rel.startswith(i + '/') for i in ignore): continue
                 if f.endswith(('.md', '.markdown')):
                     if a.fix:
                         fix_ctrl(p, rel)
                         fix_delims(p, rel)
+                        fix_single(p, rel, has_single, has_plugin)
+                        fix_lone_dollar(p, rel)
+                        fix_display_blank(p, rel)
                         for _ in range(4): fix_dollar(p, rel)
-                    scan_markdown(p, rel, out, has_plugin, a.fix)
+                    scan_markdown(p, rel, out, has_plugin, a.fix, has_single)
                 elif a.py and f.endswith('.py'): scan_py(p, rel, out)
         if a.py:
             for sub in ('manim', 'src', 'scripts', 'tools'):
@@ -488,7 +641,8 @@ def main():
     if a.site:
         sd = os.path.join(root, a.site) if not os.path.isabs(a.site) else a.site
         for dp, dn, fn in os.walk(sd):
-            dn[:] = [d for d in dn if d not in ('node_modules', '.git')]
+            dn[:] = [d for d in dn if d not in ('node_modules', '.git')
+                     and os.path.relpath(os.path.join(dp, d), sd) not in ignore]
             for f in fn:
                 if f.endswith('.html'): scan_html(os.path.join(dp, f), os.path.relpath(os.path.join(dp, f), sd), out, sd)
     print('SUMMARY errors=%d warnings=%d %s' % (out.err, out.warn, ' '.join('%s:%s=%d' % (l[0], c, n) for (l, c), n in sorted(out.codes.items()) for l in [(l, c)]) if False else ' '.join('%s=%d' % (c, n) for (l, c), n in sorted(out.codes.items()))))
