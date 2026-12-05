@@ -61,16 +61,16 @@ Bài toán được **Leslie Lamport, Robert Shostak và Marshall Pease** hình 
 > Một nhóm tướng lĩnh Byzantine bao vây một thành phố và phải thống nhất quyết định tấn công hay rút lui. Họ liên lạc với nhau thông qua các sứ giả. Một số tướng có thể là kẻ phản bội và gửi những thông điệp mâu thuẫn nhau. Làm thế nào để các tướng trung thành vẫn đạt được cùng một quyết định?
 
 **Phát biểu hình thức**:
-- Gồm \( n \) tiến trình (các vị tướng).
-- Tối đa \( f \) tiến trình có thể là Byzantine (kẻ phản bội).
+- Gồm $$ n $$ tiến trình (các vị tướng).
+- Tối đa $$ f $$ tiến trình có thể là Byzantine (kẻ phản bội).
 - Mỗi tiến trình có một giá trị đầu vào.
 - Mục tiêu: mọi tiến trình trung thực đều thống nhất trên cùng một giá trị đầu ra.
 
 **Điều kiện cần**: Bài toán chỉ có lời giải khi:
 
-\[
+$$
 n \geq 3f + 1
-\]
+$$
 
 Nói cách khác, mạng lưới cần ít nhất 2/3 số nút trung thực.
 
@@ -235,9 +235,9 @@ New primary = Node 1 (round-robin)
 
 ### 2.4. Giao nhau của các tập quorum — Nguyên lý cốt lõi
 
-**Vì sao cần \( 2f + 1 \) phiếu thay vì đa số quá bán thông thường?**
+**Vì sao cần $$ 2f + 1 $$ phiếu thay vì đa số quá bán thông thường?**
 
-**Tính chất cốt lõi**: Hai tập quorum bất kỳ luôn giao nhau tại ít nhất \( f + 1 \) nút.
+**Tính chất cốt lõi**: Hai tập quorum bất kỳ luôn giao nhau tại ít nhất $$ f + 1 $$ nút.
 
 ```
 Total nodes: n = 3f + 1 = 10 (f = 3)
@@ -271,7 +271,7 @@ Tính chất toán học này đảm bảo **tính an toàn (safety)** — khôn
 ### 3.1. Thuật toán PBFT — Chi tiết giao thức
 
 **Mô hình hệ thống**:
-- Gồm \( n = 3f + 1 \) bản sao (replica).
+- Gồm $$ n = 3f + 1 $$ bản sao (replica).
 - Mạng bất đồng bộ nhưng thông điệp cuối cùng sẽ được truyền tới đích (eventual delivery).
 - Máy khách (client) gửi yêu cầu tới nút chính (primary).
 - Nút chính phát tán yêu cầu tới tất cả các bản sao còn lại.
@@ -360,17 +360,17 @@ replica.enter_prepared_state(sequence):
 
 Một bản sao chuyển sang trạng thái "prepared" khi thu thập đủ:
 - 1 thông điệp PRE-PREPARE hợp lệ từ nút chính.
-- \( 2f \) thông điệp PREPARE khớp nhau từ các bản sao khác nhau.
+- $$ 2f $$ thông điệp PREPARE khớp nhau từ các bản sao khác nhau.
 
 **Chứng chỉ đã cam kết (Committed Certificate)**:
 
 Một bản sao chuyển sang trạng thái "committed" khi có:
 - Chứng chỉ Prepared, cộng thêm
-- \( 2f + 1 \) thông điệp COMMIT khớp nhau.
+- $$ 2f + 1 $$ thông điệp COMMIT khớp nhau.
 
 **Các đảm bảo đúng đắn**:
 
-- **Tính an toàn (Safety)**: Nếu một bản sao trung thực cam kết thao tác ở số thứ tự \( n \), không có bản sao trung thực nào khác cam kết một thao tác khác ở cùng số thứ tự \( n \).
+- **Tính an toàn (Safety)**: Nếu một bản sao trung thực cam kết thao tác ở số thứ tự $$ n $$, không có bản sao trung thực nào khác cam kết một thao tác khác ở cùng số thứ tự $$ n $$.
 - **Tính sống (Liveness)**: Mọi yêu cầu hợp lệ từ máy khách trung thực cuối cùng đều được thực thi.
 
 ### 3.2. Đồng thuận Tendermint
@@ -538,7 +538,7 @@ Tendermint hỗ trợ truy vết phân nhánh (fork accountability): nếu từ 
 
 ### 3.3. HotStuff — Độ phức tạp truyền thông tuyến tính
 
-**HotStuff** (2018, VMware Research) đơn giản hóa BFT và giảm độ phức tạp thông điệp xuống tuyến tính \( O(n) \) thay vì \( O(n^2) \).
+**HotStuff** (2018, VMware Research) đơn giản hóa BFT và giảm độ phức tạp thông điệp xuống tuyến tính $$ O(n) $$ thay vì $$ O(n^2) $$.
 
 **Điểm cốt lõi — Quy tắc cam kết chuỗi 3 khối (Three-Chain Commit Rule)**:
 
@@ -694,9 +694,9 @@ class HotStuffConsensus:
 
 | Giao thức | Số thông điệp cho mỗi quyết định |
 |----------|----------------------------------|
-| PBFT | \( O(n^2) \) — trao đổi toàn bộ (all-to-all) |
-| Tendermint | \( O(n^2) \) — trao đổi toàn bộ (all-to-all) |
-| HotStuff | \( O(n) \) — gom qua nút dẫn đầu (all-to-leader) |
+| PBFT | $$ O(n^2) $$ — trao đổi toàn bộ (all-to-all) |
+| Tendermint | $$ O(n^2) $$ — trao đổi toàn bộ (all-to-all) |
+| HotStuff | $$ O(n) $$ — gom qua nút dẫn đầu (all-to-leader) |
 
 Nhờ gom phiếu qua nút dẫn đầu, HotStuff giảm đáng kể yêu cầu về băng thông mạng.
 
@@ -712,7 +712,7 @@ Trong một hệ thống bất đồng bộ có dù chỉ một tiến trình g�
 
 **Phát biểu hình thức**:
 
-- Hệ thống: \( n \) tiến trình, tối đa \( f = 1 \) tiến trình có thể gặp sự cố.
+- Hệ thống: $$ n $$ tiến trình, tối đa $$ f = 1 $$ tiến trình có thể gặp sự cố.
 - Mạng: Bất đồng bộ (không có cận trên cho độ trễ truyền tin).
 - Yêu cầu kết thúc (Termination): Mọi tiến trình đúng cuối cùng phải đưa ra quyết định.
 
@@ -722,8 +722,8 @@ Trong một hệ thống bất đồng bộ có dù chỉ một tiến trình g�
 
 **Phác thảo chứng minh**:
 
-1. Giả sử tồn tại thuật toán \( A \) thỏa mãn cả tính an toàn và tính kết thúc.
-2. Xét cấu hình ban đầu \( C_0 \) khi các tiến trình chưa đưa ra quyết định.
+1. Giả sử tồn tại thuật toán $$ A $$ thỏa mãn cả tính an toàn và tính kết thúc.
+2. Xét cấu hình ban đầu $$ C_0 $$ khi các tiến trình chưa đưa ra quyết định.
 3. Xét hai giá trị quyết định có thể là 0 và 1.
 4. Phải tồn tại một cấu hình "lưỡng trị" (bivalent), từ đó cả hai kết quả đều có thể xảy ra.
 5. Chứng minh rằng mọi cấu hình lưỡng trị đều có một cấu hình kế tiếp cũng lưỡng trị.
@@ -739,14 +739,14 @@ Các giao thức BFT vượt qua giới hạn FLP bằng một hoặc kết hợ
 ### 4.2. Chứng minh tính giao nhau của quorum
 
 <div class="textbook-theorem" markdown="1">
-**Định lý**: Với \( n = 3f + 1 \) nút và kích thước quorum \( Q = 2f + 1 \), hai tập quorum bất kỳ luôn giao nhau tại ít nhất \( f + 1 \) nút.
+**Định lý**: Với $$ n = 3f + 1 $$ nút và kích thước quorum $$ Q = 2f + 1 $$, hai tập quorum bất kỳ luôn giao nhau tại ít nhất $$ f + 1 $$ nút.
 </div>
 
 **Chứng minh**:
 
-Gọi \( Q_1, Q_2 \) là hai tập quorum bất kỳ.
+Gọi $$ Q_1, Q_2 $$ là hai tập quorum bất kỳ.
 
-\[
+$$
 \begin{align}
 |Q_1 \cap Q_2| &= |Q_1| + |Q_2| - |Q_1 \cup Q_2| \\
 &\geq |Q_1| + |Q_2| - n \\
@@ -754,21 +754,21 @@ Gọi \( Q_1, Q_2 \) là hai tập quorum bất kỳ.
 &= 4f + 2 - 3f - 1 \\
 &= f + 1
 \end{align}
-\]
+$$
 
-Vì có tối đa \( f \) nút Byzantine:
+Vì có tối đa $$ f $$ nút Byzantine:
 
-\[
+$$
 \text{Honest nodes in intersection} \geq (f + 1) - f = 1
-\]
+$$
 
 Như vậy, phần giao luôn chứa ít nhất một nút trung thực.
 
 **Hệ quả về tính an toàn**:
 
 Không thể tồn tại hai lần cam kết mâu thuẫn:
-- Quorum \( Q_1 \) cam kết giá trị \( v_1 \).
-- Quorum \( Q_2 \) cam kết giá trị \( v_2 \neq v_1 \).
+- Quorum $$ Q_1 $$ cam kết giá trị $$ v_1 $$.
+- Quorum $$ Q_2 $$ cam kết giá trị $$ v_2 \neq v_1 $$.
 
 Điều này dẫn đến mâu thuẫn vì nút trung thực nằm trong phần giao không thể bỏ phiếu cho cả hai giá trị khác nhau.
 
@@ -779,86 +779,88 @@ Không thể tồn tại hai lần cam kết mâu thuẫn:
 | Pha | Thông điệp | Tổng số |
 |-------|----------|-------|
 | REQUEST | 1 (client → primary) | 1 |
-| PRE-PREPARE | 1 (primary → \( n-1 \)) | \( n-1 \) |
-| PREPARE | \( n \times (n-1) \) | \( n(n-1) \) |
-| COMMIT | \( n \times (n-1) \) | \( n(n-1) \) |
-| REPLY | \( n \) (replicas → client) | \( n \) |
+| PRE-PREPARE | 1 (primary → $$ n-1 $$) | $$ n-1 $$ |
+| PREPARE | $$ n \times (n-1) $$ | $$ n(n-1) $$ |
+| COMMIT | $$ n \times (n-1) $$ | $$ n(n-1) $$ |
+| REPLY | $$ n $$ (replicas → client) | $$ n $$ |
 
-**Tổng cộng**: \( O(n^2) \) thông điệp.
+**Tổng cộng**: $$ O(n^2) $$ thông điệp.
 
 **Độ phức tạp tính toán**:
 
 Mỗi thông điệp cần được xác minh chữ ký số:
-- Xác minh một chữ ký số: \( O(1) \) trên mỗi thông điệp.
-- Tổng số lượt xác minh: \( O(n^2) \).
+- Xác minh một chữ ký số: $$ O(1) $$ trên mỗi thông điệp.
+- Tổng số lượt xác minh: $$ O(n^2) $$.
 
 **Độ trễ**:
 
-Giả sử độ trễ truyền mạng một chiều là \( \delta \):
+Giả sử độ trễ truyền mạng một chiều là $$ \delta $$:
 
-\[
+$$
 \text{Latency} = 4\delta + \text{processing time}
-\]
+$$
 
-- PRE-PREPARE: \( \delta \)
-- PREPARE: \( \delta \)
-- COMMIT: \( \delta \)
-- REPLY: \( \delta \)
+- PRE-PREPARE: $$ \delta $$
+- PREPARE: $$ \delta $$
+- COMMIT: $$ \delta $$
+- REPLY: $$ \delta $$
 
 **Thông lượng**:
 
 Khi áp dụng kỹ thuật đường ống (pipelining):
 
-\[
+$$
 \text{Throughput} \approx \frac{1}{\text{processing time per request}}
-\]
+$$
 
 Trên phần cứng hiện đại, PBFT có thể xử lý khoảng 10.000 yêu cầu mỗi giây.
 
 ### 4.4. Phân tích tính an toàn của Tendermint
 
-**Tính chất an toàn**: Nếu tập validator có tổng quyền biểu quyết là \( V \) và nhóm validator Byzantine nắm giữ quyền biểu quyết \( B < V/3 \), tính an toàn được đảm bảo.
+**Tính chất an toàn**: Nếu tập validator có tổng quyền biểu quyết là $$ V $$ và nhóm validator Byzantine nắm giữ quyền biểu quyết $$ B < V/3 $$, tính an toàn được đảm bảo.
 
 **Phác thảo chứng minh**:
 
-Giả sử có hai khối mâu thuẫn cùng được cam kết tại chiều cao \( h \):
-- Khối \( b_1 \) được cam kết với hơn \( 2V/3 \) quyền biểu quyết.
-- Khối \( b_2 \neq b_1 \) được cam kết với hơn \( 2V/3 \) quyền biểu quyết.
+Giả sử có hai khối mâu thuẫn cùng được cam kết tại chiều cao $$ h $$:
+- Khối $$ b_1 $$ được cam kết với hơn $$ 2V/3 $$ quyền biểu quyết.
+- Khối $$ b_2 \neq b_1 $$ được cam kết với hơn $$ 2V/3 $$ quyền biểu quyết.
 
-Phần giao của hai tập quorum có tổng quyền biểu quyết lớn hơn \( V/3 \).
+Phần giao của hai tập quorum có tổng quyền biểu quyết lớn hơn $$ V/3 $$.
 
-Vì \( B < V/3 \), tổng quyền biểu quyết trung thực trong phần giao là:
-\[
+Vì $$ B < V/3 $$, tổng quyền biểu quyết trung thực trong phần giao là:
+
+$$
 \text{Honest in intersection} > \frac{V}{3} - B > 0
-\]
+$$
 
 Điều đó có nghĩa ít nhất một validator trung thực đã bỏ phiếu cho cả hai khối, điều không thể xảy ra nhờ cơ chế khóa. Từ mâu thuẫn này suy ra tính an toàn được bảo toàn.
 
 ### 4.5. Chứng minh độ phức tạp tuyến tính của HotStuff
 
 <div class="textbook-theorem" markdown="1">
-**Định lý**: HotStuff đạt độ phức tạp thông điệp \( O(n) \) cho mỗi view.
+**Định lý**: HotStuff đạt độ phức tạp thông điệp $$ O(n) $$ cho mỗi view.
 </div>
 
 **Chứng minh**:
 
 Trong mỗi view:
-- Nút dẫn đầu phát tán đề xuất: \( n-1 \) thông điệp.
-- Các bản sao gửi phiếu bầu về nút dẫn đầu: \( n-1 \) thông điệp.
-- Nút dẫn đầu phát tán chứng chỉ quorum (QC): \( n-1 \) thông điệp.
+- Nút dẫn đầu phát tán đề xuất: $$ n-1 $$ thông điệp.
+- Các bản sao gửi phiếu bầu về nút dẫn đầu: $$ n-1 $$ thông điệp.
+- Nút dẫn đầu phát tán chứng chỉ quorum (QC): $$ n-1 $$ thông điệp.
 
-**Tổng cộng**: \( 3(n-1) = O(n) \).
+**Tổng cộng**: $$ 3(n-1) = O(n) $$.
 
 **So sánh**:
-- PBFT: Truyền tin toàn bộ → \( n(n-1) = O(n^2) \).
-- HotStuff: Truyền tin qua nút dẫn đầu → \( 3(n-1) = O(n) \).
+- PBFT: Truyền tin toàn bộ → $$ n(n-1) = O(n^2) $$.
+- HotStuff: Truyền tin qua nút dẫn đầu → $$ 3(n-1) = O(n) $$.
 
 **Tỷ lệ giảm băng thông**:
-\[
-\text{Reduction Factor} = \frac{n(n-1)}{3(n-1)} = \frac{n}{3}
-\]
 
-Với \( n = 100 \), lượng thông điệp giảm khoảng 33 lần.
+$$
+\text{Reduction Factor} = \frac{n(n-1)}{3(n-1)} = \frac{n}{3}
+$$
+
+Với $$ n = 100 $$, lượng thông điệp giảm khoảng 33 lần.
 
 ---
 

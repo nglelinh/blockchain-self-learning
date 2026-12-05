@@ -198,7 +198,7 @@ Blockchain áp dụng trực tiếp mô hình SMR:
 
 1. **Paxos** (Leslie Lamport, 1989):
    - Chịu được lỗi dừng (crash).
-   - Yêu cầu đa số phiếu (quorum): \( \lfloor n/2 \rfloor + 1 \).
+   - Yêu cầu đa số phiếu (quorum): $$ \lfloor n/2 \rfloor + 1 $$.
    - Được ứng dụng trong Google Chubby và Apache ZooKeeper.
 
 2. **Raft** (Diego Ongaro, 2014):
@@ -209,9 +209,9 @@ Blockchain áp dụng trực tiếp mô hình SMR:
 **Đồng thuận chịu lỗi Byzantine (BFT — Byzantine Fault Tolerant)**:
 
 1. **PBFT** (Practical Byzantine Fault Tolerance, 1999):
-   - Chịu được tối đa \( f \) nút Byzantine khi tổng số nút \( n \geq 3f + 1 \).
+   - Chịu được tối đa $$ f $$ nút Byzantine khi tổng số nút $$ n \geq 3f + 1 $$.
    - Giao thức gồm ba pha: `pre-prepare`, `prepare` và `commit`.
-   - Độ phức tạp thông điệp là \( O(n^2) \).
+   - Độ phức tạp thông điệp là $$ O(n^2) $$.
    - Được ứng dụng trong Hyperledger Fabric và Zilliqa.
 
 2. **Đồng thuận Nakamoto (Proof-of-Work)**:
@@ -230,7 +230,7 @@ Blockchain áp dụng trực tiếp mô hình SMR:
 Mọi thuật toán đồng thuận đều phụ thuộc vào giả định về độ trễ truyền tin trên mạng:
 
 **Mạng đồng bộ (Synchronous)**:
-- Độ trễ thông điệp có cận trên xác định \( \Delta \).
+- Độ trễ thông điệp có cận trên xác định $$ \Delta $$.
 - Tốc độ xử lý của các nút có cận trên xác định.
 - Đây là giả định mạnh, hiếm khi đúng hoàn toàn trong môi trường Internet thực tế.
 
@@ -242,7 +242,7 @@ Mọi thuật toán đồng thuận đều phụ thuộc vào giả định về
 **Mạng đồng bộ một phần (Partially Synchronous)**:
 - Mạng sẽ trở nên đồng bộ sau một thời điểm ổn định toàn cục (GST — Global Stabilization Time).
 - Trước GST: mạng hoạt động bất đồng bộ (thông điệp có thể trễ tùy ý).
-- Sau GST: mạng hoạt động đồng bộ (thông điệp đến nơi trong khoảng \( \Delta \)).
+- Sau GST: mạng hoạt động đồng bộ (thông điệp đến nơi trong khoảng $$ \Delta $$).
 - Phần lớn các thuật toán đồng thuận thực tế đều dựa trên giả định này.
 
 Bitcoin hoạt động dựa trên giả định **đồng bộ yếu**: mạng có độ trễ nhưng các block vẫn lan truyền đủ nhanh so với chu kỳ tạo khối trung bình (thường nhanh hơn nhiều so với mốc 10 phút).
@@ -254,69 +254,71 @@ Bitcoin hoạt động dựa trên giả định **đồng bộ yếu**: mạng 
 ### 4.1. Cận dưới của khả năng chịu lỗi Byzantine
 
 <div class="textbook-theorem" markdown="1">
-**Định lý**: Trong một hệ thống phân tán gồm \( n \) nút, nếu có tối đa \( f \) nút Byzantine (hành xử ác ý), đồng thuận chỉ có thể đạt được khi:
+**Định lý**: Trong một hệ thống phân tán gồm $$ n $$ nút, nếu có tối đa $$ f $$ nút Byzantine (hành xử ác ý), đồng thuận chỉ có thể đạt được khi:
 
-\[
+$$
 n \geq 3f + 1
-\]
+$$
+
 </div>
 
 Nói cách khác:
 
-\[
+$$
 f < \frac{n}{3}
-\]
+$$
 
 **Chứng minh trực quan**:
 
-Giả sử hệ thống có \( n \) nút và cần chịu được \( f \) nút Byzantine:
+Giả sử hệ thống có $$ n $$ nút và cần chịu được $$ f $$ nút Byzantine:
 
-1. Trong trường hợp xấu nhất, \( f \) nút Byzantine có thể ngừng phản hồi hoàn toàn.
-2. Khi đó, hệ thống chỉ nhận được phản hồi từ tối đa \( n - f \) nút.
-3. Trong số \( n - f \) phản hồi này, trường hợp xấu nhất là vẫn có \( f \) nút Byzantine cố tình gửi thông tin sai lệch.
-4. Số phản hồi trung thực tối thiểu nhận được là: \( (n - f) - f = n - 2f \).
-5. Để nhóm nút trung thực luôn chiếm đa số so với \( f \) nút ác ý:
-   \[
+1. Trong trường hợp xấu nhất, $$ f $$ nút Byzantine có thể ngừng phản hồi hoàn toàn.
+2. Khi đó, hệ thống chỉ nhận được phản hồi từ tối đa $$ n - f $$ nút.
+3. Trong số $$ n - f $$ phản hồi này, trường hợp xấu nhất là vẫn có $$ f $$ nút Byzantine cố tình gửi thông tin sai lệch.
+4. Số phản hồi trung thực tối thiểu nhận được là: $$ (n - f) - f = n - 2f $$.
+5. Để nhóm nút trung thực luôn chiếm đa số so với $$ f $$ nút ác ý:
+   
+   $$
    n - 2f > f \implies n > 3f \implies n \geq 3f + 1
-   \]
+   $$
 
 **Ví dụ**:
-- \( n = 4 \), \( f = 1 \): \( 4 \geq 3(1) + 1 = 4 \) ✅ (đủ điều kiện).
-- \( n = 3 \), \( f = 1 \): \( 3 \geq 3(1) + 1 = 4 \) ❌ (không đủ).
-- \( n = 10 \), \( f = 3 \): \( 10 \geq 3(3) + 1 = 10 \) ✅ (đủ điều kiện).
+- $$ n = 4 $$, $$ f = 1 $$: $$ 4 \geq 3(1) + 1 = 4 $$ ✅ (đủ điều kiện).
+- $$ n = 3 $$, $$ f = 1 $$: $$ 3 \geq 3(1) + 1 = 4 $$ ❌ (không đủ).
+- $$ n = 10 $$, $$ f = 3 $$: $$ 10 \geq 3(3) + 1 = 10 $$ ✅ (đủ điều kiện).
 
 ### 4.2. Độ an toàn của đồng thuận Nakamoto
 
-Trong cơ chế Proof-of-Work, giả sử kẻ tấn công kiểm soát tỷ lệ \( q \) trên tổng sức mạnh băm toàn mạng, còn các thợ đào trung thực kiểm soát tỷ lệ \( p = 1 - q \).
+Trong cơ chế Proof-of-Work, giả sử kẻ tấn công kiểm soát tỷ lệ $$ q $$ trên tổng sức mạnh băm toàn mạng, còn các thợ đào trung thực kiểm soát tỷ lệ $$ p = 1 - q $$.
 
 **Xác suất tấn công thành công**:
 
-Gọi \( z \) là số lượng xác nhận (số block mà chuỗi trung thực đang dẫn trước). Xác suất kẻ tấn công đuổi kịp từ vị trí tụt lại \( z \) block là:
+Gọi $$ z $$ là số lượng xác nhận (số block mà chuỗi trung thực đang dẫn trước). Xác suất kẻ tấn công đuổi kịp từ vị trí tụt lại $$ z $$ block là:
 
-\[
+$$
 P_{\text{catch-up}}(q, z) = 
 \begin{cases}
 1 & \text{if } q \geq 0.5 \\
 \left(\frac{q}{p}\right)^z & \text{if } q < 0.5
 \end{cases}
-\]
+$$
 
 **Diễn giải (rút gọn)**:
 
 Quá trình này được mô hình hóa như một bước đi ngẫu nhiên (random walk):
-- Ở mỗi block mới, kẻ tấn công có xác suất thắng là \( q \), còn mạng trung thực có xác suất thắng là \( p \).
-- Kẻ tấn công cần thắng nhiều hơn mạng trung thực \( z \) lần để bắt kịp.
-- Xác suất tổng hợp: \( \sum_{k=0}^{\infty} P(\text{attacker } z+k, \text{ honest } k) \).
+- Ở mỗi block mới, kẻ tấn công có xác suất thắng là $$ q $$, còn mạng trung thực có xác suất thắng là $$ p $$.
+- Kẻ tấn công cần thắng nhiều hơn mạng trung thực $$ z $$ lần để bắt kịp.
+- Xác suất tổng hợp: $$ \sum_{k=0}^{\infty} P(\text{attacker } z+k, \text{ honest } k) $$.
 
 Theo bài toán phá sản của con bạc (Gambler's Ruin), kết quả thu được là:
 
-\[
+$$
 P_{\text{catch-up}} = \left(\frac{q}{p}\right)^z = \left(\frac{q}{1-q}\right)^z
-\]
+$$
 
 **Bảng số liệu minh họa**:
 
-| Sức mạnh tấn công \( q \) | Số xác nhận \( z \) | Xác suất \( P \) |
+| Sức mạnh tấn công $$ q $$ | Số xác nhận $$ z $$ | Xác suất $$ P $$ |
 |------------------------|----------------------|---------------------|
 | 0.1 (10%)              | 1                    | 0.111 (11.1%)       |
 | 0.1 (10%)              | 6                    | 0.0000019 (0.00019%)|
@@ -354,34 +356,35 @@ Kết luận: Không thể đảm bảo đồng thời tất cả các tính ch�
 
 **Nhất quán mạnh (Strong Consistency / Linearizability)**:
 
-Với các thao tác \( op_1, op_2, ..., op_n \) có thứ tự thời gian thực \( \prec \):
+Với các thao tác $$ op_1, op_2, ..., op_n $$ có thứ tự thời gian thực $$ \prec $$:
 
-\[
+$$
 op_i \prec op_j \implies \text{system executes } op_i \text{ before } op_j
-\]
+$$
 
 **Nhất quán cuối cùng (Eventual Consistency)**:
 
-\[
+$$
 \forall \text{ nodes } n_i, n_j: \quad \lim_{t \to \infty} \text{state}(n_i, t) = \text{state}(n_j, t)
-\]
+$$
 
 Blockchain đạt được **tính nhất quán cuối cùng**: khi không có thêm giao dịch mới, tất cả các nút trung thực cuối cùng sẽ hội tụ về cùng một trạng thái.
 
 ### 4.5. Phân mảnh mạng và Quorum
 
-Trong các giao thức đồng thuận kiểu PBFT với \( n = 3f + 1 \) nút:
+Trong các giao thức đồng thuận kiểu PBFT với $$ n = 3f + 1 $$ nút:
 
 **Kích thước quorum**:
-\[
+
+$$
 Q = 2f + 1 = \frac{2n + 1}{3}
-\]
+$$
 
-Lý do của ngưỡng này là hai quorum bất kỳ luôn giao nhau tại ít nhất \( f + 1 \) nút. Vì trong toàn mạng có tối đa \( f \) nút Byzantine, phần giao đó chắc chắn chứa ít nhất 1 nút trung thực:
+Lý do của ngưỡng này là hai quorum bất kỳ luôn giao nhau tại ít nhất $$ f + 1 $$ nút. Vì trong toàn mạng có tối đa $$ f $$ nút Byzantine, phần giao đó chắc chắn chứa ít nhất 1 nút trung thực:
 
-\[
+$$
 Q_1 \cap Q_2 \geq 2Q - n = 2(2f+1) - (3f+1) = f + 1
-\]
+$$
 
 ---
 
@@ -758,8 +761,8 @@ Kẻ tấn công có thể thu mua khóa bí mật cũ của các trình xác th
 Thợ đào có thể cố tình giữ kín các block vừa đào được thay vì phát tán ngay, sau đó tung ra có tính toán nhằm giành lợi thế phần thưởng không công bằng.
 
 **Chiến lược minh họa**:
-1. Đào được block \( B_1 \) và giữ riêng.
-2. Nếu một thợ đào khác tìm thấy \( B_1' \), lập tức công bố \( B_1 \) để tạo cuộc đua giữa hai nhánh.
+1. Đào được block $$ B_1 $$ và giữ riêng.
+2. Nếu một thợ đào khác tìm thấy $$ B_1' $$, lập tức công bố $$ B_1 $$ để tạo cuộc đua giữa hai nhánh.
 3. Trong một số trường hợp, nhánh riêng giành thắng lợi và loại bỏ block trung thực.
 4. Chiến lược này có thể sinh lợi ngay cả khi kẻ tấn công nắm dưới 50% sức mạnh băm (ngưỡng tối thiểu khoảng 25%).
 
@@ -824,7 +827,7 @@ Consensus Algorithm → Achieves → Data Consistency
 
 | Mô hình | Giả định | Có thể đạt đồng thuận? | Ví dụ |
 |-------|-----------|---------------------|----------|
-| Đồng bộ | Có cận trên độ trễ truyền tin \( \Delta \) | Có (đơn giản) | Chủ yếu ở mức lý thuyết |
+| Đồng bộ | Có cận trên độ trễ truyền tin $$ \Delta $$ | Có (đơn giản) | Chủ yếu ở mức lý thuyết |
 | Bất đồng bộ | Không có giả định về thời gian | Không (theo FLP) | Mạng Internet thực tế |
 | Đồng bộ một phần | Trở nên đồng bộ sau mốc GST | Có (khả thi trong thực tế) | PBFT, Tendermint, Ethereum 2.0 |
 
@@ -850,7 +853,7 @@ Consensus Algorithm → Achieves → Data Consistency
 |-------|------|-----------|--------------|
 | **"Impossibility of Distributed Consensus with One Faulty Process"** | 1985 | Fischer, Lynch, Paterson | Kết quả bất khả FLP — giới hạn nền tảng của bài toán đồng thuận |
 | **"The Byzantine Generals Problem"** | 1982 | Lamport, Shostak, Pease | Định nghĩa bài toán chịu lỗi Byzantine |
-| **"Practical Byzantine Fault Tolerance"** | 1999 | Castro, Liskov | Thuật toán BFT thực tế đầu tiên với độ phức tạp thông điệp \( O(n^2) \) |
+| **"Practical Byzantine Fault Tolerance"** | 1999 | Castro, Liskov | Thuật toán BFT thực tế đầu tiên với độ phức tạp thông điệp $$ O(n^2) $$ |
 | **"Paxos Made Simple"** | 2001 | Leslie Lamport | Trình bày đơn giản hóa về thuật toán đồng thuận Paxos |
 | **"In Search of an Understandable Consensus Algorithm (Raft)"** | 2014 | Ongaro, Ousterhout | Đề xuất phương án thay thế dễ hiểu hơn cho Paxos |
 | **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Giới thiệu đồng thuận Nakamoto (BFT theo xác suất) |
@@ -890,13 +893,13 @@ Consensus Algorithm → Achieves → Data Consistency
 
 **Khái niệm cốt lõi**:
 1. Đồng thuận trong hệ thống phân tán là bài toán khó về mặt lý thuyết (định lý bất khả FLP).
-2. Khả năng chịu lỗi Byzantine cổ điển yêu cầu tổng số nút \( n \geq 3f + 1 \).
+2. Khả năng chịu lỗi Byzantine cổ điển yêu cầu tổng số nút $$ n \geq 3f + 1 $$.
 3. Blockchain sử dụng đồng thuận theo xác suất kết hợp với cơ chế khuyến khích kinh tế.
 4. Các hệ thống phân tán phải cân bằng giữa tính nhất quán mạnh và tính sẵn sàng (định lý CAP).
 
 **Phân loại cơ chế đồng thuận**:
 - **Cổ điển (Paxos, Raft)**: Có cấp phép, CFT, tính chung cuộc mạnh.
-- **BFT (PBFT)**: Có cấp phép, chịu lỗi Byzantine, độ phức tạp truyền tin \( O(n^2) \).
+- **BFT (PBFT)**: Có cấp phép, chịu lỗi Byzantine, độ phức tạp truyền tin $$ O(n^2) $$.
 - **Nakamoto (PoW)**: Không cần cấp phép, tính chung cuộc theo xác suất, chống tấn công Sybil.
 - **Hiện đại (PoS, Tendermint)**: Kết hợp nguyên lý BFT với mô hình tham gia mở.
 
@@ -907,9 +910,9 @@ Consensus Algorithm → Achieves → Data Consistency
 - Đồng thuận tuyệt đối là bất khả thi trong mạng bất đồng bộ, nhưng đồng thuận thực tiễn vẫn khả thi khi nới lỏng các giả định hợp lý.
 
 **Nền tảng toán học**:
-- Cận BFT: \( f < n/3 \).
+- Cận BFT: $$ f < n/3 $$.
 - Độ an toàn PoW: xác suất tấn công thành công giảm theo hàm mũ khi số xác nhận tăng.
-- Giao của hai quorum: \( |Q_1 \cap Q_2| \geq f + 1 \).
+- Giao của hai quorum: $$ \vert Q_1 \cap Q_2\vert  \geq f + 1 $$.
 
 ---
 

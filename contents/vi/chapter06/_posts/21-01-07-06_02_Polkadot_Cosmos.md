@@ -218,31 +218,33 @@ class CosmosZone:
 
 ## 4. Công thức toán học và mật mã học
 
-Trong mô hình bảo mật chia sẻ của Polkadot, giả sử tổng số trình xác thực là \(N\), phân bổ cho \(p\) parachain và relay chain. Để duy trì ngưỡng an toàn tương ứng với mức \(\alpha\) cho mỗi chuỗi:
+Trong mô hình bảo mật chia sẻ của Polkadot, giả sử tổng số trình xác thực là $$N$$, phân bổ cho $$p$$ parachain và relay chain. Để duy trì ngưỡng an toàn tương ứng với mức $$\alpha$$ cho mỗi chuỗi:
 
-\[
+$$
 \frac{N}{p+1} \geq \frac{N_{\min}}{\alpha}
-\]
+$$
 
-Trong đó \(N_{\min}\) là số trình xác thực tối thiểu cho mức bảo mật mục tiêu. Ví dụ, nếu giả định mỗi chuỗi cần tối thiểu 150 trình xác thực:
-\[
+Trong đó $$N_{\min}$$ là số trình xác thực tối thiểu cho mức bảo mật mục tiêu. Ví dụ, nếu giả định mỗi chuỗi cần tối thiểu 150 trình xác thực:
+
+$$
 150p \leq N_{\text{total}}
-\]
+$$
 
 Với tổng cộng 1.000 trình xác thực:
-\[
+
+$$
 p \leq \frac{1000}{150} \approx 6 \text{ parachains}
-\]
+$$
 
 Công thức này minh họa giới hạn phân bổ: khi số parachain tăng lên với tập trình xác thực cố định, số trình xác thực phân công trực tiếp cho từng parachain sẽ giảm xuống.
 
-Đối với **xác minh IBC trên Cosmos**, với chuỗi Tendermint có tập trình xác thực \(V\), để chứng minh khối \(B\) đã hoàn tất cần tổng trọng số đặt cọc của các trình xác thực đã ký đạt ít nhất \(2/3\):
+Đối với **xác minh IBC trên Cosmos**, với chuỗi Tendermint có tập trình xác thực $$V$$, để chứng minh khối $$B$$ đã hoàn tất cần tổng trọng số đặt cọc của các trình xác thực đã ký đạt ít nhất $$2/3$$:
 
-\[
+$$
 \sum_{v \in V_{\text{signed}}} \text{stake}(v) \geq \frac{2}{3} \sum_{v \in V} \text{stake}(v)
-\]
+$$
 
-Người xác minh trên chuỗi đích dùng tập \(V\) lưu trong khách nhẹ để kiểm tra từng chữ ký trong tập \(\{\sigma_1, \dots, \sigma_k\}\) và cộng tổng trọng số, với độ phức tạp \(O(k)\) phép xác minh chữ ký (thường \(k \approx 100\)).
+Người xác minh trên chuỗi đích dùng tập $$V$$ lưu trong khách nhẹ để kiểm tra từng chữ ký trong tập $$\{\sigma_1, \dots, \sigma_k\}$$ và cộng tổng trọng số, với độ phức tạp $$O(k)$$ phép xác minh chữ ký (thường $$k \approx 100$$).
 
 ---
 

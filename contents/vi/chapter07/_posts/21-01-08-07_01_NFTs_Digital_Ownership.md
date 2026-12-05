@@ -76,59 +76,59 @@ Kiến trúc thực tế thường tách biệt các thành phần: hợp đồn
 
 Tính duy nhất của NFT được đảm bảo bởi không gian mã định danh `uint256`:
 
-\[
+$$
 N_{\max} = 2^{256} \approx 1.16 \times 10^{77}
-\]
+$$
 
-Con số này gần tương đương quy mô số nguyên tử trong vũ trụ quan sát được (ước tính khoảng \(10^{78}\)–\(10^{80}\)), tạo ra không gian định danh gần như vô hạn trong thực tế thiết kế.
+Con số này gần tương đương quy mô số nguyên tử trong vũ trụ quan sát được (ước tính khoảng $$10^{78}$$–$$10^{80}$$), tạo ra không gian định danh gần như vô hạn trong thực tế thiết kế.
 
-Việc xác minh quyền sở hữu dựa trên cùng nguyên thủy mật mã như token thông thường: với hợp đồng \(C\) và mã \(t\), hàm \(\text{ownerOf}(t)\) trả về địa chỉ \(A\); người nắm giữ địa chỉ \(A\) phải chứng minh sở hữu khóa bí mật tương ứng thông qua chữ ký ECDSA.
+Việc xác minh quyền sở hữu dựa trên cùng nguyên thủy mật mã như token thông thường: với hợp đồng $$C$$ và mã $$t$$, hàm $$\text{ownerOf}(t)$$ trả về địa chỉ $$A$$; người nắm giữ địa chỉ $$A$$ phải chứng minh sở hữu khóa bí mật tương ứng thông qua chữ ký ECDSA.
 
 Về an toàn chuyển nhượng, `transferFrom` cập nhật trực tiếp bảng ánh xạ chủ sở hữu:
 
-\[
+$$
 \text{owner}[t] \leftarrow A_{\text{new}} \quad \text{(atomic state update)}
-\]
+$$
 
 Trong khi đó, `safeTransferFrom` bổ sung bước kiểm tra khi người nhận là một hợp đồng thông minh bằng cách gọi hàm `onERC721Received`:
 
-\[
+$$
 \text{if recipient is contract: require}(recipient.\text{onERC721Received}(...) = \text{MAGIC\_VALUE})
-\]
+$$
 
 Giá trị hằng số `0x150b7a02` xác nhận hợp đồng đích biết cách xử lý ERC-721, tránh nguy cơ khóa vĩnh viễn NFT.
 
 **Công thức bản quyền theo chuẩn ERC-2981**:
 
-\[
+$$
 (\text{receiver}, \text{royaltyAmount}) = \text{royaltyInfo}(\text{tokenId}, \text{salePrice})
-\]
+$$
 
 Trong đó:
 
-\[
+$$
 \text{royaltyAmount} = \text{salePrice} \times \frac{\text{royaltyBasisPoints}}{10000}
-\]
+$$
 
 Ví dụ với mức bản quyền 5% (500 điểm cơ bản) và giá bán 10 ETH:
 
-\[
+$$
 \text{royaltyAmount} = 10 \times \frac{500}{10000} = 0.5 \text{ ETH}
-\]
+$$
 
-**Độ hiếm trong các bộ sưu tập NFT tạo sinh**: Với \(n\) nhóm thuộc tính, mỗi nhóm có \(m_i\) biến thể, tổng số tổ hợp có thể tạo ra là:
+**Độ hiếm trong các bộ sưu tập NFT tạo sinh**: Với $$n$$ nhóm thuộc tính, mỗi nhóm có $$m_i$$ biến thể, tổng số tổ hợp có thể tạo ra là:
 
-\[
+$$
 C = \prod_{i=1}^{n} m_i
-\]
+$$
 
-Điểm độ hiếm (rarity score) thường được ước lượng theo tổng nghịch đảo tần suất xuất hiện \(f_i\) của từng thuộc tính trong bộ sưu tập:
+Điểm độ hiếm (rarity score) thường được ước lượng theo tổng nghịch đảo tần suất xuất hiện $$f_i$$ của từng thuộc tính trong bộ sưu tập:
 
-\[
+$$
 R(t) = \sum_{i=1}^{k} \frac{1}{f_i}
-\]
+$$
 
-Thuộc tính càng hiếm (tần suất \(f_i\) càng nhỏ) thì đóng góp vào điểm độ hiếm càng lớn.
+Thuộc tính càng hiếm (tần suất $$f_i$$ càng nhỏ) thì đóng góp vào điểm độ hiếm càng lớn.
 
 ---
 
@@ -484,7 +484,7 @@ Các nền tảng thực tế như OpenSea, Rarible và Foundation mở rộng t
 ## 7. Các khái niệm liên quan
 
 - **Danh tính phi tập trung (DID) và Soulbound Tokens (SBTs)**: Ứng dụng token không thể chuyển nhượng để biểu diễn bằng cấp, chứng chỉ và tư cách thành viên, góp phần xây dựng mô hình Xã hội Phi tập trung (DeSoc).
-- **Phân mảnh NFT (Fractionalization)**: Khóa một NFT giá trị lớn trong hợp đồng kho và phát hành \(n\) cổ phần ERC-20 (mỗi cổ phần đại diện \(1/n\) quyền sở hữu) để tạo thanh khoản, kèm cơ chế mua lại toàn bộ.
+- **Phân mảnh NFT (Fractionalization)**: Khóa một NFT giá trị lớn trong hợp đồng kho và phát hành $$n$$ cổ phần ERC-20 (mỗi cổ phần đại diện $$1/n$$ quyền sở hữu) để tạo thanh khoản, kèm cơ chế mua lại toàn bộ.
 - **NFT động (Dynamic NFTs)**: Kết hợp với oracle như Chainlink để cập nhật siêu dữ liệu theo dữ liệu thực tế (thành tích thể thao, thời tiết).
 - **So sánh các chuẩn NFT**: ERC-721 tối ưu cho vật phẩm đơn lẻ; ERC-1155 hiệu quả cho trò chơi và chuyển hàng loạt; ERC-998 hỗ trợ NFT sở hữu các token khác theo cấu trúc phân cấp.
 - **NFT xuyên chuỗi (Cross-chain / Omnichain NFTs)**: Cho phép di chuyển NFT giữa các chuỗi (như từ Ethereum sang Ronin hoặc qua giao thức truyền tin như LayerZero) mà vẫn giữ nguyên bản sắc thống nhất.

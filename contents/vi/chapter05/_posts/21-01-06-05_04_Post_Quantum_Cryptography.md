@@ -44,11 +44,11 @@ Nhiều hướng thiết kế blockchain kháng lượng tử đang được ngh
 
 ## 2. Hiểu biết trực quan
 
-Để hình dung mối đe dọa lượng tử, hãy coi mật mã cổ điển như một ổ khóa số với số tổ hợp khổng lồ. Khóa 256-bit tạo ra \(2^{256}\) khả năng — việc thử tuần tự từng tổ hợp sẽ tốn thời gian dài hơn tuổi của vũ trụ ngay cả khi huy động mọi máy tính trên Trái Đất. Tuy nhiên, máy tính lượng tử không duyệt tuần tự như vậy mà tận dụng trạng thái chồng chập và giao thoa lượng tử để khuếch đại biên độ xác suất của lời giải đúng, tăng tốc độ tìm kiếm một cách vượt trội đối với những bài toán có cấu trúc phù hợp.
+Để hình dung mối đe dọa lượng tử, hãy coi mật mã cổ điển như một ổ khóa số với số tổ hợp khổng lồ. Khóa 256-bit tạo ra $$2^{256}$$ khả năng — việc thử tuần tự từng tổ hợp sẽ tốn thời gian dài hơn tuổi của vũ trụ ngay cả khi huy động mọi máy tính trên Trái Đất. Tuy nhiên, máy tính lượng tử không duyệt tuần tự như vậy mà tận dụng trạng thái chồng chập và giao thoa lượng tử để khuếch đại biên độ xác suất của lời giải đúng, tăng tốc độ tìm kiếm một cách vượt trội đối với những bài toán có cấu trúc phù hợp.
 
 Phép so sánh với việc giải mê cung minh họa rõ sự khác biệt này. Máy tính cổ điển phải thử lần lượt từng nhánh hành lang, gặp ngõ cụt rồi quay lại, nên thời gian tăng theo hàm mũ với quy mô mê cung. Trong bài toán tìm khóa bí mật từ khóa công khai, thuật toán lượng tử khai thác cấu trúc toán học ẩn bên trong thông qua giao thoa để đi thẳng tới đáp án thay vì dò từng nhánh.
 
-Cụ thể, thuật toán Shor nhắm vào cấu trúc toán học của bài toán logarit rời rạc: cho \(y = g^x \mod p\), hãy tìm \(x\). Các thuật toán cổ điển tốt nhất (như baby-step giant-step hay Pollard's rho) cần \(O(\sqrt{p})\) phép toán — với đường cong 256-bit là khoảng \(2^{128}\) phép toán, bất khả thi về mặt tính toán. Thuật toán Shor sử dụng biến đổi Fourier lượng tử để tìm chu kỳ của phép lũy thừa modulo, giải bài toán trong thời gian đa thức \(O((\log p)^3)\).
+Cụ thể, thuật toán Shor nhắm vào cấu trúc toán học của bài toán logarit rời rạc: cho $$y = g^x \mod p$$, hãy tìm $$x$$. Các thuật toán cổ điển tốt nhất (như baby-step giant-step hay Pollard's rho) cần $$O(\sqrt{p})$$ phép toán — với đường cong 256-bit là khoảng $$2^{128}$$ phép toán, bất khả thi về mặt tính toán. Thuật toán Shor sử dụng biến đổi Fourier lượng tử để tìm chu kỳ của phép lũy thừa modulo, giải bài toán trong thời gian đa thức $$O((\log p)^3)$$.
 
 Các lược đồ mật mã hậu lượng tử dựa trên những bài toán được tin là vẫn khó ngay cả với máy tính lượng tử:
 - **Bài toán mạng lưới (Lattice problems)**: Tìm vector ngắn nhất trong mạng lưới nhiều chiều — hiện chưa có thuật toán lượng tử nào mang lại mức tăng tốc theo hàm mũ.
@@ -61,28 +61,29 @@ Việc chuyển đổi hạ tầng mật mã giống như gia cố hoặc thay t
 
 ## 3. Nền tảng kỹ thuật
 
-Phân tích mối đe dọa bắt đầu từ độ phức tạp của **thuật toán Shor**. Với số nguyên \(N\) có độ dài \(n\) bit, thuật toán Shor phân tích \(N\) hoặc giải logarit rời rạc trong thời gian:
+Phân tích mối đe dọa bắt đầu từ độ phức tạp của **thuật toán Shor**. Với số nguyên $$N$$ có độ dài $$n$$ bit, thuật toán Shor phân tích $$N$$ hoặc giải logarit rời rạc trong thời gian:
 
-\[
+$$
 O(n^3) \text{ quantum operations}
-\]
+$$
 
 Trong khi thuật toán cổ điển tốt nhất cho phân tích thừa số (GNFS) yêu cầu thời gian dưới hàm mũ:
-\[
+
+$$
 O(e^{1.9(\ln N)^{1/3}(\ln \ln N)^{2/3}}) \approx O(e^{n^{1/3}})
-\]
+$$
 
 Với bài toán logarit rời rạc trên đường cong elliptic 256-bit:
-- Cổ điển: \(O(2^{128})\) phép toán (bất khả thi).
-- Lượng tử: \(O(256^3) = 16.777.216\) phép toán (khả thi trên máy tính lượng tử đủ mạnh).
+- Cổ điển: $$O(2^{128})$$ phép toán (bất khả thi).
+- Lượng tử: $$O(256^3) = 16.777.216$$ phép toán (khả thi trên máy tính lượng tử đủ mạnh).
 
-**Thuật toán Grover** mang lại mức tăng tốc bậc hai cho bài toán tìm kiếm không có cấu trúc, chẳng hạn tìm tiền ảnh (preimage) của một hàm băm \(n\)-bit:
-- Cổ điển: \(O(2^n)\).
-- Lượng tử (dùng Grover): \(O(2^{n/2})\).
+**Thuật toán Grover** mang lại mức tăng tốc bậc hai cho bài toán tìm kiếm không có cấu trúc, chẳng hạn tìm tiền ảnh (preimage) của một hàm băm $$n$$-bit:
+- Cổ điển: $$O(2^n)$$.
+- Lượng tử (dùng Grover): $$O(2^{n/2})$$.
 
 Đối với SHA-256:
-- Độ khó cổ điển: \(2^{256}\) phép toán.
-- Độ khó lượng tử: \(2^{128}\) phép toán.
+- Độ khó cổ điển: $$2^{256}$$ phép toán.
+- Độ khó lượng tử: $$2^{128}$$ phép toán.
 
 Như vậy, độ bảo mật hiệu dụng trước tấn công tìm tiền ảnh bị giảm một nửa — hàm băm 256-bit chỉ còn mức bảo mật lượng tử 128-bit.
 
@@ -144,27 +145,27 @@ Bảng so sánh các lược đồ chữ ký:
 
 ## 4. Công thức toán học và mật mã học
 
-Các bài toán trên mạng lưới (lattice) là nền tảng của nhiều lược đồ hậu lượng tử. **Bài toán vector ngắn nhất (Shortest Vector Problem — SVP)** yêu cầu tìm một vector khác không có độ dài nhỏ nhất trong mạng lưới \(L\), với mạng lưới được sinh bởi các vector cơ sở:
+Các bài toán trên mạng lưới (lattice) là nền tảng của nhiều lược đồ hậu lượng tử. **Bài toán vector ngắn nhất (Shortest Vector Problem — SVP)** yêu cầu tìm một vector khác không có độ dài nhỏ nhất trong mạng lưới $$L$$, với mạng lưới được sinh bởi các vector cơ sở:
 
-\[
+$$
 L = \{\sum_{i=1}^{n} a_i \mathbf{b}_i : a_i \in \mathbb{Z}\}
-\]
+$$
 
-Cả thuật toán cổ điển tốt nhất (như BKZ) lẫn thuật toán lượng tử hiện biết đều có độ phức tạp hàm mũ theo số chiều \(n\) (\(O(2^n)\)), chưa có mức tăng tốc theo hàm mũ từ máy tính lượng tử.
+Cả thuật toán cổ điển tốt nhất (như BKZ) lẫn thuật toán lượng tử hiện biết đều có độ phức tạp hàm mũ theo số chiều $$n$$ ($$O(2^n)$$), chưa có mức tăng tốc theo hàm mũ từ máy tính lượng tử.
 
-**Bài toán học có nhiễu (Learning With Errors — LWE)**: Cho các mẫu \((a_i, b_i)\) thỏa mãn:
+**Bài toán học có nhiễu (Learning With Errors — LWE)**: Cho các mẫu $$(a_i, b_i)$$ thỏa mãn:
 
-\[
+$$
 b_i = \langle a_i, s \rangle + e_i \mod q
-\]
+$$
 
-Yêu cầu tìm vector bí mật \(s\). Thành phần nhiễu nhỏ \(e_i\) khiến bài toán khó giải trên cả máy tính cổ điển lẫn máy tính lượng tử.
+Yêu cầu tìm vector bí mật $$s$$. Thành phần nhiễu nhỏ $$e_i$$ khiến bài toán khó giải trên cả máy tính cổ điển lẫn máy tính lượng tử.
 
 **Ảnh hưởng của thuật toán lượng tử đối với tìm kiếm va chạm hàm băm**:
-- Tìm kiếm va chạm cổ điển: \(O(2^{n/2})\) (theo nghịch lý ngày sinh).
-- Tìm kiếm va chạm lượng tử (thuật toán BHT kết hợp Grover): \(O(2^{n/3})\).
+- Tìm kiếm va chạm cổ điển: $$O(2^{n/2})$$ (theo nghịch lý ngày sinh).
+- Tìm kiếm va chạm lượng tử (thuật toán BHT kết hợp Grover): $$O(2^{n/3})$$.
 
-Với SHA-256 (\(n = 256\)):
+Với SHA-256 ($$n = 256$$):
 - Độ bảo mật va chạm cổ điển: 128 bit.
 - Độ bảo mật va chạm lượng tử: ~85 bit.
 

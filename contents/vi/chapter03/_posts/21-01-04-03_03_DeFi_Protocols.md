@@ -255,11 +255,12 @@ This is "impermanent loss"!
 ```
 
 **Công thức**:
-\[
-\text{IL} = \frac{2\sqrt{r}}{1 + r} - 1
-\]
 
-Trong đó \( r = \frac{\text{Price}_{\text{new}}}{\text{Price}_{\text{old}}} \).
+$$
+\text{IL} = \frac{2\sqrt{r}}{1 + r} - 1
+$$
+
+Trong đó $$ r = \frac{\text{Price}_{\text{new}}}{\text{Price}_{\text{old}}} $$.
 
 ### 2.4. Khoản vay nhanh (Flash Loans) — Vay không cần thế chấp
 
@@ -313,14 +314,14 @@ Risk-free arbitrage!
 
 **Công thức cốt lõi**:
 
-\[
+$$
 x \times y = k
-\]
+$$
 
 Trong đó:
-- \( x \) là lượng dự trữ token A.
-- \( y \) là lượng dự trữ token B.
-- \( k \) là hằng số tích.
+- $$ x $$ là lượng dự trữ token A.
+- $$ y $$ là lượng dự trữ token B.
+- $$ k $$ là hằng số tích.
 
 **Cài đặt hợp đồng thông minh (rút gọn)**:
 
@@ -638,43 +639,43 @@ contract LendingPool {
 
 **Bất biến**:
 
-\[
+$$
 x \cdot y = k
-\]
+$$
 
 **Giá trước giao dịch**:
 
-\[
+$$
 P_{\text{before}} = \frac{y}{x}
-\]
+$$
 
-**Khi bán \( \Delta x \) token X vào bể để nhận \( \Delta y \) token Y**:
+**Khi bán $$ \Delta x $$ token X vào bể để nhận $$ \Delta y $$ token Y**:
 
-\[
+$$
 (x + \Delta x)(y - \Delta y) = k = xy
-\]
+$$
 
-Giải theo \( \Delta y \):
+Giải theo $$ \Delta y $$:
 
-\[
+$$
 \begin{align}
 xy + y\Delta x - x\Delta y - \Delta x \Delta y &= xy \\
 y\Delta x &= x\Delta y + \Delta x \Delta y \\
 \Delta y &= \frac{y\Delta x}{x + \Delta x}
 \end{align}
-\]
+$$
 
 **Giá thực khớp trung bình**:
 
-\[
+$$
 P_{\text{exec}} = \frac{\Delta y}{\Delta x} = \frac{y}{x + \Delta x}
-\]
+$$
 
 **Mức trượt giá (Slippage / Price Impact)**:
 
-\[
+$$
 \text{Slippage} = \frac{P_{\text{exec}} - P_{\text{before}}}{P_{\text{before}}} = \frac{-\Delta x}{x + \Delta x}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -691,34 +692,36 @@ Slippage: (1980 - 2000) / 2000 = -1% (got 1% worse price)
 
 ### 4.2. Công thức tổn thất tạm thời (Impermanent Loss)
 
-**Giả thiết**: Tỷ giá thay đổi từ 1 sang \( r \).
+**Giả thiết**: Tỷ giá thay đổi từ 1 sang $$ r $$.
 
 **Giá trị nếu chỉ nắm giữ (HODL)**:
-\[
+
+$$
 V_{\text{HODL}} = V_0 \left(\frac{1 + r}{2}\right)
-\]
+$$
 
 **Giá trị khi cung cấp thanh khoản (LP)** (theo hằng số tích):
 
-Sau khi giá thay đổi, bể tự tái cân bằng theo \( x \cdot y = k \):
+Sau khi giá thay đổi, bể tự tái cân bằng theo $$ x \cdot y = k $$:
 
-\[
+$$
 \begin{align}
 x_{\text{new}} &= \sqrt{\frac{k}{r}} \\
 y_{\text{new}} &= \sqrt{k \cdot r}
 \end{align}
-\]
+$$
 
-**Tổng giá trị vị thế LP** (với \( V_0 = 2\sqrt{k} \) tại mức giá ban đầu bằng 1):
-\[
+**Tổng giá trị vị thế LP** (với $$ V_0 = 2\sqrt{k} $$ tại mức giá ban đầu bằng 1):
+
+$$
 V_{\text{LP}} = r \cdot x_{\text{new}} + y_{\text{new}} = V_0 \sqrt{r}
-\]
+$$
 
 **Tổn thất tạm thời (IL)**:
 
-\[
+$$
 \text{IL} = \frac{V_{\text{LP}} - V_{\text{HODL}}}{V_{\text{HODL}}} = \frac{2\sqrt{r}}{1+r} - 1
-\]
+$$
 
 **Bảng minh họa theo mức biến động giá**:
 
@@ -752,29 +755,30 @@ Phí giao dịch thu được từ bể có thể bù đắp tổn thất tạm 
 
 **Tỷ lệ sử dụng (Utilization Rate)**:
 
-\[
+$$
 U = \frac{\text{Total Borrows}}{\text{Total Liquidity}} = \frac{B}{B + A}
-\]
+$$
 
 Trong đó:
-- \( B \) là tổng dư nợ đang vay.
-- \( A \) là thanh khoản khả dụng còn lại trong bể.
+- $$ B $$ là tổng dư nợ đang vay.
+- $$ A $$ là thanh khoản khả dụng còn lại trong bể.
 
 **Các mô hình lãi suất**:
 
 **Mô hình tuyến tính**:
-\[
+
+$$
 r_{\text{borrow}} = r_0 + r_s \cdot U
-\]
+$$
 
 **Mô hình gãy khúc (Kinked Model — Aave, Compound)**:
 
-\[
+$$
 r_{\text{borrow}} = \begin{cases}
 r_0 + \frac{U}{U_{\text{optimal}}} r_s & \text{if } U \leq U_{\text{optimal}} \\
 r_0 + r_s + \frac{U - U_{\text{optimal}}}{1 - U_{\text{optimal}}} r_e & \text{if } U > U_{\text{optimal}}
 \end{cases}
-\]
+$$
 
 **Đồ thị minh họa**:
 ```
@@ -792,11 +796,11 @@ Borrow Rate (%)
 
 **Lãi suất tiền gửi**:
 
-\[
+$$
 r_{\text{deposit}} = r_{\text{borrow}} \times U \times (1 - f)
-\]
+$$
 
-Trong đó \( f \) là tỷ lệ phí dự trữ của giao thức (thường khoảng 10%).
+Trong đó $$ f $$ là tỷ lệ phí dự trữ của giao thức (thường khoảng 10%).
 
 **Ví dụ**:
 ```
@@ -820,19 +824,21 @@ Protocol earns 0.8% (10% × 80% × 10%)
 
 **Tỷ lệ tài sản thế chấp**:
 
-\[
+$$
 \text{Health Factor} = \frac{\text{Collateral Value} \times \text{Liquidation Threshold}}{\text{Debt Value}}
-\]
+$$
 
 **Trạng thái an toàn**:
-\[
+
+$$
 \text{HF} > 1
-\]
+$$
 
 **Ngưỡng kích hoạt thanh lý**:
-\[
+
+$$
 \text{HF} \leq 1
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -857,20 +863,20 @@ Health Factor = ($150,000 × 0.8) / $120,000 = 1.0 ⚠️ Liquidatable!
 
 **Cơ hội chênh lệch giá**:
 
-Gọi giá trên sàn A là \( P_A \) và giá trên sàn B là \( P_B \). Nếu \( P_A < P_B \):
+Gọi giá trên sàn A là $$ P_A $$ và giá trên sàn B là $$ P_B $$. Nếu $$ P_A < P_B $$:
 
-\[
+$$
 \text{Profit} = (P_B - P_A) \times Q - \text{Fees}
-\]
+$$
 
-**Khi sử dụng Flash Loan** (với \( f_{\text{flash}} \) và \( f_{\text{swap}} \) là chi phí tính trên mỗi đơn vị khối lượng \( Q \)):
+**Khi sử dụng Flash Loan** (với $$ f_{\text{flash}} $$ và $$ f_{\text{swap}} $$ là chi phí tính trên mỗi đơn vị khối lượng $$ Q $$):
 
-\[
+$$
 \begin{align}
 \text{Profit} &= (P_B - P_A) \times Q - f_{\text{flash}} \times Q - f_{\text{swap}} \times Q \\
 &= Q \times (P_B - P_A - f_{\text{flash}} - f_{\text{swap}})
 \end{align}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -1101,6 +1107,6 @@ contract FlashLoanArbitrage is IFlashLoanReceiver {
 
 ## Video tham khảo
 
-- **Xem trước:** [How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) | DEFI Explained](https://www.youtube.com/watch?v=cizLhxSKrAc) — Finematics, tiếng Anh. Minh họa cơ chế bể thanh khoản và đường cong AMM; nên xem trước công thức \( x \cdot y = k \).
+- **Xem trước:** [How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) | DEFI Explained](https://www.youtube.com/watch?v=cizLhxSKrAc) — Finematics, tiếng Anh. Minh họa cơ chế bể thanh khoản và đường cong AMM; nên xem trước công thức $$ x \cdot y = k $$.
 - [UNISWAP V3 - New Era Of AMMs? Architecture Explained](https://www.youtube.com/watch?v=Ehm-OYBmlPM) — Finematics, tiếng Anh. Phân tích kiến trúc Uniswap v3 và thanh khoản tập trung, mở rộng từ mô hình AMM cổ điển.
 - [What is AAVE? (Animated) Crypto Borrowing and Lending Explained](https://www.youtube.com/watch?v=dTCwssZ116A) — Whiteboard Crypto, tiếng Anh. Giải thích cơ chế cho vay có tài sản thế chấp của Aave, đối chiếu trực tiếp với mục giao thức cho vay.

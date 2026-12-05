@@ -86,9 +86,9 @@ Cost: Every operation costs gas
 
 Đây là yêu cầu quan trọng nhất của EVM. Vì hàng nghìn nút phải cùng thực thi một hợp đồng và đạt tới cùng một kết quả trạng thái, EVM phải hoàn toàn tất định:
 
-\[
+$$
 \forall \text{ inputs } I, \text{ state } S: \quad \text{EVM}(S, I) = \text{Same Output (always)}
-\]
+$$
 
 Do đó, EVM không cho phép:
 - ❌ Sinh số ngẫu nhiên tùy ý (trừ dữ liệu xác định từ trạng thái blockchain).
@@ -121,9 +121,9 @@ Thiết kế EVM chịu ảnh hưởng từ nhiều nền tảng:
 
 Về bản chất, EVM là một hàm ánh xạ:
 
-\[
+$$
 \text{EVM}: (\text{World State}, \text{Transaction}) \rightarrow (\text{New World State}, \text{Gas Used})
-\]
+$$
 
 ```
 Input:
@@ -644,16 +644,16 @@ W2 = bytes[64:96]  (word 2)
 
 **Chi phí mở rộng bộ nhớ**:
 
-\[
+$$
 \text{Cost} = \text{Linear Cost} + \text{Quadratic Cost}
-\]
+$$
 
-\[
+$$
 \begin{align}
 \text{Linear} &= 3 \times \text{words\_allocated} \\
 \text{Quadratic} &= \frac{(\text{words\_allocated})^2}{512}
 \end{align}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -686,14 +686,14 @@ Layout:
 
 Với `mapping(K => V) map;` khai báo tại slot `p`:
 
-\[
+$$
 \text{slot} = \text{keccak256}(k \parallel p)
-\]
+$$
 
 Trong đó:
-- \( k \) là khóa (được đệm thành 32 byte).
-- \( p \) là vị trí slot của mapping.
-- \( \parallel \) là phép nối chuỗi byte.
+- $$ k $$ là khóa (được đệm thành 32 byte).
+- $$ p $$ là vị trí slot của mapping.
+- $$ \parallel $$ là phép nối chuỗi byte.
 
 **Ví dụ**:
 ```solidity
@@ -710,12 +710,12 @@ contract Storage {
 
 Với `T[] array;` khai báo tại slot `p`:
 
-\[
+$$
 \begin{align}
 \text{slot}(p) &= \text{array.length} \\
 \text{slot}(\text{array}[i]) &= \text{keccak256}(p) + i
 \end{align}
-\]
+$$
 
 ---
 
@@ -725,15 +725,15 @@ Với `T[] array;` khai báo tại slot `p`:
 
 **Công thức tổng gas**:
 
-\[
+$$
 \text{Total Gas} = \text{Intrinsic Gas} + \sum_{i} \text{Gas}(\text{Operation}_i)
-\]
+$$
 
 **Gas cơ sở của giao dịch (Intrinsic Gas)**:
 
-\[
+$$
 G_{\text{intrinsic}} = 21000 + \sum_{\text{zero bytes}} 4 + \sum_{\text{non-zero bytes}} 16
-\]
+$$
 
 **Ví dụ giao dịch**:
 ```
@@ -746,27 +746,27 @@ Intrinsic Gas = 21000 + 0×4 + 2×16 = 21,032 gas
 
 **Chi phí mở rộng bộ nhớ tạm**:
 
-Gọi \( \mu_i \) là kích thước bộ nhớ (tính theo từ 32 byte) trước thao tác và \( \mu'_i \) là kích thước sau thao tác:
+Gọi $$ \mu_i $$ là kích thước bộ nhớ (tính theo từ 32 byte) trước thao tác và $$ \mu'_i $$ là kích thước sau thao tác:
 
-\[
+$$
 C_{\text{mem}}(\mu_i, \mu'_i) = C_{\text{mem}}(\mu'_i) - C_{\text{mem}}(\mu_i)
-\]
+$$
 
 Trong đó:
 
-\[
+$$
 C_{\text{mem}}(\mu) = 3 \times \mu + \left\lfloor \frac{\mu^2}{512} \right\rfloor
-\]
+$$
 
 **Chi phí ghi lưu trữ (SSTORE)**:
 
-\[
+$$
 \text{Gas}(\text{SSTORE}) = \begin{cases}
 20000 & \text{if zero → non-zero} \\
 5000 & \text{if non-zero → non-zero} \\
 5000 & \text{if non-zero → zero (+ 15000 refund)}
 \end{cases}
-\]
+$$
 
 **Sau EIP-2200 và EIP-2929** (chi tiết hơn):
 ```
@@ -786,9 +786,9 @@ Storage change:
 
 **Mục đích giới hạn**:
 
-\[
+$$
 \text{Stack overflow prevention}
-\]
+$$
 
 Nếu không có giới hạn:
 ```
@@ -809,45 +809,46 @@ Call depth reaches 1024 → Exception → Execution stops
 
 Mỗi lệnh `CALL` chỉ truyền tối đa 63/64 lượng gas còn lại cho hợp đồng được gọi và giữ lại 1/64 cho bên gọi (theo EIP-150), với độ sâu tối đa là 1024 mức:
 
-\[
+$$
 \text{Gas at depth } d = \text{Initial Gas} \times \left(\frac{63}{64}\right)^d
-\]
+$$
 
 Tại độ sâu 1024:
-\[
+
+$$
 \text{Remaining} \approx \text{Initial} \times 10^{-7} \approx 0
-\]
+$$
 
 ### 4.3. Phân tích độ phức tạp của EVM
 
 **Độ phức tạp thời gian**:
 
-Với một nhánh thực thi không có vòng lặp gồm \( n \) opcode:
+Với một nhánh thực thi không có vòng lặp gồm $$ n $$ opcode:
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 Thời gian thực thi tỷ lệ tuyến tính theo số lệnh được chạy trên đường đi đó; khi có vòng lặp, tổng số lệnh vẫn bị chặn bởi giới hạn gas.
 
 **Độ phức tạp không gian**:
 
-\[
+$$
 S = O(s + m + c)
-\]
+$$
 
 Trong đó:
-- \( s \) là kích thước ngăn xếp (\( \leq 1024 \) từ).
-- \( m \) là lượng bộ nhớ tạm được cấp phát.
-- \( c \) là số ô storage được truy cập.
+- $$ s $$ là kích thước ngăn xếp ($$ \leq 1024 $$ từ).
+- $$ m $$ là lượng bộ nhớ tạm được cấp phát.
+- $$ c $$ là số ô storage được truy cập.
 
 **Gas đóng vai trò cận trên tài nguyên**:
 
 Gas giới hạn trực tiếp lượng tính toán trong một khối:
 
-\[
+$$
 \text{Computation} \leq \frac{\text{Gas Limit}}{\text{Min Gas per Operation}} \approx \frac{30M}{3} = 10M \text{ operations}
-\]
+$$
 
 Ngay cả ở mức giới hạn gas của cả khối (30 triệu gas), số thao tác thực thi luôn hữu hạn.
 
@@ -860,9 +861,9 @@ Ngay cả ở mức giới hạn gas của cả khối (30 triệu gas), số th
 **Phác thảo chứng minh**:
 
 Cho:
-- Trạng thái ban đầu \( S_0 \).
-- Giao dịch \( T \).
-- Ngữ nghĩa thực thi EVM \( \mathcal{E} \).
+- Trạng thái ban đầu $$ S_0 $$.
+- Giao dịch $$ T $$.
+- Ngữ nghĩa thực thi EVM $$ \mathcal{E} $$.
 
 **Không có nguồn bất định**:
 1. Không có tính ngẫu nhiên bên ngoài (chỉ có dữ liệu xác định từ trạng thái khối).
@@ -870,11 +871,11 @@ Cho:
 3. Số học độ chính xác cố định (số nguyên 256-bit, không dùng dấu phẩy động).
 4. Không có hành vi không xác định (mọi opcode đều có đặc tả rõ ràng).
 
-**Kết luận**: \( \mathcal{E}(S_0, T) \) tạo ra một trạng thái kế tiếp \( S_1 \) duy nhất:
+**Kết luận**: $$ \mathcal{E}(S_0, T) $$ tạo ra một trạng thái kế tiếp $$ S_1 $$ duy nhất:
 
-\[
+$$
 \forall \text{ nodes } n_i, n_j: \quad \mathcal{E}_{n_i}(S_0, T) = \mathcal{E}_{n_j}(S_0, T) = S_1
-\]
+$$
 
 Mọi nút trung thực đều đạt tới cùng trạng thái, từ đó duy trì được đồng thuận.
 
@@ -891,20 +892,22 @@ Mọi nút trung thực đều đạt tới cùng trạng thái, từ đó duy t
 **Chứng minh**:
 
 Lượng gas giảm nghiêm ngặt sau mỗi lệnh có chi phí dương:
-\[
+
+$$
 G_{i+1} = G_i - \text{Cost}(\text{Op}_i) < G_i
-\]
+$$
 
 Lượng gas không thể tự tăng trong quá trình thực thi, nên sau hữu hạn bước sẽ đạt:
-\[
+
+$$
 G_n \leq 0 \implies \text{Execution stops}
-\]
+$$
 
 **Số lệnh tối đa**:
 
-\[
+$$
 N_{\max} = \frac{G_{\text{initial}}}{\min(\text{Gas costs})} = \frac{30M}{1} = 30M
-\]
+$$
 
 Vì bị chặn trên hữu hạn, chương trình trên EVM luôn dừng.
 

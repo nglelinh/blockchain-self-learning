@@ -143,26 +143,27 @@ Một block trong blockchain gồm ba thành phần chính:
 
 ### 3.2. Hàm băm mật mã (Cryptographic Hash Functions)
 
-Hàm băm đóng vai trò trung tâm trong kiến trúc blockchain. Một hàm băm \( H \) là một hàm toán học nhận đầu vào có độ dài tùy ý và ánh xạ sang đầu ra có độ dài cố định:
+Hàm băm đóng vai trò trung tâm trong kiến trúc blockchain. Một hàm băm $$ H $$ là một hàm toán học nhận đầu vào có độ dài tùy ý và ánh xạ sang đầu ra có độ dài cố định:
 
-\[
+$$
 H: \{0,1\}^* \rightarrow \{0,1\}^n
-\]
+$$
 
 Bitcoin sử dụng thuật toán **SHA-256** (Secure Hash Algorithm 256-bit), luôn tạo ra chuỗi đầu ra dài 256 bit.
 
 **Các tính chất quan trọng của hàm băm mật mã**:
 
 1. **Tính tất định (Deterministic)**: Cùng một đầu vào luôn cho ra đúng một đầu ra duy nhất:
-   \[
+   
+   $$
    H(x) = y \implies H(x) = y \text{ (luôn luôn)}
-   \]
+   $$
 
-2. **Kháng tiền ảnh (Pre-image Resistance)**: Cho trước giá trị băm \( h \), cực kỳ khó về mặt tính toán để tìm ra đầu vào \( x \) sao cho \( H(x) = h \).
-   - Độ phức tạp tìm kiếm vét cạn: \( O(2^n) \) với \( n = 256 \).
+2. **Kháng tiền ảnh (Pre-image Resistance)**: Cho trước giá trị băm $$ h $$, cực kỳ khó về mặt tính toán để tìm ra đầu vào $$ x $$ sao cho $$ H(x) = h $$.
+   - Độ phức tạp tìm kiếm vét cạn: $$ O(2^n) $$ với $$ n = 256 $$.
 
-3. **Kháng va chạm (Collision Resistance)**: Cực kỳ khó tìm được hai đầu vào khác nhau \( x_1 \neq x_2 \) sao cho \( H(x_1) = H(x_2) \).
-   - Theo nghịch lý ngày sinh (birthday paradox), cần khoảng \( 2^{n/2} \) phép thử, tức khoảng \( 2^{128} \) phép thử đối với SHA-256.
+3. **Kháng va chạm (Collision Resistance)**: Cực kỳ khó tìm được hai đầu vào khác nhau $$ x_1 \neq x_2 $$ sao cho $$ H(x_1) = H(x_2) $$.
+   - Theo nghịch lý ngày sinh (birthday paradox), cần khoảng $$ 2^{n/2} $$ phép thử, tức khoảng $$ 2^{128} $$ phép thử đối với SHA-256.
 
 4. **Hiệu ứng tuyết lở (Avalanche Effect)**: Chỉ cần thay đổi 1 bit ở đầu vào, trung bình 50% số bit ở đầu ra sẽ thay đổi một cách khó dự đoán.
 
@@ -212,7 +213,7 @@ Tính bất biến (immutability) bắt nguồn trực tiếp từ cơ chế li�
 ```
 
 **Lợi ích chính**:
-1. **Xác minh hiệu quả**: Kiểm tra một giao dịch có nằm trong block hay không chỉ cần \( O(\log n) \) giá trị băm.
+1. **Xác minh hiệu quả**: Kiểm tra một giao dịch có nằm trong block hay không chỉ cần $$ O(\log n) $$ giá trị băm.
 2. **Biểu diễn gọn nhẹ**: Phần đầu khối (block header) chỉ cần lưu Merkle root (32 byte) thay vì toàn bộ danh sách giao dịch (có thể lên tới hàng megabyte).
 3. **Xác minh thanh toán đơn giản hóa (SPV — Simplified Payment Verification)**: Các nút nhẹ (light client) có thể xác minh giao dịch mà không cần tải xuống toàn bộ blockchain.
 
@@ -232,59 +233,68 @@ Blockchain là một dạng cụ thể của công nghệ sổ cái phân tán (
 
 ### 4.1. Hàm băm — Định nghĩa chính xác
 
-Cho \( H: \{0,1\}^* \rightarrow \{0,1\}^{256} \) là hàm băm SHA-256.
+Cho $$ H: \{0,1\}^* \rightarrow \{0,1\}^{256} $$ là hàm băm SHA-256.
 
 **Các giả định về độ khó tính toán**:
 
 1. **Kháng tiền ảnh (Pre-image Resistance / Tính một chiều)**:
-   \[
+   
+   $$
    \Pr[\text{Adversary finds } x \text{ given } H(x)] < \frac{1}{2^{256}}
-   \]
-   (với mỗi phép thử ngẫu nhiên đơn lẻ, xác suất tìm đúng là \( 2^{-256} \)).
+   $$
+   
+   (với mỗi phép thử ngẫu nhiên đơn lẻ, xác suất tìm đúng là $$ 2^{-256} $$).
 
 2. **Kháng tiền ảnh thứ hai (Second Pre-image Resistance)**:
-   \[
+   
+   $$
    \text{Given } x_1, \text{ find } x_2 \neq x_1 \text{ such that } H(x_1) = H(x_2)
-   \]
-   Xác suất thành công mỗi phép thử: \( < 2^{-256} \).
+   $$
+   
+   Xác suất thành công mỗi phép thử: $$ < 2^{-256} $$.
 
 3. **Kháng va chạm (Collision Resistance)**:
-   \[
+   
+   $$
    \text{Find any } x_1 \neq x_2 \text{ such that } H(x_1) = H(x_2)
-   \]
-   Theo nghịch lý ngày sinh, cần khoảng \( 2^{128} \) phép thử.
+   $$
+   
+   Theo nghịch lý ngày sinh, cần khoảng $$ 2^{128} $$ phép thử.
 
 ### 4.2. Tính toàn vẹn của chuỗi (Chain Integrity)
 
-Tính toàn vẹn của blockchain được duy trì nhờ chuỗi liên kết băm. Xét một blockchain \( B = [B_0, B_1, ..., B_n] \), trong đó mỗi block \( B_i \) gồm:
-- Dữ liệu: \( D_i \)
-- Giá trị băm của block trước: \( h_{i-1} = H(B_{i-1}) \)
-- Giá trị băm hiện tại: \( h_i = H(B_i) = H(D_i || h_{i-1} || \text{metadata}_i) \)
+Tính toàn vẹn của blockchain được duy trì nhờ chuỗi liên kết băm. Xét một blockchain $$ B = [B_0, B_1, ..., B_n] $$, trong đó mỗi block $$ B_i $$ gồm:
+- Dữ liệu: $$ D_i $$
+- Giá trị băm của block trước: $$ h_{i-1} = H(B_{i-1}) $$
+- Giá trị băm hiện tại: $$ h_i = H(B_i) = H(D_i \Vert  h_{i-1} \Vert  \text{metadata}_i) $$
 
-Để sửa đổi block \( B_k \) mà không bị phát hiện, kẻ tấn công phải:
-1. Tính lại giá trị băm mới \( h_k' = H(D_k' || h_{k-1} || ...) \).
-2. Tính lại \( h_{k+1}' = H(D_{k+1} || h_k' || ...) \).
-3. Lặp lại cho toàn bộ các block \( B_{k+2}, ..., B_n \).
+Để sửa đổi block $$ B_k $$ mà không bị phát hiện, kẻ tấn công phải:
+1. Tính lại giá trị băm mới $$ h_k' = H(D_k' \Vert  h_{k-1} \Vert  ...) $$.
+2. Tính lại $$ h_{k+1}' = H(D_{k+1} \Vert  h_k' \Vert  ...) $$.
+3. Lặp lại cho toàn bộ các block $$ B_{k+2}, ..., B_n $$.
 4. Đuổi kịp và vượt qua chuỗi trung thực (nếu mạng dùng cơ chế Proof-of-Work).
 
 **Chi phí tính toán**:
-\[
-\text{Cost} = \sum_{i=k}^{n} \text{Work}(B_i) 
-\]
 
-Trong Proof-of-Work, \( \text{Work}(B_i) \) đòi hỏi tìm một giá trị `nonce` thỏa mãn:
-\[
+$$
+\text{Cost} = \sum_{i=k}^{n} \text{Work}(B_i) 
+$$
+
+Trong Proof-of-Work, $$ \text{Work}(B_i) $$ đòi hỏi tìm một giá trị `nonce` thỏa mãn:
+
+$$
 H(\text{block\_header}_i) < \text{Target}_i
-\]
+$$
 
 ### 4.3. Bằng chứng Merkle (Merkle Proof)
 
-Để chứng minh giao dịch \( T_x \) thuộc về một block có Merkle root là \( M_R \), bên xác minh (verifier) chỉ cần:
-- Giao dịch \( T_x \)
-- Đường dẫn xác thực (authentication path): \( [h_1, h_2, ..., h_{\log_2 n}] \)
+Để chứng minh giao dịch $$ T_x $$ thuộc về một block có Merkle root là $$ M_R $$, bên xác minh (verifier) chỉ cần:
+- Giao dịch $$ T_x $$
+- Đường dẫn xác thực (authentication path): $$ [h_1, h_2, ..., h_{\log_2 n}] $$
 
 Quá trình xác minh diễn ra lần lượt từ lá lên gốc:
-\[
+
+$$
 \begin{align}
 h_0 &= H(T_x) \\
 h_1' &= H(h_0 || h_1) \\
@@ -292,27 +302,27 @@ h_2' &= H(h_1' || h_2) \\
 &\vdots \\
 h_{\log_2 n}' &= M_R
 \end{align}
-\]
+$$
 
-Nếu kết quả cuối cùng \( h_{\log_2 n}' = M_R \), giao dịch được xác nhận là có mặt trong block.
+Nếu kết quả cuối cùng $$ h_{\log_2 n}' = M_R $$, giao dịch được xác nhận là có mặt trong block.
 
-**Độ phức tạp**: \( O(\log n) \) thay vì \( O(n) \).
+**Độ phức tạp**: $$ O(\log n) $$ thay vì $$ O(n) $$.
 
 ### 4.4. Khả năng chịu lỗi Byzantine (Byzantine Fault Tolerance)
 
-Trong một mạng phân tán gồm \( n \) nút, trong đó có tối đa \( f \) nút Byzantine (hỏng hóc hoặc hành xử ác ý), đồng thuận cổ điển theo mô hình BFT có thể đạt được khi:
+Trong một mạng phân tán gồm $$ n $$ nút, trong đó có tối đa $$ f $$ nút Byzantine (hỏng hóc hoặc hành xử ác ý), đồng thuận cổ điển theo mô hình BFT có thể đạt được khi:
 
-\[
+$$
 n \geq 3f + 1
-\]
+$$
 
-Nói cách khác, mạng cần có hơn 2/3 tổng số nút (cụ thể là ít nhất \( 2f + 1 \) nút) hoạt động trung thực.
+Nói cách khác, mạng cần có hơn 2/3 tổng số nút (cụ thể là ít nhất $$ 2f + 1 $$ nút) hoạt động trung thực.
 
 **Trực giác chứng minh**:
-- \( f \) nút Byzantine có thể không phản hồi hoặc gửi các thông điệp mâu thuẫn nhau.
-- Cần ít nhất \( f + 1 \) nút trung thực để tạo thành đa số áp đảo so với \( f \) nút ác ý.
-- Trong trường hợp xấu nhất khi \( f \) nút Byzantine im lặng và \( f \) nút khác nói dối, cần thêm \( f \) nút trung thực để đảm bảo đa số phiếu vẫn thuộc về các nút trung thực.
-- Tổng số nút tối thiểu: \( 2f + 1 \) nút trung thực + \( f \) nút Byzantine = \( 3f + 1 \).
+- $$ f $$ nút Byzantine có thể không phản hồi hoặc gửi các thông điệp mâu thuẫn nhau.
+- Cần ít nhất $$ f + 1 $$ nút trung thực để tạo thành đa số áp đảo so với $$ f $$ nút ác ý.
+- Trong trường hợp xấu nhất khi $$ f $$ nút Byzantine im lặng và $$ f $$ nút khác nói dối, cần thêm $$ f $$ nút trung thực để đảm bảo đa số phiếu vẫn thuộc về các nút trung thực.
+- Tổng số nút tối thiểu: $$ 2f + 1 $$ nút trung thực + $$ f $$ nút Byzantine = $$ 3f + 1 $$.
 
 ---
 
@@ -569,19 +579,20 @@ Nếu một kẻ tấn công kiểm soát hơn 50% năng lực đào (trong PoW)
 
 **Xác suất tấn công thành công trong PoW**:
 
-Giả sử kẻ tấn công nắm tỷ lệ sức mạnh băm \( q \), còn các thợ đào trung thực nắm \( p = 1 - q \). Xác suất kẻ tấn công đuổi kịp chuỗi trung thực sau khi đã bị dẫn trước \( z \) block là:
+Giả sử kẻ tấn công nắm tỷ lệ sức mạnh băm $$ q $$, còn các thợ đào trung thực nắm $$ p = 1 - q $$. Xác suất kẻ tấn công đuổi kịp chuỗi trung thực sau khi đã bị dẫn trước $$ z $$ block là:
 
-\[
+$$
 P_{\text{catch-up}} = \begin{cases}
 1 & \text{if } q \geq p \\
 \left(\frac{q}{p}\right)^z & \text{if } q < p
 \end{cases}
-\]
+$$
 
-Chẳng hạn, với \( q = 0.4 \) (40% sức mạnh băm), sau 6 xác nhận:
-\[
+Chẳng hạn, với $$ q = 0.4 $$ (40% sức mạnh băm), sau 6 xác nhận:
+
+$$
 P_{\text{catch-up}} = \left(\frac{0.4}{0.6}\right)^6 \approx 0.088 = 8.8\%
-\]
+$$
 
 **Biện pháp phòng vệ**: Chờ thêm nhiều xác nhận (confirmations). Trên mạng Bitcoin, các giao dịch giá trị lớn thường chờ 6 xác nhận (khoảng 1 giờ).
 
@@ -733,7 +744,7 @@ Blockchain:      DAG:
 **Nền tảng kỹ thuật**:
 - Hàm băm: SHA-256, kháng va chạm và kháng tiền ảnh.
 - Cấu trúc block: header, danh sách giao dịch và giá trị băm của block liền trước.
-- Cây Merkle: xác minh giao dịch hiệu quả với chi phí \( O(\log n) \).
+- Cây Merkle: xác minh giao dịch hiệu quả với chi phí $$ O(\log n) $$.
 - Liên kết chuỗi: cấu trúc phát hiện mọi thay đổi trái phép.
 
 **Ứng dụng tiêu biểu**:

@@ -125,7 +125,7 @@ Các bài 04.00–04.02 cung cấp nền tảng lý thuyết về bộ ba bất 
 
 1. Vì sao thời gian lưu giữ blob (~18 ngày) cần dài hơn thời gian chờ rút tiền 7 ngày của optimistic rollup?
 2. So sánh rủi ro tấn công trì hoãn (delay attack) trong giao thức tranh chấp của Arbitrum trước BoLD với giới hạn thời gian mà BoLD đảm bảo.
-3. Trong PeerDAS, nếu một nút chỉ lưu giữ 8/128 cột, xác suất phát hiện một blob không khả dụng thông qua \(k\) phép lấy mẫu độc lập được tính như thế nào (theo mô hình đơn giản)?
+3. Trong PeerDAS, nếu một nút chỉ lưu giữ 8/128 cột, xác suất phát hiện một blob không khả dụng thông qua $$k$$ phép lấy mẫu độc lập được tính như thế nào (theo mô hình đơn giản)?
 
 ---
 ✅ **Kết thúc bài học tùy chọn**

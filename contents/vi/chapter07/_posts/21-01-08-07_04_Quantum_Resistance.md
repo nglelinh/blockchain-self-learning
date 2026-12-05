@@ -76,9 +76,9 @@ contract QuantumSafeWallet {
 
 Mức độ bảo mật của lược đồ chữ ký lai trong giai đoạn chuyển tiếp (khi yêu cầu cả hai chữ ký đều hợp lệ):
 
-\[
+$$
 \text{Security}_{\text{hybrid}} = \max(\text{Security}_{\text{classical}}, \text{Security}_{\text{PQ}})
-\]
+$$
 
 Hệ thống vẫn an toàn chừng nào ít nhất một trong hai lược đồ chưa bị phá vỡ, mang lại cơ chế bảo vệ thận trọng và liên tục.
 

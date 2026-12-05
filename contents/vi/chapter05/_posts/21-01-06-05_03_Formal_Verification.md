@@ -32,7 +32,7 @@ Nhà khoa học máy tính huyền thoại Edsger Dijkstra từng nói một câ
 
 Phát triển phần mềm truyền thống chủ yếu dựa vào kiểm thử — chạy chương trình với nhiều đầu vào khác nhau và đối chiếu kết quả. Kiểm thử giúp phát hiện lỗi nhưng không thể chứng minh sự vắng mặt của lỗi. Nhà khoa học máy tính **Edsger Dijkstra** từng nhận định rằng kiểm thử chương trình chỉ có thể chứng minh sự tồn tại của lỗi, chứ không bao giờ chứng minh được rằng chương trình không có lỗi. Với ứng dụng thông thường, điều này có thể chấp nhận được vì lỗi có thể vá và thiệt hại thường có giới hạn. Ngược lại, hợp đồng thông minh không thể sửa trực tiếp sau khi triển khai, khiến lỗ hổng tồn tại vĩnh viễn cùng rủi ro tài chính rất cao.
 
-Xác minh hình thức bắt nguồn từ khoa học máy tính hàn lâm, gắn liền với công trình của **Tony Hoare** về tính đúng đắn của chương trình trong thập niên 1960–1970. Hoare đã đưa ra **ngữ nghĩa tiên đề (axiomatic semantics)** và **logic Hoare** — khuôn khổ toán học để suy luận về chương trình. Với tiền điều kiện \(P\), chương trình \(S\) và hậu điều kiện \(Q\), bộ ba Hoare \(\{P\} S \{Q\}\) phát biểu rằng: nếu \(P\) đúng trước khi thực thi \(S\), thì \(Q\) sẽ đúng sau khi \(S\) kết thúc. Việc chứng minh chương trình đúng quy về việc chứng minh mọi bộ ba Hoare liên quan đều hợp lệ.
+Xác minh hình thức bắt nguồn từ khoa học máy tính hàn lâm, gắn liền với công trình của **Tony Hoare** về tính đúng đắn của chương trình trong thập niên 1960–1970. Hoare đã đưa ra **ngữ nghĩa tiên đề (axiomatic semantics)** và **logic Hoare** — khuôn khổ toán học để suy luận về chương trình. Với tiền điều kiện $$P$$, chương trình $$S$$ và hậu điều kiện $$Q$$, bộ ba Hoare $$\{P\} S \{Q\}$$ phát biểu rằng: nếu $$P$$ đúng trước khi thực thi $$S$$, thì $$Q$$ sẽ đúng sau khi $$S$$ kết thúc. Việc chứng minh chương trình đúng quy về việc chứng minh mọi bộ ba Hoare liên quan đều hợp lệ.
 
 Nhu cầu ứng dụng xác minh hình thức cho hợp đồng thông minh trở nên cấp thiết sau vụ tấn công The DAO năm 2016. Việc **50 triệu USD bị đánh cắp** qua lỗ hổng tái nhập cho thấy kiểm thử đơn thuần là chưa đủ đối với các hợp đồng quản lý giá trị lớn. Cộng đồng nghiên cứu đã phát triển nhiều công cụ chuyên biệt cho lĩnh vực này: **Runtime Verification** xây dựng **K Framework** để hình thức hóa ngữ nghĩa EVM; **Certora** phát triển **Certora Prover** cho Solidity; **Trail of Bits** tạo ra **Manticore** phục vụ thực thi ký hiệu (symbolic execution); cùng các hệ thống hàn lâm như **Why3**, **Isabelle/HOL** và **Coq**.
 
@@ -50,9 +50,9 @@ Tuy nhiên, việc đưa xác minh hình thức vào quy trình phát triển v�
 
 ## 2. Hiểu biết trực quan
 
-Để hình dung trực quan về xác minh hình thức, hãy so sánh với kiểm thử truyền thống qua một ví dụ cụ thể. Xét một hàm cộng hai số. Kiểm thử truyền thống thử các cặp đầu vào mẫu (`1+2=3`, `10+5=15`, `100+200=300`) và kiểm tra kết quả. Sau 1.000 ca kiểm thử đạt yêu cầu, ta có mức độ tin cậy nhất định, nhưng không thể kiểm tra toàn bộ không gian đầu vào — với số nguyên 256-bit, có tới \(2^{512}\) cặp đầu vào khác nhau, nhiều hơn số nguyên tử trong vũ trụ, nên một lỗi ẩn vẫn có thể tồn tại ở tổ hợp chưa từng được thử.
+Để hình dung trực quan về xác minh hình thức, hãy so sánh với kiểm thử truyền thống qua một ví dụ cụ thể. Xét một hàm cộng hai số. Kiểm thử truyền thống thử các cặp đầu vào mẫu (`1+2=3`, `10+5=15`, `100+200=300`) và kiểm tra kết quả. Sau 1.000 ca kiểm thử đạt yêu cầu, ta có mức độ tin cậy nhất định, nhưng không thể kiểm tra toàn bộ không gian đầu vào — với số nguyên 256-bit, có tới $$2^{512}$$ cặp đầu vào khác nhau, nhiều hơn số nguyên tử trong vũ trụ, nên một lỗi ẩn vẫn có thể tồn tại ở tổ hợp chưa từng được thử.
 
-Ngược lại, xác minh hình thức chứng minh hàm đúng cho **tất cả** đầu vào bằng toán học. Đặc tả phát biểu: "Hàm trả về tổng của hai đầu vào", và phép chứng minh cho thấy với mọi \(a\) và \(b\), hàm luôn trả về \(a+b\). Với phép cộng đơn giản, chứng minh rất ngắn gọn; với hợp đồng thông minh có máy trạng thái phức tạp, quá trình chứng minh khó hơn nhiều nhưng mang lại mức độ chắc chắn mà kiểm thử đơn thuần không thể đạt tới.
+Ngược lại, xác minh hình thức chứng minh hàm đúng cho **tất cả** đầu vào bằng toán học. Đặc tả phát biểu: "Hàm trả về tổng của hai đầu vào", và phép chứng minh cho thấy với mọi $$a$$ và $$b$$, hàm luôn trả về $$a+b$$. Với phép cộng đơn giản, chứng minh rất ngắn gọn; với hợp đồng thông minh có máy trạng thái phức tạp, quá trình chứng minh khó hơn nhiều nhưng mang lại mức độ chắc chắn mà kiểm thử đơn thuần không thể đạt tới.
 
 Xét hợp đồng quản lý số dư token với hàm `transfer`. Kiểm thử chỉ kiểm tra các kịch bản cụ thể như Alice chuyển 10 token cho Bob hoặc Charlie chuyển 100 token cho David. Xác minh hình thức chứng minh các thuộc tính tổng quát cho mọi trạng thái và mọi giao dịch: hàm chuyển tiền không bao giờ tự tạo ra token mới (bảo toàn), chuyển từ Alice sang Bob luôn giảm số dư của Alice và tăng số dư của Bob đúng một lượng bằng nhau (chuyển trạng thái đúng), và tổng cung luôn bất biến qua mọi lần chuyển (bảo toàn bất biến).
 
@@ -72,24 +72,27 @@ Các thuộc tính thường được xác minh chia thành bốn nhóm chính:
 
 Nền tảng của xác minh hình thức là **ngữ nghĩa hình thức (formal semantics)** — định nghĩa toán học chính xác cho ý nghĩa của từng câu lệnh trong ngôn ngữ lập trình. Ngữ nghĩa EVM mô tả chính xác từng mã lệnh (opcode) làm gì, thay đổi trạng thái ra sao và tiêu tốn bao nhiêu gas. Dự án **KEVM** đã hình thức hóa ngữ nghĩa EVM bằng K Framework, tạo ra một đặc tả hình thức có thể thực thi vừa đóng vai trò tài liệu, vừa làm cơ sở cho xác minh.
 
-**Logic Hoare** cung cấp khung suy luận cho các chương trình mệnh lệnh. Bộ ba Hoare \(\{P\} S \{Q\}\) khẳng định rằng nếu tiền điều kiện \(P\) đúng trước khi thực thi \(S\), thì hậu điều kiện \(Q\) đúng sau khi thực thi \(S\). Các quy tắc suy diễn cho phép ghép nhiều bộ ba để suy luận về chương trình lớn hơn:
+**Logic Hoare** cung cấp khung suy luận cho các chương trình mệnh lệnh. Bộ ba Hoare $$\{P\} S \{Q\}$$ khẳng định rằng nếu tiền điều kiện $$P$$ đúng trước khi thực thi $$S$$, thì hậu điều kiện $$Q$$ đúng sau khi thực thi $$S$$. Các quy tắc suy diễn cho phép ghép nhiều bộ ba để suy luận về chương trình lớn hơn:
 
 **Ghép tuần tự (Sequential composition)**:
-\[
+
+$$
 \frac{\{P\} S_1 \{Q\}, \quad \{Q\} S_2 \{R\}}{\{P\} S_1; S_2 \{R\}}
-\]
+$$
 
 **Rẽ nhánh có điều kiện (Conditional)**:
-\[
+
+$$
 \frac{\{P \land B\} S_1 \{Q\}, \quad \{P \land \neg B\} S_2 \{Q\}}{\{P\} \text{if } B \text{ then } S_1 \text{ else } S_2 \{Q\}}
-\]
+$$
 
 **Bất biến vòng lặp (Loop invariant)**:
-\[
-\frac{\{I \land B\} S \{I\}}{\{I\} \text{while } B \text{ do } S \{I \land \neg B\}}
-\]
 
-Trong đó \(I\) là bất biến vòng lặp — thuộc tính luôn đúng sau mỗi lần lặp.
+$$
+\frac{\{I \land B\} S \{I\}}{\{I\} \text{while } B \text{ do } S \{I \land \neg B\}}
+$$
+
+Trong đó $$I$$ là bất biến vòng lặp — thuộc tính luôn đúng sau mỗi lần lặp.
 
 Áp dụng cho Solidity với một hàm `transfer` đơn giản:
 
@@ -103,18 +106,19 @@ function transfer(address to, uint amount) public {
 ```
 
 Đặc tả hình thức tương ứng:
-\[
+
+$$
 \begin{align}
 P: & \quad \text{balances}[sender] \geq amount \\
 Q: & \quad \text{balances}'[sender] = \text{balances}[sender] - amount \\
    & \quad \land \text{balances}'[to] = \text{balances}[to] + amount \\
    & \quad \land \sum \text{balances}' = \sum \text{balances}
 \end{align}
-\]
+$$
 
 Các nghĩa vụ chứng minh (proof obligations) sẽ kiểm tra rằng từng dòng lệnh đều bảo toàn các quan hệ đã nêu.
 
-**Thực thi ký hiệu (Symbolic execution)** duyệt các nhánh thực thi bằng biến ký hiệu (\(x\), \(y\)) thay vì giá trị cụ thể (5, 10). Các điều kiện rẽ nhánh được tích lũy thành hệ ràng buộc ký hiệu. Cuối mỗi nhánh, bộ giải ràng buộc (SMT solver) kiểm tra xem có tồn tại giá trị đầu vào nào khiến **điều kiện khẳng định (assertion) bị vi phạm** hay không: nếu tìm thấy nghiệm thỏa mãn trạng thái lỗi (SAT), tức là tồn tại lỗi kèm phản ví dụ; nếu vô nghiệm (UNSAT), nhánh đó an toàn.
+**Thực thi ký hiệu (Symbolic execution)** duyệt các nhánh thực thi bằng biến ký hiệu ($$x$$, $$y$$) thay vì giá trị cụ thể (5, 10). Các điều kiện rẽ nhánh được tích lũy thành hệ ràng buộc ký hiệu. Cuối mỗi nhánh, bộ giải ràng buộc (SMT solver) kiểm tra xem có tồn tại giá trị đầu vào nào khiến **điều kiện khẳng định (assertion) bị vi phạm** hay không: nếu tìm thấy nghiệm thỏa mãn trạng thái lỗi (SAT), tức là tồn tại lỗi kèm phản ví dụ; nếu vô nghiệm (UNSAT), nhánh đó an toàn.
 
 ```python
 def symbolic_execution_example():
@@ -158,26 +162,27 @@ def symbolic_execution_example():
 
 Đặc tả hình thức yêu cầu phát biểu hành vi mong muốn bằng ngôn ngữ toán học chính xác. Với token ERC-20, bất biến nền tảng là tổng số dư của mọi địa chỉ luôn bằng tổng cung:
 
-\[
+$$
 \forall t: \quad \sum_{a \in \text{addresses}} \text{balanceOf}(a, t) = \text{totalSupply}
-\]
+$$
 
 Hàm `transfer` phải bảo toàn bất biến này:
 
-\[
+$$
 \{B_1 + B_2 = S\} \quad \text{transfer}(from, to, v) \quad \{B_1' + B_2' = S\}
-\]
+$$
 
-Trong đó \(B_1 = \text{balanceOf}(from)\), \(B_2 = \text{balanceOf}(to)\), và \(S = \text{totalSupply}\).
+Trong đó $$B_1 = \text{balanceOf}(from)$$, $$B_2 = \text{balanceOf}(to)$$, và $$S = \text{totalSupply}$$.
 
 Khai triển biểu thức:
-\[
+
+$$
 \begin{align}
 B_1' &= B_1 - v \\
 B_2' &= B_2 + v \\
 B_1' + B_2' &= (B_1 - v) + (B_2 + v) = B_1 + B_2 = S \quad \checkmark
 \end{align}
-\]
+$$
 
 Như vậy, bất biến được bảo toàn.
 
@@ -308,7 +313,7 @@ rule transferPreservesTotal(address from, address to, uint amount) {
 ## 6. Thách thức, tấn công và sự đánh đổi
 
 - **Thách thức đặc tả (Specification challenge)**: Các thuộc tính cần kiểm chứng phải được phát biểu đúng và đầy đủ. Một đặc tả thiếu sót có thể tạo ra cảm giác an toàn giả tạo — hợp đồng được chứng minh đúng nhưng chỉ trên một tập thuộc tính chưa hoàn chỉnh. Chẳng hạn, hợp đồng The DAO vẫn có thể vượt qua xác minh nếu đặc tả bỏ sót ràng buộc về tái nhập. Việc xác định đúng các thuộc tính cốt lõi đòi hỏi trình độ chuyên môn cao.
-- **Bùng nổ trạng thái (State explosion)**: Hạn chế phạm vi áp dụng của kiểm tra mô hình. Một hợp đồng có \(n\) biến logic đã có \(2^n\) trạng thái; khi có thêm các biến số nguyên 256-bit, không gian trạng thái trở nên khổng lồ. Các kỹ thuật trừu tượng hóa giúp giảm tải nhưng có thể gây sai lệch tinh vi giữa mô hình trừu tượng và mã triển khai thực tế.
+- **Bùng nổ trạng thái (State explosion)**: Hạn chế phạm vi áp dụng của kiểm tra mô hình. Một hợp đồng có $$n$$ biến logic đã có $$2^n$$ trạng thái; khi có thêm các biến số nguyên 256-bit, không gian trạng thái trở nên khổng lồ. Các kỹ thuật trừu tượng hóa giúp giảm tải nhưng có thể gây sai lệch tinh vi giữa mô hình trừu tượng và mã triển khai thực tế.
 - **Bài toán chi phí — lợi ích**: Xác minh hình thức đòi hỏi nhiều tuần đến nhiều tháng làm việc của chuyên gia cùng công cụ và tài nguyên tính toán chuyên dụng, trong khi hiệu quả phòng ngừa khó thấy rõ cho đến khi sự cố xảy ra. Với hợp đồng nhỏ, chi phí có thể vượt quá mức rủi ro; với các giao thức quản lý hàng tỷ USD, khoản đầu tư này là hợp lý, còn ở nhóm dự án tầm trung, ngưỡng quyết định vẫn chưa rõ ràng.
 
 ---

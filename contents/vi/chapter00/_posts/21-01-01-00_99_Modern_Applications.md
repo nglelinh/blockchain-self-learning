@@ -63,19 +63,19 @@ Nếu các bài cốt lõi của Chapter 00 giới thiệu hàm băm như dấu 
 
 ### 2.1. Từ cây Merkle tới cây Verkle và cam kết KZG
 
-Cây Merkle trong bài 00.02 cho phép chứng minh giao dịch \(T\) nằm trong block bằng một đường dẫn gồm \(O(\log n)\) giá trị băm. Cây Verkle (Kuszmaul 2018; Dankrad Feist và nhóm nghiên cứu Ethereum giai đoạn 2021–2024) thay thế các giá trị băm dọc đường đi bằng **cam kết vector (vector commitment)** — cụ thể trong thực tế là cam kết KZG trên đa thức. Nhờ đó, kích thước bằng chứng thành viên trở thành *hằng số* (chỉ vài phần tử nhóm toán học) thay vì tăng theo \(\log n\), đánh đổi thêm chi phí xác minh để nén đáng kể dữ liệu chứng minh (witness) khi trạng thái Ethereum vượt hàng trăm GB.
+Cây Merkle trong bài 00.02 cho phép chứng minh giao dịch $$T$$ nằm trong block bằng một đường dẫn gồm $$O(\log n)$$ giá trị băm. Cây Verkle (Kuszmaul 2018; Dankrad Feist và nhóm nghiên cứu Ethereum giai đoạn 2021–2024) thay thế các giá trị băm dọc đường đi bằng **cam kết vector (vector commitment)** — cụ thể trong thực tế là cam kết KZG trên đa thức. Nhờ đó, kích thước bằng chứng thành viên trở thành *hằng số* (chỉ vài phần tử nhóm toán học) thay vì tăng theo $$\log n$$, đánh đổi thêm chi phí xác minh để nén đáng kể dữ liệu chứng minh (witness) khi trạng thái Ethereum vượt hàng trăm GB.
 
 Bạn không cần học lại định nghĩa hàm băm. Điểm cốt lõi là trong *cùng bài toán chứng minh thành viên*, đối tượng mật mã chuyển từ:
 
-\[
+$$
 \pi_{\text{Merkle}} = \big(h_1, h_2, \ldots, h_{\log n}\big)
-\]
+$$
 
 sang một mở cam kết (opening):
 
-\[
+$$
 \pi_{\text{KZG}} = \big(C, y, \pi\big) \quad\text{sao cho}\quad e\big(\pi, [s-z]G_2\big) = e\big(C - [y]G_1, G_2\big).
-\]
+$$
 
 KZG cũng chính là cơ chế mà EIP-4844 sử dụng để cam kết dữ liệu blob: lớp thực thi (execution layer) chỉ nhìn thấy *giá trị băm có phiên bản (versioned hash)* của cam kết, còn lớp đồng thuận (consensus layer) lưu trữ dữ liệu blob trong khoảng 4096 epoch (~18 ngày) rồi cắt tỉa (prune). Đây có thể xem là một dạng cam kết dữ liệu tạm thời: tính bất biến của *cam kết* không đòi hỏi phải lưu trữ vĩnh viễn toàn bộ *dữ liệu gốc*.
 
@@ -89,7 +89,7 @@ Nâng cấp Dencun (Cancun-Deneb) đã kích hoạt proto-danksharding trên m�
 
 ### 2.3. Chữ ký: từ ECDSA đơn lẻ tới gộp chữ ký BLS và mô hình tài khoản khả trình
 
-Bài 00.03 trình bày thuật toán ECDSA trên đường cong `secp256k1`. Beacon chain của Ethereum lựa chọn BLS (trên đường cong BLS12-381) nhờ tính tuyến tính: \(n\) chữ ký trên cùng một thông điệp có thể được gộp thành một chữ ký duy nhất. [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537) (trong nâng cấp Pectra tháng 5 năm 2025) bổ sung hàm tiền biên dịch (precompile) cho BLS12-381 trên lớp thực thi, giúp hợp đồng thông minh xác minh trực tiếp trên cùng đường cong mà lớp đồng thuận sử dụng.
+Bài 00.03 trình bày thuật toán ECDSA trên đường cong `secp256k1`. Beacon chain của Ethereum lựa chọn BLS (trên đường cong BLS12-381) nhờ tính tuyến tính: $$n$$ chữ ký trên cùng một thông điệp có thể được gộp thành một chữ ký duy nhất. [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537) (trong nâng cấp Pectra tháng 5 năm 2025) bổ sung hàm tiền biên dịch (precompile) cho BLS12-381 trên lớp thực thi, giúp hợp đồng thông minh xác minh trực tiếp trên cùng đường cong mà lớp đồng thuận sử dụng.
 
 Song song với đó, mô hình truyền thống coi mỗi tài khoản chỉ là một cặp khóa cũng được mở rộng. [EIP-4337](https://eips.ethereum.org/EIPS/eip-4337) (hợp đồng EntryPoint chuẩn triển khai năm 2023) đưa các thành phần `UserOperation`, `bundler` và `paymaster` vào *tầng ứng dụng*. [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) (trong Pectra) cho phép EOA ký một thông điệp ủy quyền để *gắn mã hợp đồng tạm thời* — hỗ trợ gộp giao dịch, tài trợ phí gas và khôi phục tài khoản xã hội — mà không cần đổi địa chỉ ví. Chữ ký vẫn chứng minh quyền kiểm soát, nhưng *đối tượng được ủy quyền* nay có thể là hợp đồng thông minh thay vì chỉ dựa vào lệnh `ecrecover`.
 
@@ -136,7 +136,7 @@ Các bài 00.00–00.03 vẫn là tài liệu cốt lõi giải thích *vì sao*
 
 ## 7. Bài tập định hướng
 
-1. So sánh độ dài bằng chứng Merkle (với trạng thái Ethereum khoảng \(2^{28}\) lá) với một mở cam kết KZG. Đại lượng nào quan trọng hơn đối với *nút nhẹ (light client)*?
+1. So sánh độ dài bằng chứng Merkle (với trạng thái Ethereum khoảng $$2^{28}$$ lá) với một mở cam kết KZG. Đại lượng nào quan trọng hơn đối với *nút nhẹ (light client)*?
 2. Đọc phần vòng đời blob trong EIP-4844. Vì sao thời gian lưu trữ khoảng 18 ngày là đủ cho cửa sổ rút tiền 7 ngày của optimistic rollup?
 3. Viết bốn câu phân biệt EIP-4337 và EIP-7702: đề xuất nào thay đổi tầng giao thức đồng thuận, đề xuất nào chỉ hoạt động qua mempool thay thế (alt-mempool)?
 

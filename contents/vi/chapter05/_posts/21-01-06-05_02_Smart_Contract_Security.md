@@ -513,19 +513,21 @@ Final: Attacker stole 3.6M ETH with 1 ETH deposit!
 
 ### 4.1. Phân tích toán học tấn công tái nhập
 
-Gọi \( B_a \) là số dư của kẻ tấn công và \( B_c \) là tổng số dư của hợp đồng.
+Gọi $$ B_a $$ là số dư của kẻ tấn công và $$ B_c $$ là tổng số dư của hợp đồng.
 
 **Rút tiền bình thường**:
-\[
+
+$$
 \begin{align}
 B_a(t) &\xrightarrow{\text{check}} B_a(t) \geq w \\
 B_c(t) &\xrightarrow{\text{send}} B_c(t) - w \\
 B_a(t) &\xrightarrow{\text{update}} B_a(t) - w
 \end{align}
-\]
+$$
 
 **Khi xảy ra tấn công tái nhập**:
-\[
+
+$$
 \begin{align}
 B_a(0) &= 1 \\
 B_c(0) &= 1000 \\
@@ -540,12 +542,13 @@ B_c(0) &= 1000 \\
 \text{After } n \text{ calls: } B_c(n) &= 1000 - n \\
 B_a \text{ never updated during attack!}
 \end{align}
-\]
+$$
 
 **Số lần rút tối đa có thể khai thác**:
-\[
+
+$$
 n_{\max} = \left\lfloor \frac{B_c(0)}{w} \right\rfloor = \left\lfloor \frac{1000}{1} \right\rfloor = 1000
-\]
+$$
 
 Kẻ tấn công có thể rút cạn lượng tài sản gấp 1.000 lần số tiền ban đầu đã gửi vào.
 
@@ -563,9 +566,10 @@ function distributeRewards(address[] memory recipients) public {
 ```
 
 **Điều kiện xảy ra tấn công**:
-\[
+
+$$
 n_{\text{recipients}} > \frac{\text{Block Gas Limit}}{\text{Gas per iteration}}
-\]
+$$
 
 ```
 Block gas limit: 30M
@@ -594,14 +598,14 @@ function claimReward() public {
 
 **Lợi nhuận từ front-running**:
 
-\[
+$$
 \text{Profit} = (P_{\text{after}} - P_{\text{before}}) \times Q - \text{Gas Cost}
-\]
+$$
 
 Trong đó:
-- \( P_{\text{before}} \): mức giá trước giao dịch của nạn nhân.
-- \( P_{\text{after}} \): mức giá sau giao dịch của nạn nhân.
-- \( Q \): khối lượng giao dịch.
+- $$ P_{\text{before}} $$: mức giá trước giao dịch của nạn nhân.
+- $$ P_{\text{after}} $$: mức giá sau giao dịch của nạn nhân.
+- $$ Q $$: khối lượng giao dịch.
 
 **Ví dụ**:
 ```

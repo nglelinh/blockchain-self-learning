@@ -107,29 +107,34 @@ Some altcoins: Scalability + Decentralization → Questionable Security
 Các giới hạn vật lý cơ bản của mạng ngang hàng:
 
 1. **Băng thông (Bandwidth)**: Mỗi nút đầy đủ cần nhận toàn bộ giao dịch:
-   \[
+   
+   $$
    \text{Bandwidth Required} = \text{TPS} \times \text{Avg TX Size} \times 8 \text{ bits/byte}
-   \]
+   $$
    
    Với 10.000 TPS:
-   \[
+   
+   $$
    10000 \times 250 \text{ bytes} \times 8 = 20 \text{ Mbps minimum}
-   \]
+   $$
 
 2. **Lưu trữ (Storage)**: Mỗi nút đầy đủ lưu giữ toàn bộ lịch sử chuỗi:
-   \[
+   
+   $$
    \text{Growth Rate} = \text{TPS} \times \text{Avg TX Size} \times 86400 \text{ seconds/day}
-   \]
+   $$
    
    Với 10.000 TPS:
-   \[
+   
+   $$
    10000 \times 250 \times 86400 = 216 \text{ GB/day!}
-   \]
+   $$
 
 3. **Tính toán (Computation)**: Mỗi nút phải xác thực toàn bộ giao dịch:
-   \[
+   
+   $$
    \text{CPU Required} \propto \text{TPS} \times \text{Validation Cost}
-   \]
+   $$
 
 **Các giai đoạn tìm kiếm giải pháp mở rộng**:
 
@@ -345,19 +350,21 @@ Throughput: 2× with 2 shards, 64× with 64 shards!
 
 **Giới hạn xử lý giao dịch**:
 
-\[
+$$
 \text{TPS}_{\max} = \frac{\text{Block Size}}{\text{Avg TX Size} \times \text{Block Time}}
-\]
+$$
 
 **Bitcoin**:
-\[
+
+$$
 \text{TPS} = \frac{1 \text{ MB}}{250 \text{ bytes} \times 600 \text{ s}} = \frac{1,000,000}{150,000} \approx 7 \text{ TPS}
-\]
+$$
 
 **Ethereum** (trước The Merge):
-\[
+
+$$
 \text{TPS} = \frac{15M \text{ gas}}{21000 \text{ gas/TX} \times 13 \text{ s}} \approx 55 \text{ TPS}
-\]
+$$
 
 Trong thực tế, thông lượng chỉ đạt khoảng 15–30 TPS do nhiều giao dịch tương tác hợp đồng thông minh tiêu thụ lượng gas cao hơn mức 21.000 gas cơ bản.
 
@@ -643,20 +650,20 @@ class ZKRollup:
 
 **TPS tối đa theo lý thuyết**:
 
-\[
+$$
 \text{TPS}_{\max} = \frac{B_{\max}}{T_{\min} \times S_{\text{avg}}}
-\]
+$$
 
 Trong đó:
-- \( B_{\max} \) là kích thước khối tối đa (byte).
-- \( T_{\min} \) là thời gian tạo khối tối thiểu (giây).
-- \( S_{\text{avg}} \) là kích thước trung bình một giao dịch (byte).
+- $$ B_{\max} $$ là kích thước khối tối đa (byte).
+- $$ T_{\min} $$ là thời gian tạo khối tối thiểu (giây).
+- $$ S_{\text{avg}} $$ là kích thước trung bình một giao dịch (byte).
 
 **Khi sử dụng Rollup**:
 
-\[
+$$
 \text{TPS}_{\text{rollup}} = \text{TPS}_{\text{L1}} \times \frac{S_{\text{L1 TX}}}{S_{\text{compressed}}}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -673,28 +680,28 @@ With multiple rollups: 165 × 100 = 16,500 TPS!
 
 **Dung lượng kênh**:
 
-Với một kênh hai chiều trong đó mỗi bên nạp số dư \( B \):
+Với một kênh hai chiều trong đó mỗi bên nạp số dư $$ B $$:
 
-\[
+$$
 \text{Capacity} = 2B \quad \text{(bidirectional)}
-\]
+$$
 
 **Quy mô mạng lưới** (khi định tuyến):
 
-Với mạng gồm \( n \) nút và trung bình \( c \) kênh trên mỗi nút:
+Với mạng gồm $$ n $$ nút và trung bình $$ c $$ kênh trên mỗi nút:
 
-\[
+$$
 \text{Total Channels} \approx \frac{nc}{2}
-\]
+$$
 
 **Thông lượng** (không bị giới hạn bởi thời gian tạo khối):
 
-\[
+$$
 \text{TPS}_{\text{Lightning}} \approx \infty \quad \text{(limited only by network bandwidth)}
-\]
+$$
 
 **Các giới hạn thực tế**:
-- Độ phức tạp tìm đường: \( O(|E| \log |V|) \) (thuật toán Dijkstra).
+- Độ phức tạp tìm đường: $$ O(\vert E\vert  \log \vert V\vert ) $$ (thuật toán Dijkstra).
 - Ràng buộc thanh khoản trên từng chặng.
 - Yêu cầu các nút tham gia phải trực tuyến.
 
@@ -702,11 +709,11 @@ Với mạng gồm \( n \) nút và trung bình \( c \) kênh trên mỗi nút:
 
 **Lượng dữ liệu cần đăng lên L1** (Optimistic Rollup):
 
-Với một lô gồm \( n \) giao dịch:
+Với một lô gồm $$ n $$ giao dịch:
 
-\[
+$$
 \text{Data} = n \times (\text{Compressed TX}) + \text{State Root}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -731,13 +738,13 @@ Savings: 99.7%!
 
 **Ngưỡng kiểm soát shard**:
 
-Xét hệ thống có \( n \) shard, mỗi shard gồm \( m \) validator và kẻ tấn công kiểm soát tỷ lệ \( \alpha \) tổng lượng stake. Trong mô hình đơn giản xét xác suất kẻ tấn công kiểm soát toàn bộ \( m \) validator của ít nhất một shard:
+Xét hệ thống có $$ n $$ shard, mỗi shard gồm $$ m $$ validator và kẻ tấn công kiểm soát tỷ lệ $$ \alpha $$ tổng lượng stake. Trong mô hình đơn giản xét xác suất kẻ tấn công kiểm soát toàn bộ $$ m $$ validator của ít nhất một shard:
 
-\[
+$$
 P(\text{corrupt}) = 1 - \left(1 - \alpha^{m}\right)^n
-\]
+$$
 
-Trong đó \( m \) là số validator trên mỗi shard (lưu ý rằng trong thực tế kẻ tấn công chỉ cần kiểm soát ngưỡng 2/3 số validator của một shard; xác suất khi đó được tính theo phân phối nhị thức).
+Trong đó $$ m $$ là số validator trên mỗi shard (lưu ý rằng trong thực tế kẻ tấn công chỉ cần kiểm soát ngưỡng 2/3 số validator của một shard; xác suất khi đó được tính theo phân phối nhị thức).
 
 **Ví dụ**:
 ```
@@ -759,9 +766,9 @@ P(2/3 of 156) = ...calculating via binomial distribution...
 
 **Hệ số giảm chi phí**:
 
-\[
+$$
 R = \frac{\text{Cost}_{\text{L1}}}{\text{Cost}_{\text{L2}}} = \frac{S_{\text{L1 TX}}}{S_{\text{calldata}}}
-\]
+$$
 
 **Optimistic Rollup**:
 ```

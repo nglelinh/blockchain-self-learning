@@ -113,7 +113,7 @@ Bitcoin thường được so sánh với vàng vật chất qua các đặc tí
 **Bitcoin**:
 - Khan hiếm: Giới hạn cứng 21 triệu BTC trong mã giao thức.
 - Bền vững: Tồn tại chừng nào mạng lưới blockchain còn hoạt động.
-- Chia nhỏ linh hoạt: Chia tới 8 chữ số thập phân (\( 0.00000001 \) BTC = 1 satoshi).
+- Chia nhỏ linh hoạt: Chia tới 8 chữ số thập phân ($$ 0.00000001 $$ BTC = 1 satoshi).
 - Có tính thay thế về mặt kỹ thuật: Mỗi đơn vị BTC tuân theo cùng một quy tắc giao thức.
 - Được chấp nhận bởi hàng triệu người dùng trên thế giới.
 - Hoàn toàn kỹ thuật số: Chuyển giao qua Internet không phụ thuộc biên giới địa lý.
@@ -390,7 +390,7 @@ Các nút đầy đủ thường lưu tập UTXO trong bộ nhớ đệm để t
 
 ### 4.1. Quy trình sinh địa chỉ Bitcoin
 
-\[
+$$
 \begin{align}
 \text{Private Key} &\xrightarrow{\text{random}} k \in [1, n-1] \\
 \text{Public Key} &= k \times G = (x, y) \\
@@ -404,7 +404,7 @@ Các nút đầy đủ thường lưu tập UTXO trong bộ nhớ đệm để t
 \text{Address Bytes} &= \text{Versioned Hash} || \text{Checksum} \\
 \text{Bitcoin Address} &= \text{Base58}(\text{Address Bytes})
 \end{align}
-\]
+$$
 
 **Ví dụ minh họa**:
 ```
@@ -426,15 +426,15 @@ Address (Base58Check):
 
 Bitcoin tự động điều chỉnh độ khó đào sau mỗi 2.016 block (khoảng 2 tuần) để giữ thời gian tạo block trung bình ở mức 10 phút:
 
-\[
+$$
 \text{New Difficulty} = \text{Old Difficulty} \times \frac{\text{2 weeks}}{\text{Actual Time}}
-\]
+$$
 
 Chính xác hơn theo ngưỡng mục tiêu (target):
 
-\[
+$$
 \text{New Target} = \text{Old Target} \times \frac{\text{Actual Time (2016 blocks)}}{\text{Expected Time (20160 minutes)}}
-\]
+$$
 
 **Các ràng buộc**:
 - Biên độ điều chỉnh tối đa trong một kỳ: không quá 4 lần (tăng tối đa 4x hoặc giảm xuống tối thiểu 1/4).
@@ -456,11 +456,11 @@ New Difficulty = 20,000,000,000,000 × (20,160 / 17,280) = 23,333,333,333,333 (h
 
 **Trợ cấp khối (Block Subsidy)**:
 
-\[
+$$
 \text{Subsidy}(h) = \frac{50 \text{ BTC}}{2^{\lfloor h / 210000 \rfloor}}
-\]
+$$
 
-trong đó \( h \) là chiều cao khối (block height).
+trong đó $$ h $$ là chiều cao khối (block height).
 
 **Lịch trình giảm một nửa (Halving Schedule)**:
 ```
@@ -475,38 +475,42 @@ After 64 halvings: 0 BTC (around year 2140)
 
 **Tổng cung tối đa**:
 
-\[
+$$
 \text{Total BTC} = \sum_{i=0}^{63} 210000 \times \frac{50}{2^i} = 21,000,000 \text{ BTC}
-\]
+$$
 
 **Diễn giải bằng cấp số nhân**:
-\[
+
+$$
 \begin{align}
 S &= 210000 \times 50 \times \left(1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots \right) \\
 &= 210000 \times 50 \times \frac{1}{1 - 1/2} \\
 &= 210000 \times 50 \times 2 \\
 &= 21,000,000
 \end{align}
-\]
+$$
 
 Nguồn cung lưu hành thực tế thấp hơn một chút so với lý thuyết do coin bị thất lạc khóa và một số lỗi lịch sử khi thợ đào không nhận đủ trợ cấp khối (tính đến năm 2024 có khoảng 19,5 triệu BTC đã được đào).
 
 ### 4.4. Phí giao dịch
 
 **Công thức tính phí**:
-\[
+
+$$
 \text{Fee} = \sum \text{Inputs} - \sum \text{Outputs}
-\]
+$$
 
 **Mức phí theo kích thước (Fee Rate)**:
-\[
+
+$$
 \text{Fee Rate} = \frac{\text{Fee}}{\text{Transaction Size (bytes)}} \quad (\text{sat/vByte})
-\]
+$$
 
 **Kích thước ảo trong SegWit (Virtual Size)**:
-\[
+
+$$
 \text{vSize} = \frac{\text{Base Size} \times 3 + \text{Total Size}}{4}
-\]
+$$
 
 **Cơ chế thị trường phí**:
 Người dùng tự đặt mức phí để cạnh tranh độ ưu tiên; thợ đào ưu tiên chọn các giao dịch có tỷ lệ `sat/vByte` cao nhất. Khi mạng tắc nghẽn, mức phí tăng mạnh theo cơ chế đấu giá tự nhiên:
@@ -861,9 +865,10 @@ Thông lượng trên chuỗi chính của Bitcoin chỉ đạt khoảng 7 giao 
 3. Chi phí lan truyền và xác thực đồng loạt trên toàn mạng.
 
 **Ước tính thông lượng**:
-\[
+
+$$
 \text{TPS} = \frac{\text{Block Size}}{\text{Avg TX Size} \times \text{Block Time}} = \frac{1 \text{ MB}}{250 \text{ bytes} \times 600 \text{ sec}} \approx 7 \text{ TPS}
-\]
+$$
 
 **Các hướng tiếp cận mở rộng**:
 - **Tăng kích thước khối (Big blocks — như Bitcoin Cash)**: Xử lý nhiều giao dịch hơn mỗi block nhưng làm tăng chi phí vận hành full node, dễ dẫn đến tập trung hóa.

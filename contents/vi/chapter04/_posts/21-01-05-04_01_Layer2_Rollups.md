@@ -64,15 +64,17 @@ Thay vì thực thi từng giao dịch trực tiếp trên mạng chính Ethereu
 
 **Mục tiêu của Rollup**:
 
-\[
+$$
 \text{Security(Rollup)} = \text{Security(Ethereum L1)}
-\]
-\[
+$$
+
+$$
 \text{TPS(Rollup)} = \text{TPS(Ethereum)} \times 10\text{–}100
-\]
-\[
+$$
+
+$$
 \text{Cost(Rollup)} = \frac{\text{Cost(Ethereum)}}{10\text{–}100}
-\]
+$$
 
 **Hai loại Rollup chính**:
 
@@ -549,19 +551,19 @@ contract ZKRollup {
 
 **Thông lượng trên Ethereum L1**:
 
-\[
+$$
 \text{TPS}_{\text{L1}} = \frac{\text{Block Gas Limit}}{\text{Gas per TX} \times \text{Block Time}} = \frac{30M}{21000 \times 12} \approx 119 \text{ TPS}
-\]
+$$
 
 Trong thực tế, thông lượng chỉ vào khoảng 15–30 TPS do phần lớn giao dịch phức tạp hơn lệnh chuyển ETH đơn giản.
 
 **Thông lượng của một Rollup dùng calldata**:
 
-\[
+$$
 \text{TPS}_{\text{rollup}} = \frac{\text{Block Gas Limit} / n}{\text{Calldata Gas per TX} \times \text{Block Time}}
-\]
+$$
 
-Trong đó \( n \) là số lượng rollup cùng chia sẻ không gian khối L1.
+Trong đó $$ n $$ là số lượng rollup cùng chia sẻ không gian khối L1.
 
 **Ví dụ (Optimistic Rollup)**:
 ```
@@ -577,9 +579,9 @@ Improvement: 13,020 / 15 ≈ 868× better!
 
 **Khi sử dụng EIP-4844 (Proto-Danksharding)**:
 
-\[
+$$
 \text{TPS}_{\text{blob}} = \frac{\text{Blob Space}}{\text{Bytes per TX} \times \text{Block Time}}
-\]
+$$
 
 ```
 1 blob (~125 KB per block), Block time = 12s:
@@ -593,9 +595,9 @@ With future full Danksharding (e.g., 64+ blobs): tens of thousands of TPS!
 
 **Chi phí giao dịch trên L1**:
 
-\[
+$$
 \text{Cost}_{\text{L1}} = \text{Gas} \times \text{Gas Price} \times \text{ETH Price}
-\]
+$$
 
 ```
 Simple transfer:
@@ -606,9 +608,9 @@ Simple transfer:
 
 **Chi phí giao dịch trên Rollup**:
 
-\[
+$$
 \text{Cost}_{\text{rollup}} = \frac{\text{Batch Posting Cost}}{\text{Num TX in Batch}}
-\]
+$$
 
 **Optimistic Rollup**:
 ```
@@ -641,13 +643,13 @@ Still 36× cheaper than L1!
 
 Giả định có ít nhất 1 validator trung thực giám sát mạng (mô hình 1-of-N):
 
-\[
+$$
 P(\text{fraud succeeds}) = P(\text{no honest validator}) = (1 - p)^n
-\]
+$$
 
 Trong đó:
-- \( p \) là xác suất một validator hành động trung thực.
-- \( n \) là số lượng validator giám sát.
+- $$ p $$ là xác suất một validator hành động trung thực.
+- $$ n $$ là số lượng validator giám sát.
 
 **Ví dụ**:
 ```
@@ -663,9 +665,9 @@ Chỉ cần một nút giám sát trung thực là đủ để phát hiện và 
 
 Dựa trực tiếp vào độ an toàn mật mã học thay vì giả định giám sát:
 
-\[
+$$
 P(\text{fake proof}) \approx 2^{-128} \quad \text{(soundness error)}
-\]
+$$
 
 Về mặt tính toán, việc giả mạo một bằng chứng hợp lệ là bất khả thi.
 
@@ -673,9 +675,9 @@ Về mặt tính toán, việc giả mạo một bằng chứng hợp lệ là b
 
 **Optimistic Rollup**:
 
-\[
+$$
 T_{\text{withdraw}} = T_{\text{challenge}} + T_{\text{L1 confirm}}
-\]
+$$
 
 ```
 Challenge period: 7 days
@@ -688,9 +690,9 @@ Why so long? Must allow time for fraud challenges!
 
 **ZK-Rollup**:
 
-\[
+$$
 T_{\text{withdraw}} = T_{\text{proof gen}} + T_{\text{L1 confirm}}
-\]
+$$
 
 ```
 Proof generation: ~minutes (off-chain)

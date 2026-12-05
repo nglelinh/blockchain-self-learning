@@ -76,12 +76,12 @@ Satoshi Nakamoto điều chỉnh cơ chế này cho bài toán đồng thuận p
 
 Các thợ đào (miners) cạnh tranh tìm một số gọi là **nonce** sao cho giá trị băm kép của phần đầu khối nhỏ hơn một ngưỡng mục tiêu (`Target`) cho trước:
 
-\[
+$$
 \text{SHA256}(\text{SHA256}(\text{Block Header with Nonce})) < \text{Target}
-\]
+$$
 
 Cơ chế này hiệu quả nhờ bốn đặc điểm:
-- **Khó tìm**: Trung bình cần khoảng \( \text{Difficulty} \times 2^{32} \) phép thử băm để tìm ra một khối hợp lệ.
+- **Khó tìm**: Trung bình cần khoảng $$ \text{Difficulty} \times 2^{32} $$ phép thử băm để tìm ra một khối hợp lệ.
 - **Dễ xác minh**: Các nút khác chỉ cần một phép băm kép duy nhất để kiểm tra tính hợp lệ.
 - **Tự điều chỉnh độ khó**: Ngưỡng `Target` tự động thay đổi để ổn định thời gian tạo khối.
 - **Không có đường tắt**: Nếu SHA-256 an toàn, không có thuật toán nào nhanh hơn cách thử vét cạn.
@@ -252,9 +252,10 @@ Target = Coefficient × 2^(8 × (Exponent - 3))
 ```
 
 **Độ khó (Difficulty)** biểu diễn tỷ số giữa ngưỡng tối đa (khi độ khó bằng 1 ở khối nguyên thủy) và ngưỡng hiện tại:
-\[
+
+$$
 \text{Difficulty} = \frac{\text{Max Target}}{\text{Current Target}}
-\]
+$$
 
 Với:
 ```
@@ -272,14 +273,15 @@ Current Target = Max Target / 60,000,000,000,000
 
 Bitcoin điều chỉnh độ khó định kỳ sau mỗi 2.016 block (~2 tuần với tốc độ 10 phút/block):
 
-\[
+$$
 \text{New Difficulty} = \text{Old Difficulty} \times \frac{\text{Expected Time}}{\text{Actual Time}}
-\]
+$$
 
 Hay theo ngưỡng mục tiêu:
-\[
+
+$$
 \text{New Target} = \text{Old Target} \times \frac{\text{Actual Time (last 2016 blocks)}}{\text{20160 minutes}}
-\]
+$$
 
 **Giới hạn điều chỉnh**: Mỗi kỳ chỉ được tăng tối đa 4 lần hoặc giảm tối đa 4 lần (xuống 1/4) nhằm tránh biến động đột ngột.
 
@@ -330,12 +332,13 @@ Result: ~3.7% harder (within 4x constraint)
 
 ### 3.4. Sức mạnh băm (Hash Rate) và Bảo mật mạng
 
-**Hash Rate** đo tổng năng lực tính băm của toàn mạng theo các đơn vị: H/s, KH/s (\(10^3\)), MH/s (\(10^6\)), GH/s (\(10^9\)), TH/s (\(10^{12}\)), PH/s (\(10^{15}\)) và EH/s (\(10^{18}\)). Tính đến năm 2024, tổng hash rate mạng Bitcoin đạt khoảng 600 EH/s (600 tỷ tỷ phép băm mỗi giây).
+**Hash Rate** đo tổng năng lực tính băm của toàn mạng theo các đơn vị: H/s, KH/s ($$10^3$$), MH/s ($$10^6$$), GH/s ($$10^9$$), TH/s ($$10^{12}$$), PH/s ($$10^{15}$$) và EH/s ($$10^{18}$$). Tính đến năm 2024, tổng hash rate mạng Bitcoin đạt khoảng 600 EH/s (600 tỷ tỷ phép băm mỗi giây).
 
 **Quan hệ với độ khó**:
-\[
+
+$$
 \text{Hash Rate} = \frac{\text{Difficulty} \times 2^{32}}{600 \text{ seconds}}
-\]
+$$
 
 Hash rate càng cao thì chi phí tấn công 51% càng lớn:
 ```
@@ -460,55 +463,67 @@ if nonce is not None:
 ### 4.1. Xác suất tìm thấy khối hợp lệ
 
 **Với một phép thử băm đơn lẻ**:
-\[
+
+$$
 P(\text{success}) = \frac{\text{Target}}{2^{256}}
-\]
+$$
 
 **Ở mức độ khó khoảng 60 nghìn tỷ**:
-\[
+
+$$
 P(\text{success}) \approx \frac{1}{60 \times 10^{12} \times 2^{32}} \approx \frac{1}{2.58 \times 10^{23}}
-\]
+$$
 
 **Số phép thử kỳ vọng**:
-\[
+
+$$
 E[\text{attempts}] = \frac{1}{P(\text{success})} = \text{Difficulty} \times 2^{32}
-\]
+$$
 
 **Thời gian kỳ vọng với toàn mạng đạt 600 EH/s**:
-\[
+
+$$
 \begin{align}
 \text{Attempts per second} &= 600 \times 10^{18} \\
 \text{Expected time} &= \frac{\text{Difficulty} \times 2^{32}}{600 \times 10^{18}} \\
 &= \frac{60 \times 10^{12} \times 4.295 \times 10^9}{600 \times 10^{18}} \\
 &\approx 430 \text{ seconds} \approx 7.2 \text{ minutes}
 \end{align}
-\]
-(Khi mạng duy trì ổn định ở mức 600 EH/s, thuật toán điều chỉnh độ khó sẽ tự động nâng độ khó lên khoảng \( 83.8 \times 10^{12} \) để đưa thời gian kỳ vọng về đúng 600 giây = 10 phút).
+$$
+
+(Khi mạng duy trì ổn định ở mức 600 EH/s, thuật toán điều chỉnh độ khó sẽ tự động nâng độ khó lên khoảng $$ 83.8 \times 10^{12} $$ để đưa thời gian kỳ vọng về đúng 600 giây = 10 phút).
 
 ### 4.2. Quá trình đào theo phân phối Poisson
 
-Do mỗi phép thử băm độc lập và có xác suất thành công rất nhỏ, sự kiện tìm thấy block tuân theo **phân phối Poisson** với tốc độ trung bình \( \lambda = 1/600 \) block/giây (1 block mỗi 10 phút):
+Do mỗi phép thử băm độc lập và có xác suất thành công rất nhỏ, sự kiện tìm thấy block tuân theo **phân phối Poisson** với tốc độ trung bình $$ \lambda = 1/600 $$ block/giây (1 block mỗi 10 phút):
 
-\[
+$$
 P(X = k) = \frac{(\lambda t)^k e^{-\lambda t}}{k!}
-\]
+$$
 
 - **Xác suất không có block nào trong 10 phút**:
-  \[
+  
+  $$
   P(X = 0) = e^{-1} \approx 0.368 = 36.8\%
-  \]
+  $$
+  
 - **Xác suất xuất hiện từ 2 block trở lên trong 10 phút** (nguy cơ xung đột/orphan):
-  \[
+  
+  $$
   P(X \geq 2) = 1 - P(X=0) - P(X=1) = 1 - e^{-1} - e^{-1} \approx 0.264 = 26.4\%
-  \]
+  $$
+  
 - **Thời gian kỳ vọng đến block kế tiếp**:
-  \[
+  
+  $$
   E[T] = \frac{1}{\lambda} = 600 \text{ seconds}
-  \]
+  $$
+  
 - **Phương sai và độ lệch chuẩn**:
-  \[
+  
+  $$
   \text{Var}(T) = \frac{1}{\lambda^2} = 360,000 \text{ seconds}^2, \qquad \sigma = 600 \text{ seconds} = 10 \text{ minutes}
-  \]
+  $$
 
 Do độ lệch chuẩn bằng đúng giá trị trung bình, khoảng cách thực tế giữa hai block biến thiên rất mạnh: có khi chỉ 1 phút, có khi kéo dài tới 30 phút.
 
@@ -516,47 +531,54 @@ Do độ lệch chuẩn bằng đúng giá trị trung bình, khoảng cách th�
 
 Trong **đào trung thực**, mọi thợ đào công bố ngay block vừa tìm được và doanh thu kỳ vọng tỷ lệ thuận với phần trăm sức mạnh băm của họ.
 
-Trong **đào ích kỷ** (Eyal & Sirer, 2014), giả sử nhóm tấn công nắm tỷ lệ sức mạnh băm \( q \), mạng trung thực nắm \( p = 1 - q \), và \( \gamma \) là tỷ lệ thợ đào trung thực chọn đào tiếp trên nhánh của kẻ tấn công khi hai nhánh hòa nhau.
+Trong **đào ích kỷ** (Eyal & Sirer, 2014), giả sử nhóm tấn công nắm tỷ lệ sức mạnh băm $$ q $$, mạng trung thực nắm $$ p = 1 - q $$, và $$ \gamma $$ là tỷ lệ thợ đào trung thực chọn đào tiếp trên nhánh của kẻ tấn công khi hai nhánh hòa nhau.
 
 **Tỷ trọng doanh thu tương đối của nhóm đào ích kỷ**:
-\[
+
+$$
 R_{\text{pool}} = \frac{q(1-q)^2\big(4q + \gamma(1-2q)\big) - q^3}{1 - q\big(1 + (2-q)q\big)}
-\]
+$$
 
-**Ngưỡng sinh lợi** (khi \( R_{\text{pool}} > q \)):
-\[
+**Ngưỡng sinh lợi** (khi $$ R_{\text{pool}} > q $$):
+
+$$
 q > \frac{1 - \gamma}{3 - 2\gamma}
-\]
+$$
 
-- **Trường hợp bất lợi nhất cho kẻ tấn công** (\( \gamma = 0 \), toàn bộ thợ đào trung thực bám chuỗi trung thực):
-  \[
+- **Trường hợp bất lợi nhất cho kẻ tấn công** ($$ \gamma = 0 $$, toàn bộ thợ đào trung thực bám chuỗi trung thực):
+  
+  $$
   q > \frac{1}{3} \approx 33.3\%
-  \]
-- **Trường hợp thuận lợi nhất cho kẻ tấn công** (\( \gamma = 1 \), toàn bộ chuyển sang nhánh của kẻ tấn công khi hòa):
-  \[
+  $$
+  
+- **Trường hợp thuận lợi nhất cho kẻ tấn công** ($$ \gamma = 1 $$, toàn bộ chuyển sang nhánh của kẻ tấn công khi hòa):
+  
+  $$
   q > \frac{0}{1} = 0\% \text{ (luôn có lợi về mặt lý thuyết)}
-  \]
-- **Trường hợp thực tế** (\( \gamma \approx 0.5 \)):
-  \[
+  $$
+  
+- **Trường hợp thực tế** ($$ \gamma \approx 0.5 $$):
+  
+  $$
   q > \frac{0.5}{2} = 25\%
-  \]
+  $$
 
 Kết quả này cho thấy ngưỡng an toàn trước chiến lược ích kỷ nằm quanh 25%–33% sức mạnh băm, thấp hơn đáng kể so với mốc 51%.
 
 ### 4.4. Tấn công 51% — Xác suất chi tiêu gấp đôi
 
-Kẻ tấn công nắm tỷ lệ \( q \) sức mạnh băm gửi giao dịch thanh toán cho người bán (người bán chờ \( z \) xác nhận), đồng thời bí mật đào một nhánh song song không chứa giao dịch đó. Theo bài toán bước đi ngẫu nhiên (Gambler's Ruin), xác suất đuổi kịp từ vị trí tụt lại \( z \) block là:
+Kẻ tấn công nắm tỷ lệ $$ q $$ sức mạnh băm gửi giao dịch thanh toán cho người bán (người bán chờ $$ z $$ xác nhận), đồng thời bí mật đào một nhánh song song không chứa giao dịch đó. Theo bài toán bước đi ngẫu nhiên (Gambler's Ruin), xác suất đuổi kịp từ vị trí tụt lại $$ z $$ block là:
 
-\[
+$$
 P_{\text{catch-up}}(q, z) = \begin{cases}
 \left(\frac{q}{1-q}\right)^z & \text{if } q < 0.5 \\
 1 & \text{if } q \geq 0.5
 \end{cases}
-\]
+$$
 
-**Bảng xác suất minh họa theo \( \left(\frac{q}{1-q}\right)^z \)**:
+**Bảng xác suất minh họa theo $$ \left(\frac{q}{1-q}\right)^z $$**:
 
-| \( q \) (% kẻ tấn công) | \( z=1 \) | \( z=2 \) | \( z=3 \) | \( z=6 \) | \( z=10 \) |
+| $$ q $$ (% kẻ tấn công) | $$ z=1 $$ | $$ z=2 $$ | $$ z=3 $$ | $$ z=6 $$ | $$ z=10 $$ |
 |----------------|-----|-----|-----|-----|------|
 | 10% | 11.1% | 1.2% | 0.14% | 0.0002% | ~0% |
 | 20% | 25.0% | 6.25% | 1.56% | 0.024% | ~0% |
@@ -569,32 +591,37 @@ Nhận xét: Với 10% sức mạnh băm, 6 xác nhận đưa xác suất đuổ
 
 ### 4.5. Phương sai thu nhập và Kinh tế học của Mining Pool
 
-Xét một thợ đào đơn lẻ (solo miner) sở hữu tốc độ băm \( h \) trong mạng lưới có tổng tốc độ \( H \) và thời gian khối \( T = 600\text{ s} \):
+Xét một thợ đào đơn lẻ (solo miner) sở hữu tốc độ băm $$ h $$ trong mạng lưới có tổng tốc độ $$ H $$ và thời gian khối $$ T = 600\text{ s} $$:
 
 **Số block kỳ vọng mỗi ngày**:
-\[
+
+$$
 E[\text{blocks/day}] = \frac{h}{H} \times \frac{86400}{600} = \frac{144h}{H}
-\]
+$$
 
 **Ví dụ**: Một máy đào 100 TH/s hoạt động trong mạng lưới 600 EH/s:
-\[
+
+$$
 E[\text{blocks/day}] = \frac{144 \times 100 \times 10^{12}}{600 \times 10^{18}} = 0.000024 \text{ blocks/day}
-\]
+$$
 
 **Thời gian trung bình để tìm được 1 block**:
-\[
+
+$$
 \frac{1}{0.000024 \text{ days}} \approx 41,667 \text{ days} \approx 114 \text{ years}
-\]
+$$
 
 **Độ lệch chuẩn (theo Poisson) và hệ số biến thiên**:
-\[
-\sigma = \sqrt{E[\text{blocks/day}]} = \sqrt{0.000024} \approx 0.0049
-\]
-\[
-CV = \frac{\sigma}{E} = \frac{1}{\sqrt{E}} = \frac{1}{\sqrt{0.000024}} \approx 204
-\]
 
-Phương sai thu nhập khi đào đơn lẻ cực kỳ lớn khiến dòng tiền gần như không thể dự đoán. **Nhóm đào (Mining Pools)** giải quyết vấn đề này bằng cách gom sức mạnh băm của \( N \) thợ đào lại với nhau, giúp giảm hệ số biến thiên thu nhập theo tỷ lệ \( \sqrt{N} \) với mức phí dịch vụ thường từ 1%–3%.
+$$
+\sigma = \sqrt{E[\text{blocks/day}]} = \sqrt{0.000024} \approx 0.0049
+$$
+
+$$
+CV = \frac{\sigma}{E} = \frac{1}{\sqrt{E}} = \frac{1}{\sqrt{0.000024}} \approx 204
+$$
+
+Phương sai thu nhập khi đào đơn lẻ cực kỳ lớn khiến dòng tiền gần như không thể dự đoán. **Nhóm đào (Mining Pools)** giải quyết vấn đề này bằng cách gom sức mạnh băm của $$ N $$ thợ đào lại với nhau, giúp giảm hệ số biến thiên thu nhập theo tỷ lệ $$ \sqrt{N} $$ với mức phí dịch vụ thường từ 1%–3%.
 
 ---
 
@@ -994,7 +1021,7 @@ Khoảng 1%–3% số block được đào chỉ chứa duy nhất giao dịch c
 
 - **Pay-Per-Share (PPS)**: Trả cố định cho mỗi share hợp lệ gửi lên; thợ đào không chịu rủi ro phương sai nhưng phí pool cao hơn (3%–5%) vì pool gánh rủi ro.
 - **Proportional (PROP)**: Chia thưởng theo tỷ lệ số share đóng góp trong từng vòng đào; phí thấp (1%–2%) nhưng phương sai cao và dễ bị khai thác kiểu nhảy pool (pool hopping).
-- **Pay-Per-Last-N-Shares (PPLNS)**: Chia thưởng dựa trên \( N \) share gần nhất thay vì theo từng vòng riêng lẻ; phí trung bình (2%–3%) và chống nhảy pool hiệu quả hơn.
+- **Pay-Per-Last-N-Shares (PPLNS)**: Chia thưởng dựa trên $$ N $$ share gần nhất thay vì theo từng vòng riêng lẻ; phí trung bình (2%–3%) và chống nhảy pool hiệu quả hơn.
 
 ### 7.2. Đào gộp (Merged Mining)
 

@@ -554,14 +554,16 @@ contract Optimized {
 *Lưu ý kỹ thuật*: Trong Solidity thực tế, các biến nhỏ khai báo liền kề nhau (như ba biến `uint8` liên tiếp) được trình biên dịch tự động đóng gói vào chung một slot 32 byte; tình trạng lãng phí 3 slot chỉ xảy ra khi một biến lớn (chẳng hạn `uint256`) xen vào giữa các biến nhỏ (ví dụ `uint8`, `uint256`, `uint8`).
 
 **Mức tiết kiệm khi giảm từ 3 slot xuống 1 slot**:
-\[
+
+$$
 \text{Savings} = (3 - 1) \times 20000 = 40000 \text{ gas}
-\]
+$$
 
 Tại mức giá gas 50 gwei và giá ETH 2.000 USD:
-\[
+
+$$
 \text{Savings} = 40000 \times 50 \times 10^{-9} \times 2000 = \$4
-\]
+$$
 
 **So sánh `immutable`, `constant` và biến trạng thái**:
 
@@ -593,12 +595,12 @@ Access storage:   SLOAD opcode → 2100 gas (cold), 100 gas (warm)
 
 **Thứ tự chi phí gas**:
 
-\[
+$$
 \begin{align}
 \text{Stack} &\approx \text{Calldata (read)} < \text{Memory} < \text{Storage} \\
 3 \text{ gas} &\approx 3 \text{ gas} < 3+ \text{ gas (expansion)} < 2100\text{–}20000 \text{ gas}
 \end{align}
-\]
+$$
 
 **Ví dụ**:
 ```solidity
@@ -629,23 +631,26 @@ contract StorageComparison {
 ```
 
 **Ước tính tiết kiệm với mảng 100 phần tử**:
-\[
+
+$$
 \text{Storage method} \approx 100 \times 100 = 10000 \text{ gas}
-\]
-\[
+$$
+
+$$
 \text{Memory method} \approx 2100 + 100 \times 3 = 2400 \text{ gas}
-\]
-\[
+$$
+
+$$
 \text{Savings} = 10000 - 2400 = 7600 \text{ gas} \approx \$0.75
-\]
+$$
 
 ### 4.3. Ước lượng chi phí gas của vòng lặp
 
 **Công thức tổng quát**:
 
-\[
+$$
 \text{Gas} = \text{Setup} + n \times (\text{Iteration Cost})
-\]
+$$
 
 **Ví dụ**:
 ```solidity
@@ -679,9 +684,9 @@ For 100 items: 21000 + 100×3 + 100×15 = 21000 + 1800 = ~23000 gas
 
 **Ràng buộc từ giới hạn gas của khối**:
 
-\[
+$$
 \text{Max iterations} \approx \frac{\text{Block Gas Limit}}{\text{Gas per iteration}} = \frac{30M}{15} \approx 2M
-\]
+$$
 
 Trong thực tế, giới hạn an toàn cho vòng lặp trên chuỗi thấp hơn nhiều (thường khoảng vài nghìn đến 10.000 lượt) để tránh rủi ro giao dịch không đủ gas thực thi (DoS/griefing).
 

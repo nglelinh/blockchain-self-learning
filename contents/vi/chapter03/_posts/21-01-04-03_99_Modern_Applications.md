@@ -79,7 +79,7 @@ Bản nâng cấp [Dencun](https://blog.ethereum.org/2024/02/27/dencun-mainnet-a
 
 ### 2.3. Uniswap v4 hooks và chuẩn ERC-4626
 
-Uniswap v4 (tài liệu tại [docs.uniswap.org/contracts/v4](https://docs.uniswap.org/contracts/v4/overview), phát triển 2023–2025) kế thừa thanh khoản tập trung của v3 nhưng gộp toàn bộ pool vào kiến trúc *singleton* và bổ sung **hooks** — các hợp đồng bên ngoài được gọi tại các điểm như `beforeSwap`, `afterSwap` hoặc khi thêm/rút thanh khoản. Công thức AMM \(x\cdot y = k\) (và cơ chế tick của v3) vẫn giữ nguyên; điểm mới là khả năng lập trình tại biên của pool cho lệnh giới hạn (limit order), phí động, kiểm tra KYC hoặc oracle tùy chỉnh.
+Uniswap v4 (tài liệu tại [docs.uniswap.org/contracts/v4](https://docs.uniswap.org/contracts/v4/overview), phát triển 2023–2025) kế thừa thanh khoản tập trung của v3 nhưng gộp toàn bộ pool vào kiến trúc *singleton* và bổ sung **hooks** — các hợp đồng bên ngoài được gọi tại các điểm như `beforeSwap`, `afterSwap` hoặc khi thêm/rút thanh khoản. Công thức AMM $$x\cdot y = k$$ (và cơ chế tick của v3) vẫn giữ nguyên; điểm mới là khả năng lập trình tại biên của pool cho lệnh giới hạn (limit order), phí động, kiểm tra KYC hoặc oracle tùy chỉnh.
 
 [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626) (Tokenized Vault Standard, hoàn thiện năm 2022 và được áp dụng rộng rãi giai đoạn 2022–2026) chuẩn hóa các hàm `deposit`, `redeem`, `convertToShares` cho các vault sinh lợi suất. Cơ chế cho vay của Aave hay Compound trong bài 03.03 không đổi, nhưng các giao thức tích hợp nay có một giao diện thống nhất, giúp giảm sai sót làm tròn và rủi ro không tương thích giữa các vault.
 
@@ -136,7 +136,7 @@ Các bài 03.00–03.03 vẫn là nền tảng để hiểu trạng thái, gas, 
 
 ## 7. Bài tập định hướng
 
-1. Nêu một bất biến của Uniswap v2 (\(x\cdot y \ge k\)) và chỉ ra loại hook v4 nào có thể phá vỡ nó nếu không có ràng buộc chặt chẽ.
+1. Nêu một bất biến của Uniswap v2 ($$x\cdot y \ge k$$) và chỉ ra loại hook v4 nào có thể phá vỡ nó nếu không có ràng buộc chặt chẽ.
 2. So sánh chi phí gas của khóa chống tái nhập dùng `SSTORE` và `TSTORE` (EIP-1153). Trong trường hợp nào dùng `TSTORE` sẽ gây lỗi logic?
 3. Lập bảng so sánh ERC-4337 và EIP-7702 theo các tiêu chí: mempool, địa chỉ tài khoản, bên trả gas và yêu cầu hard fork.
 

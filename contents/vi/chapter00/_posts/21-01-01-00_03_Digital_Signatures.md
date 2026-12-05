@@ -205,14 +205,14 @@ Quá trình sinh khóa tạo ra cặp `(khóa công khai, khóa bí mật)` sao 
 Nền tảng của thiết kế này là **hàm cửa sập (trapdoor functions)** — các hàm dễ tính theo chiều xuôi nhưng rất khó đảo ngược trừ khi nắm thông tin bí mật ("cửa sập").
 
 - **Ví dụ cửa sập RSA**:
-  - Dễ: Nhân hai số nguyên tố lớn \( N = p \times q \).
-  - Khó: Phân tích \( N \) ngược lại thành thừa số nguyên tố \( p \) và \( q \).
-  - Thông tin bí mật: Biết trước \( p \) và \( q \).
+  - Dễ: Nhân hai số nguyên tố lớn $$ N = p \times q $$.
+  - Khó: Phân tích $$ N $$ ngược lại thành thừa số nguyên tố $$ p $$ và $$ q $$.
+  - Thông tin bí mật: Biết trước $$ p $$ và $$ q $$.
 
 - **Ví dụ cửa sập đường cong Elliptic**:
-  - Dễ: Phép nhân vô hướng \( Q = k \times G \) (với \( Q \) là điểm kết quả, \( k \) là số nguyên, \( G \) là điểm sinh).
-  - Khó: Bài toán logarit rời rạc trên đường cong elliptic (ECDLP) — cho biết \( Q \) và \( G \), tìm \( k \).
-  - Thông tin bí mật: Giá trị \( k \) (khóa bí mật).
+  - Dễ: Phép nhân vô hướng $$ Q = k \times G $$ (với $$ Q $$ là điểm kết quả, $$ k $$ là số nguyên, $$ G $$ là điểm sinh).
+  - Khó: Bài toán logarit rời rạc trên đường cong elliptic (ECDLP) — cho biết $$ Q $$ và $$ G $$, tìm $$ k $$.
+  - Thông tin bí mật: Giá trị $$ k $$ (khóa bí mật).
 
 ### 3.2. Mật mã đường cong Elliptic (ECC)
 
@@ -228,13 +228,13 @@ Bitcoin và Ethereum dùng **ECDSA** thay vì RSA nhờ kích thước khóa ng�
 
 **Định nghĩa đường cong Elliptic**:
 
-Một đường cong elliptic trên trường hữu hạn \( \mathbb{F}_p \) có phương trình:
+Một đường cong elliptic trên trường hữu hạn $$ \mathbb{F}_p $$ có phương trình:
 
-\[
+$$
 y^2 \equiv x^3 + ax + b \pmod{p}
-\]
+$$
 
-với điều kiện không suy biến \( 4a^3 + 27b^2 \not\equiv 0 \pmod{p} \).
+với điều kiện không suy biến $$ 4a^3 + 27b^2 \not\equiv 0 \pmod{p} $$.
 
 **Tham số đường cong `secp256k1` của Bitcoin**:
 ```
@@ -255,9 +255,9 @@ Order (number of points):
 ```
 
 **Phép cộng điểm (góc nhìn hình học)**:
-- Cho hai điểm \( P \) và \( Q \) trên đường cong.
-- Vẽ đường thẳng đi qua \( P \) và \( Q \), cắt đường cong tại điểm thứ ba \( R' \).
-- Lấy đối xứng \( R' \) qua trục hoành \( x \) để thu được điểm tổng \( R = P + Q \).
+- Cho hai điểm $$ P $$ và $$ Q $$ trên đường cong.
+- Vẽ đường thẳng đi qua $$ P $$ và $$ Q $$, cắt đường cong tại điểm thứ ba $$ R' $$.
+- Lấy đối xứng $$ R' $$ qua trục hoành $$ x $$ để thu được điểm tổng $$ R = P + Q $$.
 
 ```
        y
@@ -276,11 +276,12 @@ Order (number of points):
 ```
 
 **Phép nhân vô hướng (Scalar Multiplication)**:
-\[
-Q = k \times G = \underbrace{G + G + \cdots + G}_{k \text{ times}}
-\]
 
-Trong thực tế, phép tính này dùng thuật toán **nhân đôi và cộng (double-and-add)** (tương tự lũy thừa nhị phân) để đạt độ phức tạp \( O(\log k) \):
+$$
+Q = k \times G = \underbrace{G + G + \cdots + G}_{k \text{ times}}
+$$
+
+Trong thực tế, phép tính này dùng thuật toán **nhân đôi và cộng (double-and-add)** (tương tự lũy thừa nhị phân) để đạt độ phức tạp $$ O(\log k) $$:
 
 ```
 Private key: k = 7
@@ -294,43 +295,45 @@ Q = 2²×G + 2¹×G + 2⁰×G = 4G + 2G + G
 ### 3.3. Lược đồ chữ ký ECDSA
 
 **Sinh khóa (Key Generation)**:
-1. Chọn ngẫu nhiên khóa bí mật \( d_A \in [1, n-1] \).
-2. Tính khóa công khai \( Q_A = d_A \times G \).
+1. Chọn ngẫu nhiên khóa bí mật $$ d_A \in [1, n-1] $$.
+2. Tính khóa công khai $$ Q_A = d_A \times G $$.
 
-**Ký thông điệp \( m \) (Signing)**:
-1. Tính giá trị băm \( e = \text{HASH}(m) \).
-2. Chọn số ngẫu nhiên \( k \in [1, n-1] \) (**bắt buộc phải duy nhất cho mỗi lần ký**).
-3. Tính điểm \( (x_1, y_1) = k \times G \).
-4. Tính \( r = x_1 \mod n \). Nếu \( r = 0 \), quay lại bước 2.
-5. Tính \( s = k^{-1}(e + rd_A) \mod n \). Nếu \( s = 0 \), quay lại bước 2.
-6. Chữ ký là cặp \( (r, s) \).
+**Ký thông điệp $$ m $$ (Signing)**:
+1. Tính giá trị băm $$ e = \text{HASH}(m) $$.
+2. Chọn số ngẫu nhiên $$ k \in [1, n-1] $$ (**bắt buộc phải duy nhất cho mỗi lần ký**).
+3. Tính điểm $$ (x_1, y_1) = k \times G $$.
+4. Tính $$ r = x_1 \mod n $$. Nếu $$ r = 0 $$, quay lại bước 2.
+5. Tính $$ s = k^{-1}(e + rd_A) \mod n $$. Nếu $$ s = 0 $$, quay lại bước 2.
+6. Chữ ký là cặp $$ (r, s) $$.
 
-**Xác minh (Verification)** với thông điệp \( m \), chữ ký \( (r, s) \) và khóa công khai \( Q_A \):
-1. Kiểm tra \( r, s \in [1, n-1] \).
-2. Tính giá trị băm \( e = \text{HASH}(m) \).
-3. Tính \( w = s^{-1} \mod n \).
-4. Tính \( u_1 = ew \mod n \) và \( u_2 = rw \mod n \).
-5. Tính điểm \( (x_1, y_1) = u_1 \times G + u_2 \times Q_A \).
-6. Chữ ký hợp lệ nếu \( r \equiv x_1 \pmod{n} \).
+**Xác minh (Verification)** với thông điệp $$ m $$, chữ ký $$ (r, s) $$ và khóa công khai $$ Q_A $$:
+1. Kiểm tra $$ r, s \in [1, n-1] $$.
+2. Tính giá trị băm $$ e = \text{HASH}(m) $$.
+3. Tính $$ w = s^{-1} \mod n $$.
+4. Tính $$ u_1 = ew \mod n $$ và $$ u_2 = rw \mod n $$.
+5. Tính điểm $$ (x_1, y_1) = u_1 \times G + u_2 \times Q_A $$.
+6. Chữ ký hợp lệ nếu $$ r \equiv x_1 \pmod{n} $$.
 
 **Chứng minh tính đúng đắn**:
 
 Từ bước ký:
-\[
+
+$$
 s = k^{-1}(e + rd_A) \implies k = s^{-1}(e + rd_A)
-\]
+$$
 
 Thay vào biểu thức xác minh:
-\[
+
+$$
 \begin{align}
 u_1 \times G + u_2 \times Q_A &= ew \times G + rw \times Q_A \\
 &= es^{-1} \times G + rs^{-1} \times d_A \times G \\
 &= s^{-1}(e + rd_A) \times G \\
 &= k \times G
 \end{align}
-\]
+$$
 
-Do \( k \times G = (x_1, y_1) \) từ lúc ký, bước xác minh thu lại đúng cùng một điểm, do đó \( r \equiv x_1 \pmod{n} \) ✓.
+Do $$ k \times G = (x_1, y_1) $$ từ lúc ký, bước xác minh thu lại đúng cùng một điểm, do đó $$ r \equiv x_1 \pmod{n} $$ ✓.
 
 ### 3.4. Quy trình sinh địa chỉ Bitcoin
 
@@ -385,13 +388,13 @@ Bitcoin Address:
 
 ### 4.1. Phân tích bảo mật của ECDSA
 
-Độ an toàn của ECDSA dựa vào độ khó của **bài toán logarit rời rạc (DLP)**: cho \( Q = k \times G \), tìm \( k \).
+Độ an toàn của ECDSA dựa vào độ khó của **bài toán logarit rời rạc (DLP)**: cho $$ Q = k \times G $$, tìm $$ k $$.
 
-Thuật toán tấn công cổ điển tốt nhất hiện biết là **Pollard's rho** với độ phức tạp \( O(\sqrt{n}) \), tức \( O(2^{128}) \) phép tính đối với đường cong 256 bit. Do đó, `secp256k1` cung cấp mức bảo mật tương đương 128 bit:
+Thuật toán tấn công cổ điển tốt nhất hiện biết là **Pollard's rho** với độ phức tạp $$ O(\sqrt{n}) $$, tức $$ O(2^{128}) $$ phép tính đối với đường cong 256 bit. Do đó, `secp256k1` cung cấp mức bảo mật tương đương 128 bit:
 
-\[
+$$
 \text{Security bits} = \frac{\text{Key size}}{2} = \frac{256}{2} = 128
-\]
+$$
 
 So sánh nhanh:
 - AES-128: mức bảo mật 128 bit.
@@ -400,55 +403,59 @@ So sánh nhanh:
 
 ### 4.2. Tấn công tái sử dụng Nonce (Nonce Reuse Attack)
 
-**Quy tắc an toàn tuyệt đối**: KHÔNG BAO GIỜ dùng lại cùng một giá trị `nonce` \( k \) cho hai chữ ký khác nhau.
+**Quy tắc an toàn tuyệt đối**: KHÔNG BAO GIỜ dùng lại cùng một giá trị `nonce` $$ k $$ cho hai chữ ký khác nhau.
 
 **Kịch bản tấn công**:
 
-Giả sử kẻ tấn công thu được hai chữ ký tạo từ cùng một `nonce` \( k \):
-- Chữ ký 1: \( (r, s_1) \) cho thông điệp \( m_1 \).
-- Chữ ký 2: \( (r, s_2) \) cho thông điệp \( m_2 \) (cùng giá trị \( r \) là dấu hiệu rõ ràng cho thấy \( k \) đã bị dùng lại).
+Giả sử kẻ tấn công thu được hai chữ ký tạo từ cùng một `nonce` $$ k $$:
+- Chữ ký 1: $$ (r, s_1) $$ cho thông điệp $$ m_1 $$.
+- Chữ ký 2: $$ (r, s_2) $$ cho thông điệp $$ m_2 $$ (cùng giá trị $$ r $$ là dấu hiệu rõ ràng cho thấy $$ k $$ đã bị dùng lại).
 
 Từ phương trình ký:
-\[
+
+$$
 \begin{align}
 s_1 &= k^{-1}(e_1 + rd_A) \mod n \\
 s_2 &= k^{-1}(e_2 + rd_A) \mod n
 \end{align}
-\]
+$$
 
 Trừ vế theo vế:
-\[
+
+$$
 s_1 - s_2 = k^{-1}(e_1 - e_2) \mod n
-\]
+$$
 
-Suy ra ngay \( k \):
-\[
+Suy ra ngay $$ k $$:
+
+$$
 k = \frac{e_1 - e_2}{s_1 - s_2} \mod n
-\]
+$$
 
-Khi đã biết \( k \), kẻ tấn công khôi phục trực tiếp khóa bí mật \( d_A \):
-\[
+Khi đã biết $$ k $$, kẻ tấn công khôi phục trực tiếp khóa bí mật $$ d_A $$:
+
+$$
 d_A = \frac{sk - e}{r} \mod n
-\]
+$$
 
-**Sự cố thực tế**: Vụ lộ khóa Sony PlayStation 3 năm 2010 xảy ra do Sony dùng cố định một giá trị \( k \) cho nhiều chữ ký firmware, khiến tin tặc khôi phục được khóa bí mật và ký được mã tùy ý.
+**Sự cố thực tế**: Vụ lộ khóa Sony PlayStation 3 năm 2010 xảy ra do Sony dùng cố định một giá trị $$ k $$ cho nhiều chữ ký firmware, khiến tin tặc khôi phục được khóa bí mật và ký được mã tùy ý.
 
 **Biện pháp bảo vệ trong Bitcoin**:
-Sử dụng `nonce` tất định theo chuẩn **RFC 6979**: \( k = \text{HMAC-SHA256}(d_A, e) \) (về nguyên lý), đảm bảo \( k \) vừa duy nhất cho từng thông điệp vừa không phụ thuộc vào bộ sinh số ngẫu nhiên yếu.
+Sử dụng `nonce` tất định theo chuẩn **RFC 6979**: $$ k = \text{HMAC-SHA256}(d_A, e) $$ (về nguyên lý), đảm bảo $$ k $$ vừa duy nhất cho từng thông điệp vừa không phụ thuộc vào bộ sinh số ngẫu nhiên yếu.
 
 ### 4.3. Tính khả biến của chữ ký (Signature Malleability)
 
-ECDSA có đặc tính: nếu \( (r, s) \) là chữ ký hợp lệ thì \( (r, -s \mod n) \) cũng là một chữ ký hợp lệ cho cùng thông điệp.
+ECDSA có đặc tính: nếu $$ (r, s) $$ là chữ ký hợp lệ thì $$ (r, -s \mod n) $$ cũng là một chữ ký hợp lệ cho cùng thông điệp.
 
 **Nguyên nhân**:
-Bước xác minh chỉ kiểm tra hoành độ \( r \stackrel{?}{=} x_1 \) với \( (x_1, y_1) = u_1 G + u_2 Q_A \). Vì đường cong elliptic đối xứng qua trục \( x \), hai điểm \( (x, y) \) và \( (x, -y) \) có cùng hoành độ \( x \).
+Bước xác minh chỉ kiểm tra hoành độ $$ r \stackrel{?}{=} x_1 $$ với $$ (x_1, y_1) = u_1 G + u_2 Q_A $$. Vì đường cong elliptic đối xứng qua trục $$ x $$, hai điểm $$ (x, y) $$ và $$ (x, -y) $$ có cùng hoành độ $$ x $$.
 
 **Hệ quả**:
-- Cùng một giao dịch có thể tạo ra các mã định danh giao dịch (TXID) khác nhau nếu có bên thứ ba thay \( s \) bằng \( n - s \).
+- Cùng một giao dịch có thể tạo ra các mã định danh giao dịch (TXID) khác nhau nếu có bên thứ ba thay $$ s $$ bằng $$ n - s $$.
 - Dù không cho phép đánh cắp tiền trực tiếp, hiện tượng này từng gây lỗi theo dõi giao dịch ở nhiều ví và sàn giao dịch.
 
 **Giải pháp của Bitcoin (BIP 62, BIP 66)**:
-Yêu cầu sử dụng giá trị \( s \) thấp (\( s \leq n/2 \)) và từ chối chữ ký có \( s \) cao nhằm chuẩn hóa chữ ký duy nhất.
+Yêu cầu sử dụng giá trị $$ s $$ thấp ($$ s \leq n/2 $$) và từ chối chữ ký có $$ s $$ cao nhằm chuẩn hóa chữ ký duy nhất.
 
 **Cải tiến triệt để hơn — Chữ ký Schnorr (Bitcoin Taproot)**:
 Không bị khả biến, kích thước nhỏ gọn, hỗ trợ xác minh theo lô (batch verification) và cải thiện quyền riêng tư.
@@ -457,9 +464,9 @@ Không bị khả biến, kích thước nhỏ gọn, hỗ trợ xác minh theo 
 
 **Thuật toán Shor** trên máy tính lượng tử có thể giải bài toán logarit rời rạc trong thời gian đa thức:
 
-\[
+$$
 \text{Classical: } O(\sqrt{n}) \quad \text{vs} \quad \text{Quantum: } O((\log n)^3)
-\]
+$$
 
 Nếu máy tính lượng tử quy mô lớn xuất hiện, nó có thể suy ngược khóa bí mật từ khóa công khai. Các máy tính lượng tử hiện nay mới dừng ở mức khoảng hàng trăm qubit vật lý, trong khi phá vỡ ECDSA 256 bit ước tính cần khoảng 1.500–3.000 qubit logic (tương đương hàng triệu qubit vật lý), với mốc thời gian dự báo thường khoảng 10–30 năm.
 
@@ -474,7 +481,7 @@ Nếu một địa chỉ chưa từng chi tiêu, khóa công khai chưa lộ tr�
 ### 4.5. Chữ ký ngưỡng và Đa chữ ký
 
 **Đa chữ ký (Multi-Signature — MultiSig)**:
-Yêu cầu \( m \) trên tổng số \( n \) chữ ký hợp lệ (ví dụ: 2-trên-3).
+Yêu cầu $$ m $$ trên tổng số $$ n $$ chữ ký hợp lệ (ví dụ: 2-trên-3).
 
 ```
 OP_2                           // Require 2 signatures
@@ -483,16 +490,18 @@ OP_3                           // From 3 total
 OP_CHECKMULTISIG               // Verify
 ```
 
-Nhược điểm của MultiSig truyền thống là kích thước giao dịch lớn (chứa nhiều chữ ký và khóa công khai), phí cao và làm lộ cấu trúc \( m \)-trên-\( n \) trên chuỗi.
+Nhược điểm của MultiSig truyền thống là kích thước giao dịch lớn (chứa nhiều chữ ký và khóa công khai), phí cao và làm lộ cấu trúc $$ m $$-trên-$$ n $$ trên chuỗi.
 
 **Chữ ký ngưỡng (Threshold Signatures — TSS)**:
-Các bên chạy một giao thức mật mã tương tác để tạo ra **một chữ ký đơn duy nhất** từ \( m \)-trên-\( n \) thành viên. Kết quả trông giống hệt giao dịch đơn chữ ký, giúp giảm kích thước và bảo vệ quyền riêng tư tốt hơn, dù giao thức thiết lập phức tạp hơn.
+Các bên chạy một giao thức mật mã tương tác để tạo ra **một chữ ký đơn duy nhất** từ $$ m $$-trên-$$ n $$ thành viên. Kết quả trông giống hệt giao dịch đơn chữ ký, giúp giảm kích thước và bảo vệ quyền riêng tư tốt hơn, dù giao thức thiết lập phức tạp hơn.
 
 **Ví dụ: Chữ ký ngưỡng Schnorr**:
-\[
+
+$$
 s = k + H(R, P, m) \cdot x
-\]
-Trong đó \( k \) là `nonce` tổng hợp, \( P \) là khóa công khai tổng hợp và \( x \) là khóa bí mật tổng hợp (không một cá nhân nào nắm toàn bộ \( x \)). Bên xác minh chỉ nhìn thấy một chữ ký thông thường.
+$$
+
+Trong đó $$ k $$ là `nonce` tổng hợp, $$ P $$ là khóa công khai tổng hợp và $$ x $$ là khóa bí mật tổng hợp (không một cá nhân nào nắm toàn bộ $$ x $$). Bên xác minh chỉ nhìn thấy một chữ ký thông thường.
 
 ---
 
@@ -863,7 +872,7 @@ Trong hệ thống phi tập trung, mất khóa bí mật đồng nghĩa với m
 - **Ví phần cứng (Hardware wallets)**: Thiết bị chuyên dụng cô lập khóa bí mật như Ledger, Trezor.
 - **Ví đa chữ ký (Multi-signature wallets)**: Phân tán quyền ký qua nhiều thiết bị hoặc nhiều người giữ khóa.
 - **Khôi phục xã hội (Social recovery)**: Cho phép nhóm người tin cậy hỗ trợ khôi phục ví (như ví Argent).
-- **Chia sẻ bí mật Shamir (Shamir's Secret Sharing)**: Chia khóa thành \( n \) mảnh, chỉ cần \( k \) mảnh để tái tạo lại khóa gốc.
+- **Chia sẻ bí mật Shamir (Shamir's Secret Sharing)**: Chia khóa thành $$ n $$ mảnh, chỉ cần $$ k $$ mảnh để tái tạo lại khóa gốc.
 
 **Đánh đổi giữa bảo mật và tiện lợi**:
 ```
@@ -885,7 +894,7 @@ Hardware wallet        Software wallet        Exchange custodial
 
 **Hạn chế của ECDSA**: chữ ký có tính khả biến, không hỗ trợ xác minh theo lô và làm giao dịch đa chữ ký cồng kềnh.
 
-**Ưu điểm của Schnorr (nâng cấp Taproot trên Bitcoin)**: không khả biến, hỗ trợ xác minh theo lô, cho phép gộp khóa (\( n \) khóa thành 1 khóa tổng hợp) và tăng quyền riêng tư khi giao dịch đa chữ ký trông giống giao dịch đơn chữ ký.
+**Ưu điểm của Schnorr (nâng cấp Taproot trên Bitcoin)**: không khả biến, hỗ trợ xác minh theo lô, cho phép gộp khóa ($$ n $$ khóa thành 1 khóa tổng hợp) và tăng quyền riêng tư khi giao dịch đa chữ ký trông giống giao dịch đơn chữ ký.
 
 ### 6.3. Tấn công kênh kề (Side-Channel Attacks)
 
@@ -917,7 +926,7 @@ Một phần nguyên nhân dẫn đến sự cố sàn giao dịch Mt. Gox bắt
 
 Mở rộng ý tưởng của chữ ký số:
 - **Chữ ký số**: Chứng minh "tôi sở hữu khóa bí mật" gắn với một thông điệp cụ thể.
-- **Bằng chứng không tiết lộ kiến thức**: Chứng minh "tôi biết một bí mật \( X \)" mà không tiết lộ bất kỳ thông tin nào về \( X \).
+- **Bằng chứng không tiết lộ kiến thức**: Chứng minh "tôi biết một bí mật $$ X $$" mà không tiết lộ bất kỳ thông tin nào về $$ X $$.
 
 Ví dụ, **zk-SNARKs** (ứng dụng trong Zcash) dùng cặp song tuyến trên đường cong elliptic để chứng minh giao dịch hợp lệ mà không lộ số tiền hay địa chỉ, với độ phức tạp toán học cao hơn nhiều so với ECDSA.
 
@@ -936,17 +945,17 @@ Cơ chế này bảo vệ tính ẩn danh của người gửi nhưng đánh đ�
 ### 7.3. Chữ ký mù (Blind Signatures)
 
 Cho phép người ký ký vào một thông điệp mà không nhìn thấy nội dung bên trong:
-1. Alice làm mù thông điệp: \( m' = \text{blind}(m, r) \).
-2. Người ký tạo chữ ký: \( \sigma' = \text{sign}(m') \).
-3. Alice gỡ lớp làm mù: \( \sigma = \text{unblind}(\sigma', r) \).
-4. \( \sigma \) trở thành chữ ký hợp lệ cho thông điệp gốc \( m \).
+1. Alice làm mù thông điệp: $$ m' = \text{blind}(m, r) $$.
+2. Người ký tạo chữ ký: $$ \sigma' = \text{sign}(m') $$.
+3. Alice gỡ lớp làm mù: $$ \sigma = \text{unblind}(\sigma', r) $$.
+4. $$ \sigma $$ trở thành chữ ký hợp lệ cho thông điệp gốc $$ m $$.
 
 Kỹ thuật này từng được ứng dụng trong các hệ thống tiền điện tử ẩn danh (e-cash).
 
 ### 7.4. So sánh Chữ ký ngưỡng và Đa chữ ký
 
-- **Đa chữ ký (Multi-Signature)**: Mỗi bên ký độc lập và ghép toàn bộ chữ ký vào giao dịch; kích thước tăng tuyến tính \( O(n) \).
-- **Chữ ký ngưỡng (Threshold Signature)**: Các bên phối hợp qua giao thức tương tác để xuất ra một chữ ký duy nhất; kích thước hằng số \( O(1) \).
+- **Đa chữ ký (Multi-Signature)**: Mỗi bên ký độc lập và ghép toàn bộ chữ ký vào giao dịch; kích thước tăng tuyến tính $$ O(n) $$.
+- **Chữ ký ngưỡng (Threshold Signature)**: Các bên phối hợp qua giao thức tương tác để xuất ra một chữ ký duy nhất; kích thước hằng số $$ O(1) $$.
 
 **Ví dụ so sánh**:
 ```
@@ -1006,8 +1015,8 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 
 **Nền tảng kỹ thuật**:
 - Sinh khóa: khóa bí mật chọn ngẫu nhiên, khóa công khai tính bằng `khóa bí mật × G`.
-- Ký: cặp \( (r, s) \) với \( s = k^{-1}(e + rd_A) \mod n \).
-- Xác minh: kiểm tra \( r \stackrel{?}{=} (u_1 G + u_2 Q_A).x \mod n \).
+- Ký: cặp $$ (r, s) $$ với $$ s = k^{-1}(e + rd_A) \mod n $$.
+- Xác minh: kiểm tra $$ r \stackrel{?}{=} (u_1 G + u_2 Q_A).x \mod n $$.
 - Mức bảo mật: ~128 bit (với khóa dài 256 bit).
 
 **Ứng dụng trong blockchain**:
@@ -1017,7 +1026,7 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 - Quản lý tài sản bằng ví đa chữ ký.
 
 **Lưu ý bảo mật**:
-- Không bao giờ tái sử dụng `nonce` \( k \) vì sẽ làm lộ trực tiếp khóa bí mật.
+- Không bao giờ tái sử dụng `nonce` $$ k $$ vì sẽ làm lộ trực tiếp khóa bí mật.
 - Máy tính lượng tử (thuật toán Shor) là rủi ro dài hạn (ước tính 10–30 năm).
 - Quản lý khóa có tính quyết định vì mất khóa đồng nghĩa mất tài sản vĩnh viễn.
 - Cần phòng chống tấn công kênh kề ở các cài đặt phần cứng.
@@ -1025,7 +1034,7 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 **Các cải tiến hiện đại**:
 - Chữ ký Schnorr (Bitcoin Taproot): tăng quyền riêng tư và hỗ trợ xác minh theo lô.
 - Sinh `nonce` tất định (RFC 6979): tránh lỗi từ bộ sinh số ngẫu nhiên yếu.
-- Chữ ký ngưỡng: triển khai mô hình \( m \)-trên-\( n \) mà không lộ cấu trúc đa chữ ký.
+- Chữ ký ngưỡng: triển khai mô hình $$ m $$-trên-$$ n $$ mà không lộ cấu trúc đa chữ ký.
 - Chữ ký BLS (Ethereum 2.0): cho phép gộp nhiều chữ ký thành một.
 
 **Điểm chốt**: Chữ ký số là thành phần mật mã cốt lõi tạo nên quyền sở hữu phi tập trung trong blockchain, chuyển đổi việc nắm giữ khóa bí mật thành quyền kiểm soát tài sản số thông qua chứng minh toán học.

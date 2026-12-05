@@ -877,22 +877,23 @@ Result: 50,000+ TPS throughput!
 
 **Phân bổ trọng số phiếu bầu**:
 
-Gọi \( s_i \) là lượng stake của cử tri \( i \) bỏ phiếu cho ứng viên \( c \). Tổng số phiếu của ứng viên \( c \) là:
-\[
+Gọi $$ s_i $$ là lượng stake của cử tri $$ i $$ bỏ phiếu cho ứng viên $$ c $$. Tổng số phiếu của ứng viên $$ c $$ là:
+
+$$
 V_c = \sum_{i \in \text{voters for } c} s_i
-\]
+$$
 
 **Lựa chọn Top-N**:
 
-Các ứng viên được xếp hạng theo \( V_c \), và \( N \) ứng viên đứng đầu được bầu làm nhà sản xuất khối hoạt động.
+Các ứng viên được xếp hạng theo $$ V_c $$, và $$ N $$ ứng viên đứng đầu được bầu làm nhà sản xuất khối hoạt động.
 
 **Hệ số Nakamoto** (thước đo mức độ phi tập trung):
 
 Số lượng thực thể tối thiểu cùng nắm giữ trên 1/3 (hoặc trên 50%) quyền kiểm soát mạng lưới:
 
-\[
+$$
 NC = \min\{k : \sum_{i=1}^{k} V_i > \frac{1}{3} \sum_{j=1}^{N} V_j\}
-\]
+$$
 
 **Ví dụ** (EOS với 21 nhà sản xuất khối):
 ```
@@ -907,9 +908,9 @@ NC = 15 (more decentralized)
 
 Trên thực tế, nhiều người nắm giữ token không tham gia bỏ phiếu:
 
-\[
+$$
 \text{Participation Rate} = \frac{\text{Votes Cast}}{\text{Total Stake}} 
-\]
+$$
 
 Khi tỷ lệ tham gia thấp, một nhóm nhỏ nắm giữ stake lớn có thể chi phối việc quản trị mạng.
 
@@ -917,17 +918,17 @@ Khi tỷ lệ tham gia thấp, một nhóm nhỏ nắm giữ stake lớn có th�
 
 **Chi phí tạo plot**:
 
-\[
+$$
 \text{Cost} = \text{Storage Cost} + \text{Energy for Plotting}
-\]
+$$
 
 **Chi phí tấn công** (tấn công 51%):
 
 Để kiểm soát hơn 50% dung lượng lưu trữ của mạng:
 
-\[
+$$
 \text{Attack Cost} = 0.51 \times \text{Network Size (TB)} \times \text{Storage Cost per TB}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -949,7 +950,7 @@ But: Less profitable to attack (price crashes)
 Trong PoSpace, người khai thác có thể sử dụng cùng bộ plot để khai thác song song trên nhiều nhánh.
 
 **Giải pháp**:
-1. **VDF (Verifiable Delay Function)**: Bắt buộc chờ khoảng thời gian \( T \) giây cho mỗi khối.
+1. **VDF (Verifiable Delay Function)**: Bắt buộc chờ khoảng thời gian $$ T $$ giây cho mỗi khối.
 2. **Xử phạt**: Phát hiện khai thác đồng thời nhiều nhánh có thể dẫn đến mất phần thưởng hoặc vô hiệu hóa plot.
 3. **Độ khó thích ứng**: Điều chỉnh độ khó mạng tương tự PoW.
 
@@ -958,34 +959,36 @@ Trong PoSpace, người khai thác có thể sử dụng cùng bộ plot để k
 **Xác suất đạt ngưỡng trong một mẫu**:
 
 Cho:
-- \( n \) là tổng số nút.
-- \( f \) là số nút Byzantine.
-- \( k \) là kích thước mẫu ngẫu nhiên.
-- \( \alpha k \) là ngưỡng đồng thuận trong mẫu.
+- $$ n $$ là tổng số nút.
+- $$ f $$ là số nút Byzantine.
+- $$ k $$ là kích thước mẫu ngẫu nhiên.
+- $$ \alpha k $$ là ngưỡng đồng thuận trong mẫu.
 
-Xác suất mẫu chứa ít nhất \( \lceil \alpha k \rceil \) nút trung thực (khi chọn có hoàn lại hoặc \( k \ll n \)):
+Xác suất mẫu chứa ít nhất $$ \lceil \alpha k \rceil $$ nút trung thực (khi chọn có hoàn lại hoặc $$ k \ll n $$):
 
-\[
+$$
 P(\text{honest quorum}) = \sum_{i=\lceil \alpha k \rceil}^{k} \binom{k}{i} \left(\frac{n-f}{n}\right)^i \left(\frac{f}{n}\right)^{k-i}
-\]
+$$
 
-**Với \( f < n/5 \) (tối đa 20% nút Byzantine)** và \( k = 20 \):
+**Với $$ f < n/5 $$ (tối đa 20% nút Byzantine)** và $$ k = 20 $$:
 
-- Nếu xét ngưỡng đa số đơn giản (\( i \geq 11 \)), xác suất mẫu có đa số nút trung thực đạt:
-\[
+- Nếu xét ngưỡng đa số đơn giản ($$ i \geq 11 $$), xác suất mẫu có đa số nút trung thực đạt:
+
+$$
 P(\text{honest majority}) > 0.99
-\]
-- Nếu xét ngưỡng \( \alpha = 0.8 \) (\( i \geq 16 \)), xác suất đạt ngưỡng trong một vòng là \( \approx 0.63 \).
+$$
+
+- Nếu xét ngưỡng $$ \alpha = 0.8 $$ ($$ i \geq 16 $$), xác suất đạt ngưỡng trong một vòng là $$ \approx 0.63 $$.
 
 **Thời gian hội tụ**:
 
-Số vòng kỳ vọng để đạt ngưỡng tin cậy \( \beta \):
+Số vòng kỳ vọng để đạt ngưỡng tin cậy $$ \beta $$:
 
-\[
+$$
 E[\text{rounds}] \approx \beta \quad \text{(with high probability)}
-\]
+$$
 
-Với \( \beta = 20 \):
+Với $$ \beta = 20 $$:
 ```
 20 rounds × ~200ms per round = 4 seconds to finality
 ```
@@ -998,17 +1001,17 @@ Cách tiếp cận này giúp giảm độ trễ hội tụ so với việc trao
 
 Hàm lợi ích của một nút có thẩm quyền:
 
-\[
+$$
 U_i = \text{Rewards} - \text{Cost} - P(\text{caught}) \times \text{Reputation Loss}
-\]
+$$
 
 **Trạng thái cân bằng**:
 
 Các tổ chức thẩm quyền hành động trung thực khi:
 
-\[
+$$
 \text{Honest Reward} > \text{Attack Gain} - \text{Expected Reputation Loss}
-\]
+$$
 
 **Hệ quả thực tế**:
 ```
@@ -1029,9 +1032,9 @@ Result: Strong disincentive to misbehave
 
 Để tấn công thành công, kẻ tấn công phải đồng thời vượt qua cả hai lớp bảo mật:
 
-\[
+$$
 P(\text{attack success}) = P(\text{PoW attack}) \times P(\text{PoS attack})
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -1048,9 +1051,10 @@ Dramatically more secure!
 ```
 
 **So sánh chi phí**:
-\[
+
+$$
 \text{Hybrid Attack Cost} \geq \text{PoW Cost} + \text{PoS Cost}
-\]
+$$
 
 Nhờ yêu cầu vượt qua cả hai lớp, tổng chi phí tấn công tăng lên so với việc chỉ dùng riêng một cơ chế.
 

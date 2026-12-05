@@ -52,14 +52,15 @@ Sự phát triển của blockchain có nhiều nét tương đồng với lịc
 
 Tiềm năng mở rộng thông lượng của kiến trúc mô-đun (kết hợp rollup và phân mảnh dữ liệu):
 
-\[
+$$
 \text{TPS}_{\text{total}} = n_{\text{rollups}} \times n_{\text{shards}} \times \text{TPS}_{\text{base}}
-\]
+$$
 
 Ví dụ với 100 rollup hoạt động trên 64 phân mảnh và thông lượng cơ sở 15 TPS:
-\[
+
+$$
 \text{TPS} = 100 \times 64 \times 15 = 96,000 \text{ TPS}
-\]
+$$
 
 Mức thông lượng lý thuyết này tiệm cận quy mô xử lý của các mạng lưới thanh toán toàn cầu như Visa.
 
@@ -79,7 +80,7 @@ Làm thế nào một mạng blockchain tương lai có thể đạt **$$100{,}0
 2. **Phép màu của Lấy mẫu Khả dụng Dữ liệu (DAS + Mã hóa xóa Reed–Solomon 2D):**
    Dữ liệu block được mã hóa dư thừa gấp 4 lần (chỉ cần có mặt bất kỳ **25%** số mảnh là khôi phục trọn vẹn 100% block). Do đó, muốn *giấu dữ liệu* không cho mạng khôi phục, kẻ sản xuất block xấu buộc phải giấu đi **hơn 75%** số mảnh (chỉ công bố tối đa 25% — hoặc với ngưỡng 50% theo hàng/cột, giấu ít nhất 25% số mảnh).
    - Giả sử kẻ xấu giấu đúng $$25\%$$ số mảnh (tức $$75\%$$ mảnh còn lại vẫn phản hồi bình thường).
-   - Một điện thoại nút nhẹ bốc thăm ngẫu nhiên **$$k$$ mảnh nhỏ** để kiểm tra. Xác suất kẻ xấu qua mặt được cả $$k$$ lần kiểm tra là $$(0.75)^k$:
+   - Một điện thoại nút nhẹ bốc thăm ngẫu nhiên **$$k$$ mảnh nhỏ** để kiểm tra. Xác suất kẻ xấu qua mặt được cả $$k$$ lần kiểm tra là $$(0.75)^k$$:
      - Với $$k = 30$$ mảnh: $$(0.75)^{30} \approx 0.00018\;(0.018\%)$$.
      - Với $$k = 75$$ mảnh (chỉ tốn vài chục KB!):
        $$

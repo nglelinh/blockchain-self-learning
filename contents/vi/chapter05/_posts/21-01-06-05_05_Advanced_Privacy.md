@@ -46,7 +46,7 @@ Bên cạnh tiến bộ kỹ thuật, căng thẳng pháp lý giữa các đồn
 
 Giao dịch bảo mật có thể hình dung giống như việc trao đổi tiền mặt trong các phong bì niêm phong. Người ngoài thấy Alice đưa phong bì cho Bob (giao dịch đã diễn ra) nhưng không nhìn thấy số tiền bên trong. Để ngăn gian lận (chẳng hạn Alice khai trong phong bì có 100 USD nhưng thực tế là 0 USD), cam kết mật mã ràng buộc Alice với giá trị thật mà không cần mở phong bì, còn người xác minh chỉ cần kiểm tra "tổng trọng lượng" các phong bì đầu vào bằng tổng đầu ra.
 
-Lược đồ **cam kết Pedersen** hoạt động tương tự một chiếc hộp khóa. Giá trị \(v\) được đặt vào hộp cùng khóa ngẫu nhiên \(r\), tạo thành cam kết \(C = vG + rH\) với \(G, H\) là hai điểm sinh công khai trên đường cong elliptic. Cam kết này có ba tính chất: không thể nhìn vào bên trong để biết \(v\) (ẩn thông tin — hiding), không thể thay đổi \(v\) sau khi đã khóa hộp (ràng buộc — binding), và có thể cộng gộp các cam kết theo phép toán đại số (tính đồng cấu — homomorphic).
+Lược đồ **cam kết Pedersen** hoạt động tương tự một chiếc hộp khóa. Giá trị $$v$$ được đặt vào hộp cùng khóa ngẫu nhiên $$r$$, tạo thành cam kết $$C = vG + rH$$ với $$G, H$$ là hai điểm sinh công khai trên đường cong elliptic. Cam kết này có ba tính chất: không thể nhìn vào bên trong để biết $$v$$ (ẩn thông tin — hiding), không thể thay đổi $$v$$ sau khi đã khóa hộp (ràng buộc — binding), và có thể cộng gộp các cam kết theo phép toán đại số (tính đồng cấu — homomorphic).
 
 **Bằng chứng khoảng giá trị (Range proofs)** đảm bảo giá trị được cam kết là hợp lệ (không âm và nằm trong giới hạn cho phép) mà không tiết lộ con số cụ thể — tương tự việc chứng minh đã đủ 18 tuổi mà không cần đưa ra ngày sinh chính xác. Nhờ đó, hệ thống ngăn chặn được tấn công tạo số âm (gây tràn số và lạm phát) trong khi vẫn bảo toàn quyền riêng tư.
 
@@ -58,31 +58,32 @@ Cơ chế **tiết lộ có chọn lọc (selective disclosure)** có thể ví 
 
 ## 3. Nền tảng kỹ thuật
 
-Cam kết Pedersen được xây dựng trên nhóm điểm đường cong elliptic. Với giá trị \(v\) và hệ số làm mù ngẫu nhiên (blinding factor) \(r\):
+Cam kết Pedersen được xây dựng trên nhóm điểm đường cong elliptic. Với giá trị $$v$$ và hệ số làm mù ngẫu nhiên (blinding factor) $$r$$:
 
-\[
+$$
 C(v, r) = vG + rH
-\]
+$$
 
-Trong đó \(G\) và \(H\) là hai điểm sinh công khai sao cho không ai biết quan hệ logarit rời rạc giữa \(G\) và \(H\).
+Trong đó $$G$$ và $$H$$ là hai điểm sinh công khai sao cho không ai biết quan hệ logarit rời rạc giữa $$G$$ và $$H$$.
 
 **Các tính chất mật mã**:
-- **Tính ẩn tuyệt đối (Information-theoretic / Perfectly Hiding)**: Cho trước \(C\), với mọi giá trị \(v'\) đều tồn tại duy nhất một \(r'\) tạo ra cùng \(C\), nên \(C\) không tiết lộ bất kỳ thông tin nào về \(v\) ngay cả với đối thủ có năng lực tính toán vô hạn.
-- **Tính ràng buộc về mặt tính toán (Computationally Binding)**: Không thể tìm được cặp \((v', r') \neq (v, r)\) sao cho \(C(v,r) = C(v',r')\) nếu bài toán logarit rời rạc giữa \(G\) và \(H\) là khó.
-- **Tính đồng cấu cộng (Homomorphic)**: \(C(v_1, r_1) + C(v_2, r_2) = C(v_1+v_2, r_1+r_2)\).
+- **Tính ẩn tuyệt đối (Information-theoretic / Perfectly Hiding)**: Cho trước $$C$$, với mọi giá trị $$v'$$ đều tồn tại duy nhất một $$r'$$ tạo ra cùng $$C$$, nên $$C$$ không tiết lộ bất kỳ thông tin nào về $$v$$ ngay cả với đối thủ có năng lực tính toán vô hạn.
+- **Tính ràng buộc về mặt tính toán (Computationally Binding)**: Không thể tìm được cặp $$(v', r') \neq (v, r)$$ sao cho $$C(v,r) = C(v',r')$$ nếu bài toán logarit rời rạc giữa $$G$$ và $$H$$ là khó.
+- **Tính đồng cấu cộng (Homomorphic)**: $$C(v_1, r_1) + C(v_2, r_2) = C(v_1+v_2, r_1+r_2)$$.
 
 Nhờ tính đồng cấu, việc xác minh cân bằng giao dịch chỉ cần kiểm tra:
-\[
+
+$$
 \sum \text{Input Commitments} = \sum \text{Output Commitments}
-\]
+$$
 
-Phương trình này chứng minh tổng đầu vào bằng tổng đầu ra (khi tổng các hệ số làm mù cân bằng) mà không hề tiết lộ các giá trị \(v\).
+Phương trình này chứng minh tổng đầu vào bằng tổng đầu ra (khi tổng các hệ số làm mù cân bằng) mà không hề tiết lộ các giá trị $$v$$.
 
-**Bằng chứng khoảng giá trị (Range proof)** chứng minh \(v \in [0, 2^{64})\) mà không tiết lộ \(v\). Với cấu trúc Bulletproofs:
+**Bằng chứng khoảng giá trị (Range proof)** chứng minh $$v \in [0, 2^{64})$$ mà không tiết lộ $$v$$. Với cấu trúc Bulletproofs:
 
-\[
+$$
 \text{Proof Size} = O(\log n) \text{ where } n = \text{range size}
-\]
+$$
 
 Đối với khoảng 64-bit, kích thước bằng chứng chỉ vào khoảng 600 byte.
 

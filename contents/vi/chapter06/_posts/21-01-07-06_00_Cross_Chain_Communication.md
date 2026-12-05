@@ -140,70 +140,79 @@ Việc xác minh trạng thái xuyên chuỗi đòi hỏi bằng chứng mật m
 
 ## 4. Công thức toán học và mật mã học
 
-Xét phân tích bảo mật của hoán đổi nguyên tử giữa Alice (trên Bitcoin) và Bob (trên Ethereum). Alice tạo bí mật \(s\), tính mã băm \(h = H(s)\), và hai bên thiết lập thời hạn \(t_A, t_B\) sao cho \(t_B < t_A\).
+Xét phân tích bảo mật của hoán đổi nguyên tử giữa Alice (trên Bitcoin) và Bob (trên Ethereum). Alice tạo bí mật $$s$$, tính mã băm $$h = H(s)$$, và hai bên thiết lập thời hạn $$t_A, t_B$$ sao cho $$t_B < t_A$$.
 
-**Hợp đồng của Alice** (trên Bitcoin, thời hạn \(t_A\)):
-\[
+**Hợp đồng của Alice** (trên Bitcoin, thời hạn $$t_A$$):
+
+$$
 \text{Locked} \to \begin{cases}
 \text{Bob} & \text{if } \text{reveals } s: H(s) = h \\
 \text{Alice} & \text{if } \text{time} > t_A
 \end{cases}
-\]
+$$
 
-**Hợp đồng của Bob** (trên Ethereum, thời hạn \(t_B\)):
-\[
+**Hợp đồng của Bob** (trên Ethereum, thời hạn $$t_B$$):
+
+$$
 \text{Locked} \to \begin{cases}
 \text{Alice} & \text{if } \text{reveals } s: H(s) = h \\
 \text{Bob} & \text{if } \text{time} > t_B
 \end{cases}
-\]
+$$
 
 **Chứng minh tính nguyên tử (Atomicity)**:
 
-- **Trường hợp 1**: Alice nhận ETH của Bob trước thời điểm \(t_B\). Khi đó Alice buộc phải công khai \(s\) trên chuỗi Ethereum. Bob quan sát được \(s\) và sử dụng nó để nhận BTC của Alice trước thời điểm \(t_A\) (vì \(t_B < t_A\)). Cả hai giao dịch đều thành công.
-- **Trường hợp 2**: Alice không nhận ETH trước thời điểm \(t_B\). Hạn của Bob hết trước (\(t_B < t_A\)), nên Bob rút lại được ETH. Khi hạn \(t_A\) kết thúc, Alice cũng rút lại được BTC. Cả hai bên đều được hoàn tiền.
-- **Trường hợp 3**: Alice cố gắng nhận ETH sau thời điểm \(t_B\). Điều này bất khả thi vì hợp đồng cưỡng chế điều kiện thời hạn \(t_B\).
+- **Trường hợp 1**: Alice nhận ETH của Bob trước thời điểm $$t_B$$. Khi đó Alice buộc phải công khai $$s$$ trên chuỗi Ethereum. Bob quan sát được $$s$$ và sử dụng nó để nhận BTC của Alice trước thời điểm $$t_A$$ (vì $$t_B < t_A$$). Cả hai giao dịch đều thành công.
+- **Trường hợp 2**: Alice không nhận ETH trước thời điểm $$t_B$$. Hạn của Bob hết trước ($$t_B < t_A$$), nên Bob rút lại được ETH. Khi hạn $$t_A$$ kết thúc, Alice cũng rút lại được BTC. Cả hai bên đều được hoàn tiền.
+- **Trường hợp 3**: Alice cố gắng nhận ETH sau thời điểm $$t_B$$. Điều này bất khả thi vì hợp đồng cưỡng chế điều kiện thời hạn $$t_B$$.
 
 Kết quả: không tồn tại kịch bản một bên mất tiền trong khi bên kia chiếm được cả hai khoản tài sản.
 
 **Điều kiện tham số an toàn**:
-\[
-t_A - t_B > \text{Max block time difference} + \text{Network latency}
-\]
 
-Khoảng chênh lệch \(t_A - t_B\) đảm bảo Bob luôn có đủ thời gian để rút BTC sau khi Alice công khai bí mật \(s\) để rút ETH.
+$$
+t_A - t_B > \text{Max block time difference} + \text{Network latency}
+$$
+
+Khoảng chênh lệch $$t_A - t_B$$ đảm bảo Bob luôn có đủ thời gian để rút BTC sau khi Alice công khai bí mật $$s$$ để rút ETH.
 
 **Độ phức tạp lưu trữ của khách nhẹ**:
 
-Với một blockchain có các tiêu đề khối \(H_1, H_2, \dots, H_n\), dung lượng lưu trữ toàn bộ tiêu đề là:
-\[
+Với một blockchain có các tiêu đề khối $$H_1, H_2, \dots, H_n$$, dung lượng lưu trữ toàn bộ tiêu đề là:
+
+$$
 \text{Storage} = n \times |H| \text{ bytes}
-\]
+$$
 
 Với Bitcoin (tiêu đề 80 byte và khoảng 850.000 khối), tổng dung lượng vào khoảng 68 MB — quá tốn kém nếu lưu trực tiếp trên Ethereum. Các giải pháp thực tế gồm: chỉ lưu các tiêu đề gần đây, lưu điểm kiểm tra (checkpoint) kèm bằng chứng, hoặc dùng dịch vụ chuyển tiếp.
 
-**Xác minh bằng chứng Merkle** cho giao dịch \(T_x\) trong khối \(B_k\):
+**Xác minh bằng chứng Merkle** cho giao dịch $$T_x$$ trong khối $$B_k$$:
 
-Người xác minh cần tiêu đề khối \(H_k\) (80 byte) và đường dẫn Merkle \(P\) gồm \(\log_2 n\) giá trị băm (với \(n\) là số giao dịch trong khối), sau đó tính:
-\[
+Người xác minh cần tiêu đề khối $$H_k$$ (80 byte) và đường dẫn Merkle $$P$$ gồm $$\log_2 n$$ giá trị băm (với $$n$$ là số giao dịch trong khối), sau đó tính:
+
+$$
 \text{root} = \text{MerkleCompute}(T_x, P)
-\]
+$$
+
 và kiểm tra:
-\[
+
+$$
 \text{root} \stackrel{?}{=} H_k.\text{merkleRoot}
-\]
+$$
 
-Chi phí xác minh là \(O(\log n)\) phép băm với bộ nhớ hằng số.
+Chi phí xác minh là $$O(\log n)$$ phép băm với bộ nhớ hằng số.
 
-**Xác minh gói tin IBC**: Chuỗi nguồn lưu cam kết gói tin \(p\):
-\[
+**Xác minh gói tin IBC**: Chuỗi nguồn lưu cam kết gói tin $$p$$:
+
+$$
 c = H(p.\text{sequence}, p.\text{data}, p.\text{timeout})
-\]
+$$
 
 Chuỗi đích kiểm tra ba điều kiện: cam kết tồn tại trong trạng thái chuỗi nguồn, trạng thái chuỗi nguồn hợp lệ theo bằng chứng đồng thuận, và gói tin chưa quá hạn:
-\[
+
+$$
 \text{Verify}(\text{stateProof}, \text{commitment}) \land \text{time} < p.\text{timeout}
-\]
+$$
 
 ---
 
@@ -447,9 +456,9 @@ Trong kiến trúc **relay chain của Polkadot**, các trình xác thực đư�
 
 Trong **Cosmos IBC**, hai chuỗi thường chạy đồng thuận Tendermint hoặc BFT tương thích. Một tiến trình ngoài chuỗi (IBC relayer) theo dõi cả hai chuỗi, chuyển tiêu đề khối và bằng chứng sang chuỗi đối tác. Khi chuỗi A gửi gói tin tới chuỗi B, chuỗi B kiểm tra chữ ký của tập trình xác thực chuỗi A dựa trên trạng thái khách nhẹ đã lưu:
 
-\[
+$$
 \text{Verify}_{\text{ClientState}_A}(\text{signature}_{\text{validators}}, \text{packet\_commitment})
-\]
+$$
 
 Gói tin chỉ được xử lý khi bước xác minh này thành công.
 

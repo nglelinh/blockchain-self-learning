@@ -340,9 +340,9 @@ def attest(slot):
 
 **Chọn ngẫu nhiên bằng hàm ngẫu nhiên có thể kiểm chứng (VRF)**:
 
-\[
+$$
 \text{Selected}_{\text{proposer}}(slot, seed) = \text{validators}[\text{VRF}(slot, seed) \mod N]
-\]
+$$
 
 **Cơ chế RANDAO của Ethereum**:
 ```python
@@ -395,29 +395,34 @@ C3 = Not yet justified
 ```
 
 **Điều kiện hợp thức hóa (Justification)**:
-\[
+
+$$
 \text{Justified} \iff \frac{\sum \text{Stake voting for checkpoint}}{\text{Total active stake}} \geq \frac{2}{3}
-\]
+$$
 
 **Điều kiện hoàn tất (Finalization)**:
-\[
+
+$$
 \text{Finalized}(C_k) \iff \text{Justified}(C_k) \land \text{Justified}(C_{k+1})
-\]
+$$
 
 **Các điều kiện slashing**:
 
 **1. Biểu quyết kép (Double voting)**:
-\[
+
+$$
 \text{Slash if: } \exists \text{ two attestations } A_1, A_2 \text{ from same validator where:}
-\]
-\[
+$$
+
+$$
 A_1.\text{target} \neq A_2.\text{target} \land A_1.\text{epoch} = A_2.\text{epoch}
-\]
+$$
 
 **2. Biểu quyết bao trùm (Surround voting)**:
-\[
+
+$$
 \text{Slash if: } (A_1.\text{source} < A_2.\text{source} < A_2.\text{target} < A_1.\text{target})
-\]
+$$
 
 **Tính toán mức phạt slashing**:
 ```python
@@ -448,9 +453,9 @@ def calculate_slashing_penalty(validator):
 
 **Cấu trúc phần thưởng**:
 
-\[
+$$
 \text{Base Reward} = \frac{\text{Effective Balance} \times \text{Base Reward Factor}}{\sqrt{\text{Total Active Balance}}}
-\]
+$$
 
 **Phần thưởng của validator theo mỗi epoch**:
 ```python
@@ -502,9 +507,9 @@ def calculate_penalties(validator, epoch):
 
 **Tỷ suất lợi nhuận năm (APR)**:
 
-\[
+$$
 \text{APR} \approx \frac{0.26}{\sqrt{\text{Total Staked ETH (millions)}}} \times 100\%
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -557,9 +562,9 @@ class WeakSubjectivityCheckpoint:
 
 **Chu kỳ chủ quan yếu (Weak Subjectivity Period)**:
 
-\[
+$$
 \text{WS Period} = \frac{\text{MIN\_VALIDATOR\_WITHDRAWABILITY\_DELAY}}{2}
-\]
+$$
 
 Trên Ethereum, khoảng thời gian này kéo dài khoảng 4–5 tháng. Các nút cần đồng bộ trong phạm vi chu kỳ này, hoặc sử dụng checkpoint từ nguồn tin cậy nếu ngoại tuyến lâu hơn.
 
@@ -571,19 +576,19 @@ Trên Ethereum, khoảng thời gian này kéo dài khoảng 4–5 tháng. Các 
 
 Các hệ thống PoS áp dụng cơ chế BFT đạt ngưỡng bảo mật khi:
 
-\[
+$$
 f < \frac{n}{3}
-\]
+$$
 
 Trong đó:
-- \( n \) là tổng lượng stake.
-- \( f \) là lượng stake do tác nhân gian lận kiểm soát.
+- $$ n $$ là tổng lượng stake.
+- $$ f $$ là lượng stake do tác nhân gian lận kiểm soát.
 
 **Với Ethereum (ngưỡng 2/3)**:
 
-\[
+$$
 \text{Attack requires: } > \frac{1}{3} \text{ of total stake}
-\]
+$$
 
 **Ước tính chi phí kinh tế** (năm 2024):
 ```
@@ -602,19 +607,19 @@ Result: Attack economically irrational!
 
 Xác suất hoàn tất checkpoint phụ thuộc vào tỷ lệ tham gia của các validator:
 
-\[
+$$
 P(\text{finalize}) = P\left(\sum_{i=1}^{N} X_i \geq \frac{2N}{3}\right)
-\]
+$$
 
-Trong đó \( X_i \) là biến chỉ thị cho biết validator \( i \) có tham gia biểu quyết hay không.
+Trong đó $$ X_i $$ là biến chỉ thị cho biết validator $$ i $$ có tham gia biểu quyết hay không.
 
-**Giả sử các validator tham gia độc lập** với xác suất \( p \):
+**Giả sử các validator tham gia độc lập** với xác suất $$ p $$:
 
-\[
+$$
 P(\text{finalize}) \approx \Phi\left(\frac{p - 2/3}{\sqrt{p(1-p)/N}}\right)
-\]
+$$
 
-Trong đó \( \Phi \) là hàm phân phối tích lũy (CDF) của phân phối chuẩn tắc.
+Trong đó $$ \Phi $$ là hàm phân phối tích lũy (CDF) của phân phối chuẩn tắc.
 
 **Ví dụ**:
 ```
@@ -628,9 +633,9 @@ P(finalize) ≈ Φ((0.95 - 0.667) / √(0.95 × 0.05 / 500000))
 
 **Cơ chế rò rỉ do không hoạt động (Inactivity Leak)**: Nếu mạng lưới không thể hoàn tất sau 4 epoch liên tiếp:
 
-\[
+$$
 \text{Penalty per epoch} = k \times \text{Base Reward} \times \frac{\text{Epochs since finality}}{2^{INACTIVITY\_PENALTY\_QUOTIENT}}
-\]
+$$
 
 Các validator ngừng hoạt động sẽ dần bị khấu trừ stake cho đến khi nhóm validator đang hoạt động lấy lại ngưỡng siêu đa số 2/3.
 
@@ -638,11 +643,11 @@ Các validator ngừng hoạt động sẽ dần bị khấu trừ stake cho đ�
 
 **Bài toán tối ưu của kẻ tấn công**:
 
-\[
+$$
 \max_{\text{strategy}} \quad E[\text{Profit}] = P(\text{success}) \times \text{Gain} - P(\text{caught}) \times \text{Stake Lost}
-\]
+$$
 
-Giả sử kẻ tấn công kiểm soát tỷ lệ \( \alpha \) tổng lượng stake trên Ethereum:
+Giả sử kẻ tấn công kiểm soát tỷ lệ $$ \alpha $$ tổng lượng stake trên Ethereum:
 
 **1. Tấn công kiểm duyệt (Censorship Attack)** (chặn một số giao dịch cụ thể):
 ```
@@ -683,52 +688,57 @@ Xét về mặt kinh tế, cả ba dạng tấn công trên đều gây bất l�
 
 **Lợi nhuận kỳ vọng**:
 
-\[
+$$
 E[\text{Return}] = \text{APR} \times \text{Staked Amount} \times (1 - \text{Penalty Risk})
-\]
+$$
 
 **Lợi nhuận điều chỉnh theo rủi ro**:
 
-\[
+$$
 \text{Sharpe Ratio} = \frac{E[\text{Return}] - \text{Risk-Free Rate}}{\sigma(\text{Return})}
-\]
+$$
 
 **Các yếu tố ảnh hưởng đến lợi nhuận**:
 
 1. **Tổng lượng stake**: Khi tổng lượng stake tăng, APR giảm dần theo quy luật pha loãng:
-   \[
+   
+   $$
    \text{APR} \propto \frac{1}{\sqrt{\text{Total Staked}}}
-   \]
+   $$
 
 2. **Thời gian hoạt động (Uptime)**: Thời gian ngoại tuyến kéo theo hình phạt, làm giảm APR thực tế:
-   \[
+   
+   $$
    \text{Effective APR} = \text{Base APR} \times \text{Uptime \%}
-   \]
+   $$
 
 3. **Rủi ro slashing**: Xác suất xảy ra thấp nhưng tổn thất lớn:
-   \[
+   
+   $$
    E[\text{Loss from slashing}] = P(\text{slash}) \times \text{Stake}
-   \]
+   $$
 
 **Điều kiện quyết định đặt cọc tối ưu**:
 
-\[
+$$
 \text{Stake if: } E[\text{Staking Return}] > \text{Opportunity Cost (DeFi yield, etc.)}
-\]
+$$
 
 ### 4.5. Động học của tập validator
 
 **Hàng đợi tham gia và rút khỏi mạng (Entry/Exit Queues)**:
 
 Số lượng validator tối đa được kích hoạt trong mỗi epoch:
-\[
+
+$$
 \text{Max Activations} = \max\left(5, \frac{\text{Total Active Validators}}{65536}\right)
-\]
+$$
 
 **Thời gian chờ kích hoạt**:
-\[
+
+$$
 \text{Activation Wait (epochs)} = \frac{\text{Validators in Queue}}{\text{Max Activations per Epoch}}
-\]
+$$
 
 **Ví dụ**:
 ```
@@ -743,14 +753,15 @@ Wait time: 1000 / 7 ≈ 143 epochs ≈ 15 hours
 
 Ở trạng thái cân bằng, tốc độ tham gia bằng tốc độ rút khỏi mạng:
 
-\[
+$$
 \lambda_{\text{entry}} = \lambda_{\text{exit}}
-\]
+$$
 
 Số lượng validator ổn định khi:
-\[
+
+$$
 \text{APR} \approx \text{Opportunity Cost} + \text{Operational Costs}
-\]
+$$
 
 ---
 

@@ -705,9 +705,9 @@ if __name__ == "__main__":
 
 **Tập ẩn danh (Anonymity Set)** là số lượng đối tượng có thể là người gửi hoặc người nhận của một giao dịch. Mức độ riêng tư (tính theo bit entropy) tỷ lệ với logarit cơ số 2 của kích thước tập này:
 
-\[
+$$
 \text{Privacy} \propto \log_2(\text{Anonymity Set Size})
-\]
+$$
 
 **Ví dụ minh họa**:
 
@@ -746,9 +746,9 @@ P(C is sender's change) ≈ 0.7
 
 **Độ chính xác gom cụm (thực nghiệm)**:
 
-\[
+$$
 P(\text{correct cluster}) \approx 0.7 - 0.9
-\]
+$$
 
 **Biện pháp phòng ngừa gom cụm địa chỉ**:
 - Tránh tái sử dụng địa chỉ ví.
@@ -761,21 +761,21 @@ P(\text{correct cluster}) \approx 0.7 - 0.9
 - **Tính không thể giả mạo (Unforgeability)**: Kẻ tấn công không thể tạo chữ ký hợp lệ nếu không sở hữu ít nhất một khóa bí mật thuộc vòng. Giả định bảo mật dựa trên độ khó của bài toán logarit rời rạc (Discrete Logarithm Problem).
 - **Tính ẩn danh (Anonymity)**:
 
-\[
+$$
 P(\text{identify signer | signature}) = \frac{1}{n}
-\]
+$$
 
-Trong đó \( n \) là kích thước của vòng.
+Trong đó $$ n $$ là kích thước của vòng.
 
 - **Tính liên kết (Linkability)**: Nếu không có ảnh khóa (key image), kẻ tấn công không thể biết liệu hai chữ ký có xuất phát từ cùng một người ký hay không.
 
 **Ảnh khóa (Key Image)** giúp ngăn chặn chi tiêu lặp (double-spending):
 
-\[
+$$
 I = x \cdot H_p(\text{PublicKey})
-\]
+$$
 
-Trong đó \( x \) là khóa bí mật. Ảnh khóa có ba tính chất quan trọng:
+Trong đó $$ x $$ là khóa bí mật. Ảnh khóa có ba tính chất quan trọng:
 - Duy nhất cho mỗi khóa.
 - Không tiết lộ thông tin về khóa bí mật.
 - Cho phép mạng lưới phát hiện chi tiêu lặp (hai giao dịch có cùng ảnh khóa đồng nghĩa với việc cùng một đầu ra bị chi tiêu hai lần).
@@ -784,13 +784,13 @@ Trong đó \( x \) là khóa bí mật. Ảnh khóa có ba tính chất quan tr�
 
 Kích thước bằng chứng không tiết lộ thông tin trong zk-SNARK là hằng số:
 
-\[
+$$
 |\text{Proof}| = O(1) \quad \text{(constant size!)}
-\]
+$$
 
 Với **Groth16** (lược đồ phổ biến nhất):
 - Kích thước bằng chứng: 128 byte.
-- Thời gian xác minh: \(O(1)\).
+- Thời gian xác minh: $$O(1)$$.
 - Thiết lập ban đầu: yêu cầu quá trình thiết lập tin cậy (trusted setup).
 
 **Bảng so sánh**:
@@ -803,9 +803,9 @@ Với **Groth16** (lược đồ phổ biến nhất):
 
 **Chi phí phụ trội về kích thước (Privacy Overhead)**:
 
-\[
+$$
 \text{Overhead} = \frac{|\text{ZK proof}|}{|\text{Normal TX}|} \approx \frac{128}{250} \approx 0.5
-\]
+$$
 
 Như vậy, kích thước bằng chứng Groth16 thậm chí nhỏ hơn cả một giao dịch thông thường.
 

@@ -101,7 +101,7 @@ Một validator Ethereum hiện đại thường vận hành cặp client như `
 
 ## 4. Thách thức và đánh đổi
 
-PBS ngoài giao thức có thể tạo ra các điểm kiểm duyệt tập trung. Tăng mức số dư hiệu dụng tối đa (MaxEB) giúp giảm số đối tượng validator nhưng làm tăng trọng số rủi ro trên mỗi khóa nếu bị xâm nhập. EIP-7002 nếu triển khai thiếu chặt chẽ có thể để hợp đồng thông minh ép buộc validator thoát khỏi mạng. SSF làm tăng đáng kể yêu cầu về băng thông và đồng bộ. CometBFT vẫn có độ phức tạp truyền thông \(O(n^2)\) trong phạm vi ủy ban; các mở rộng như sharding hay ICS không loại bỏ giới hạn này.
+PBS ngoài giao thức có thể tạo ra các điểm kiểm duyệt tập trung. Tăng mức số dư hiệu dụng tối đa (MaxEB) giúp giảm số đối tượng validator nhưng làm tăng trọng số rủi ro trên mỗi khóa nếu bị xâm nhập. EIP-7002 nếu triển khai thiếu chặt chẽ có thể để hợp đồng thông minh ép buộc validator thoát khỏi mạng. SSF làm tăng đáng kể yêu cầu về băng thông và đồng bộ. CometBFT vẫn có độ phức tạp truyền thông $$O(n^2)$$ trong phạm vi ủy ban; các mở rộng như sharding hay ICS không loại bỏ giới hạn này.
 
 ## 5. Điểm bổ sung của bài học
 
@@ -128,7 +128,7 @@ Các chứng minh về tính an toàn và tính sống từ bài 02.00 đến 02
 ## 7. Bài tập định hướng
 
 1. Vẽ lại sơ đồ “proposer / attester” của bài 02.00 và đánh dấu vị trí MEV-Boost can thiệp. Tính an toàn của FFG có phụ thuộc vào relay không?
-2. EIP-7251 giảm số validator từ \(N\) xuống khoảng \(N/64\) nếu mọi người gộp tối đa. Lưu lượng gossip attestation thay đổi như thế nào?
+2. EIP-7251 giảm số validator từ $$N$$ xuống khoảng $$N/64$$ nếu mọi người gộp tối đa. Lưu lượng gossip attestation thay đổi như thế nào?
 3. So sánh cơ chế kích hoạt rút validator bằng signing key (trước EIP-7002) và kích hoạt từ tầng thực thi (EL trigger). Bên nào có lợi thế hơn khi staking pool gặp sự cố bảo mật?
 
 ---

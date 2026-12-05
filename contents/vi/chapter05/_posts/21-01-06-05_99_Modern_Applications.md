@@ -48,7 +48,7 @@ Liên hệ trực quan với bài 05.01: thay vì tạo một bằng chứng Gro
 
 ### 2.2. zkVM: RISC Zero, SP1 và Jolt
 
-Một zkVM nhận đầu vào là chương trình biên dịch theo một tập lệnh (thường là RISC-V) và sinh ra bằng chứng khẳng định rằng chương trình ELF đó khi chạy trên đầu vào \(x\) sẽ cho ra kết quả \(y\).
+Một zkVM nhận đầu vào là chương trình biên dịch theo một tập lệnh (thường là RISC-V) và sinh ra bằng chứng khẳng định rằng chương trình ELF đó khi chạy trên đầu vào $$x$$ sẽ cho ra kết quả $$y$$.
 
 - **RISC Zero** và **SP1** (Succinct): Sử dụng STARK để chứng minh vết thực thi, sau đó bọc bằng một lớp SNARK (Groth16 hoặc PLONK) để xác minh trên chuỗi với chi phí thấp. Các thao tác mật mã phổ biến như `keccak`, `secp256k1` hay pairing được tách thành precompile thay vì chạy qua mạch RISC-V thuần túy.
 - **Jolt** (Arun, Setty, Thaler; [ePrint 2023/1217](https://eprint.iacr.org/2023/1217), EUROCRYPT 2024): Áp dụng kiến trúc "lookup singularity", trong đó hầu hết các lệnh CPU được biểu diễn dưới dạng tra cứu vào các bảng có cấu trúc rất lớn, kết hợp với đối số tra cứu **Lasso** (ePrint 2023/1216). Người chứng minh chỉ cần cam kết số phần tử trường xấp xỉ hằng số cho mỗi bước CPU, giúp hệ thống dễ kiểm toán hơn so với mạch viết thủ công.
@@ -125,7 +125,7 @@ Người học vẫn cần nắm vững các bài 05.00–05.05 về quyền ri�
 ## 7. Bài tập định hướng
 
 1. Kỹ thuật gập Nova giúp giảm *chi phí nào* so với việc dùng Groth16 đệ quy ở từng bước, và yếu tố nào *không* tự giảm (chẳng hạn kích thước bằng chứng cuối nếu không có bước nén)?
-2. Với kiến trúc "lookup singularity" của Jolt, vì sao bảng kích thước \(2^{128}\) không cần lưu trực tiếp trong bộ nhớ và Lasso khai thác cấu trúc bảng như thế nào (tham khảo phần tóm tắt trên ePrint)?
+2. Với kiến trúc "lookup singularity" của Jolt, vì sao bảng kích thước $$2^{128}$$ không cần lưu trực tiếp trong bộ nhớ và Lasso khai thác cấu trúc bảng như thế nào (tham khảo phần tóm tắt trên ePrint)?
 3. Nêu một lý do kỹ thuật khiến Ethereum *chưa* thay thế ngay ECDSA bằng ML-DSA cho các giao dịch người dùng trên L1.
 
 ---

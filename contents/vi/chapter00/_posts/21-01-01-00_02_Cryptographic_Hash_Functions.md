@@ -64,13 +64,13 @@ Một **hàm băm (hash function)** là thuật toán toán học nhận đầu 
 Tuy nhiên, không phải mọi hàm băm đều là **hàm băm mật mã**. Để đáp ứng yêu cầu bảo mật mật mã học, một hàm băm phải thỏa mãn ba tính chất then chốt:
 
 **1. Kháng tiền ảnh (Pre-image Resistance / Tính một chiều)**:
-Cho trước một giá trị băm \( h \), việc tìm ra bất kỳ thông điệp \( m \) nào sao cho \( H(m) = h \) là bất khả thi về mặt tính toán. Tính chất "một chiều" này giống như việc pha cà phê sữa: thao tác trộn hai thành phần rất dễ dàng, nhưng tách ngược lại thành cà phê và sữa riêng biệt sau khi đã trộn gần như không thể thực hiện.
+Cho trước một giá trị băm $$ h $$, việc tìm ra bất kỳ thông điệp $$ m $$ nào sao cho $$ H(m) = h $$ là bất khả thi về mặt tính toán. Tính chất "một chiều" này giống như việc pha cà phê sữa: thao tác trộn hai thành phần rất dễ dàng, nhưng tách ngược lại thành cà phê và sữa riêng biệt sau khi đã trộn gần như không thể thực hiện.
 
 **2. Kháng tiền ảnh thứ hai (Second Pre-image Resistance / Kháng va chạm yếu)**:
-Cho trước một thông điệp \( m_1 \), cực kỳ khó tìm ra một thông điệp khác \( m_2 \neq m_1 \) sao cho \( H(m_1) = H(m_2) \). Tính chất này ngăn chặn việc tạo ra một tài liệu giả mạo có cùng giá trị băm với tài liệu gốc.
+Cho trước một thông điệp $$ m_1 $$, cực kỳ khó tìm ra một thông điệp khác $$ m_2 \neq m_1 $$ sao cho $$ H(m_1) = H(m_2) $$. Tính chất này ngăn chặn việc tạo ra một tài liệu giả mạo có cùng giá trị băm với tài liệu gốc.
 
 **3. Kháng va chạm (Collision Resistance / Kháng va chạm mạnh)**:
-Cực kỳ khó tìm ra bất kỳ cặp thông điệp khác nhau \( m_1 \neq m_2 \) nào sao cho \( H(m_1) = H(m_2) \). Điều kiện này chặt hơn kháng tiền ảnh thứ hai vì kẻ tấn công được tự do chọn cả hai đầu vào.
+Cực kỳ khó tìm ra bất kỳ cặp thông điệp khác nhau $$ m_1 \neq m_2 $$ nào sao cho $$ H(m_1) = H(m_2) $$. Điều kiện này chặt hơn kháng tiền ảnh thứ hai vì kẻ tấn công được tự do chọn cả hai đầu vào.
 
 Vai trò của các tính chất này trong blockchain:
 - **Tính toàn vẹn (Integrity)**: Kháng tiền ảnh cho phép dùng giá trị băm làm cam kết (commitment); một khi giá trị băm đã công bố, mọi thay đổi trên dữ liệu gốc đều bị phát hiện.
@@ -137,15 +137,15 @@ Message ◄────[Reverse?????]────── Hash Value
             Impossible this way
 ```
 
-Với SHA-256, để tìm ngược tiền ảnh bằng cách thử vét cạn, cần duyệt trung bình cỡ \( 2^{255} \) đến \( 2^{256} \) thông điệp khác nhau. Con số \( 2^{256} \) lớn tới mức:
+Với SHA-256, để tìm ngược tiền ảnh bằng cách thử vét cạn, cần duyệt trung bình cỡ $$ 2^{255} $$ đến $$ 2^{256} $$ thông điệp khác nhau. Con số $$ 2^{256} $$ lớn tới mức:
 
-\[
+$$
 2^{256} \approx 10^{77}
-\]
+$$
 
 Để dễ hình dung:
-- Số nguyên tử trong vũ trụ quan sát được: \( \approx 10^{80} \).
-- Số giây trôi qua kể từ vụ nổ Big Bang: \( \approx 4.3 \times 10^{17} \).
+- Số nguyên tử trong vũ trụ quan sát được: $$ \approx 10^{80} $$.
+- Số giây trôi qua kể từ vụ nổ Big Bang: $$ \approx 4.3 \times 10^{17} $$.
 
 Ngay cả khi huy động toàn bộ máy tính trên Trái Đất, việc dò vét cạn một giá trị băm SHA-256 vẫn bất khả thi trong nhiều tỷ năm.
 
@@ -153,14 +153,14 @@ Ngay cả khi huy động toàn bộ máy tính trên Trái Đất, việc dò v
 
 Về mặt toán học, va chạm (collision) **chắc chắn tồn tại**. Theo **Nguyên lý chuồng bồ câu (Pigeonhole Principle)**, nếu số lượng phần tử đầu vào lớn hơn số lượng ngăn chứa đầu ra, chắc chắn có ít nhất hai phần tử rơi vào cùng một ngăn:
 - Không gian đầu vào: vô hạn (thông điệp có độ dài tùy ý).
-- Không gian đầu ra: hữu hạn, gồm \( 2^{256} \) giá trị có thể.
-- Vì vô hạn lớn hơn \( 2^{256} \), va chạm tất yếu phải tồn tại.
+- Không gian đầu ra: hữu hạn, gồm $$ 2^{256} $$ giá trị có thể.
+- Vì vô hạn lớn hơn $$ 2^{256} $$, va chạm tất yếu phải tồn tại.
 
-Tuy nhiên, việc *tìm ra* một va chạm trong thực tế lại cực kỳ khó. Theo **Nghịch lý ngày sinh (Birthday Paradox)**, cần khoảng \( 2^{128} \) phép thử băm ngẫu nhiên để xác suất tìm được va chạm của SHA-256 đạt mức 50%:
+Tuy nhiên, việc *tìm ra* một va chạm trong thực tế lại cực kỳ khó. Theo **Nghịch lý ngày sinh (Birthday Paradox)**, cần khoảng $$ 2^{128} $$ phép thử băm ngẫu nhiên để xác suất tìm được va chạm của SHA-256 đạt mức 50%:
 
-\[
+$$
 2^{128} \approx 3.4 \times 10^{38}
-\]
+$$
 
 Với năng lực tính toán hiện nay, con số này vẫn nằm ngoài khả năng thực thi.
 
@@ -176,7 +176,7 @@ SHA-256 được xây dựng theo **cấu trúc Merkle–Damgård** và thực h
 
 Thông điệp được đệm thêm bit sao cho tổng độ dài chia hết cho 512 bit:
 - Thêm 1 bit `'1'` vào cuối thông điệp.
-- Thêm \( k \) bit `'0'` sao cho \( (\text{message length} + 1 + k) \equiv 448 \pmod{512} \).
+- Thêm $$ k $$ bit `'0'` sao cho $$ (\text{message length} + 1 + k) \equiv 448 \pmod{512} $$.
 - Thêm chuỗi 64 bit biểu diễn độ dài ban đầu của thông điệp gốc.
 
 **Ví dụ**:
@@ -193,7 +193,7 @@ Total: 512 bits (one block)
 
 **Bước 2: Khởi tạo các giá trị băm ban đầu**
 
-SHA-256 sử dụng 8 hằng số khởi tạo 32-bit (\( H_0 \) đến \( H_7 \)):
+SHA-256 sử dụng 8 hằng số khởi tạo 32-bit ($$ H_0 $$ đến $$ H_7 $$):
 ```
 H₀ = 0x6a09e667    (first 32 bits of fractional parts of √2)
 H₁ = 0xbb67ae85    (√3)
@@ -209,32 +209,38 @@ Các hằng số này được lấy từ 32 bit đầu phần thập phân củ
 Mỗi khối 512-bit đi qua 64 vòng tính toán với các hàm thành phần sau:
 
 1. **Hàm chọn `Ch(x, y, z)`**:
-   \[
+   
+   $$
    \text{Ch}(x, y, z) = (x \land y) \oplus (\neg x \land z)
-   \]
-   (nếu bit của \( x \) là 1 thì chọn bit của \( y \), ngược lại chọn bit của \( z \)).
+   $$
+   
+   (nếu bit của $$ x $$ là 1 thì chọn bit của $$ y $$, ngược lại chọn bit của $$ z $$).
 
 2. **Hàm đa số `Maj(x, y, z)`**:
-   \[
+   
+   $$
    \text{Maj}(x, y, z) = (x \land y) \oplus (x \land z) \oplus (y \land z)
-   \]
+   $$
+   
    (trả về giá trị xuất hiện nhiều hơn trong ba bit đầu vào).
 
 3. **Các hàm xoay bit `Σ₀(x)`, `Σ₁(x)`**:
-   \[
+   
+   $$
    \begin{align}
    \Sigma_0(x) &= \text{ROTR}^2(x) \oplus \text{ROTR}^{13}(x) \oplus \text{ROTR}^{22}(x) \\
    \Sigma_1(x) &= \text{ROTR}^6(x) \oplus \text{ROTR}^{11}(x) \oplus \text{ROTR}^{25}(x)
    \end{align}
-   \]
+   $$
 
 4. **Các hàm dịch và xoay bit `σ₀(x)`, `σ₁(x)`**:
-   \[
+   
+   $$
    \begin{align}
    \sigma_0(x) &= \text{ROTR}^7(x) \oplus \text{ROTR}^{18}(x) \oplus \text{SHR}^3(x) \\
    \sigma_1(x) &= \text{ROTR}^{17}(x) \oplus \text{ROTR}^{19}(x) \oplus \text{SHR}^{10}(x)
    \end{align}
-   \]
+   $$
 
 **Vòng lặp chính (64 vòng)**:
 ```
@@ -258,7 +264,7 @@ Trong đó:
 
 **Bước 4: Tạo đầu ra cuối cùng**
 
-Sau khi xử lý hết mọi khối, kết quả cuối cùng là chuỗi ghép 8 thanh ghi 32-bit \( H_0 || H_1 || \dots || H_7 \) tạo thành giá trị băm 256-bit.
+Sau khi xử lý hết mọi khối, kết quả cuối cùng là chuỗi ghép 8 thanh ghi 32-bit $$ H_0 \Vert  H_1 \Vert  \dots \Vert  H_7 $$ tạo thành giá trị băm 256-bit.
 
 ### 3.2. Lịch trình thông điệp (Mảng W)
 
@@ -278,25 +284,28 @@ Quá trình mở rộng này đảm bảo mỗi bit của dữ liệu đầu và
 ### 3.3. Phân tích các tính chất thống kê
 
 **Tính tất định (Deterministic)**:
-\[
+
+$$
 \forall m: H(m) \text{ always produces same output}
-\]
+$$
 
 **Phân phối đều (Uniform Distribution)**:
 Với đầu vào ngẫu nhiên, mỗi bit trong đầu ra có xác suất xấp xỉ 0,5 nhận giá trị 0 hoặc 1.
 
 **Hiệu ứng tuyết lở (Strict Avalanche Criterion)**:
 Đảo 1 bit bất kỳ ở đầu vào sẽ làm đảo trung bình 50% số bit ở đầu ra:
-\[
+
+$$
 \text{Avalanche} = \frac{\text{Number of flipped bits in output}}{256} \times 100\%
-\]
+$$
 
 Với một hàm băm tốt, chỉ số này xấp xỉ 50% với phương sai rất nhỏ.
 
 **Tính nén (Compression)**:
-\[
+
+$$
 |H(m)| = 256 \text{ bits, regardless of } |m|
-\]
+$$
 
 ---
 
@@ -304,100 +313,111 @@ Với một hàm băm tốt, chỉ số này xấp xỉ 50% với phương sai r
 
 ### 4.1. Phân tích toán học về kháng va chạm
 
-Áp dụng **Nghịch lý ngày sinh** cho tập đầu ra có \( N \) giá trị khả dĩ, xác suất xuất hiện ít nhất một va chạm sau \( k \) mẫu ngẫu nhiên là:
+Áp dụng **Nghịch lý ngày sinh** cho tập đầu ra có $$ N $$ giá trị khả dĩ, xác suất xuất hiện ít nhất một va chạm sau $$ k $$ mẫu ngẫu nhiên là:
 
-\[
+$$
 P(\text{collision}) \approx 1 - e^{-k(k-1)/(2N)}
-\]
+$$
 
 Để xác suất va chạm đạt 50%:
-\[
-k \approx \sqrt{2 N \ln 2} \approx 1.177\sqrt{N}
-\]
 
-Với SHA-256 (\( N = 2^{256} \)):
-\[
+$$
+k \approx \sqrt{2 N \ln 2} \approx 1.177\sqrt{N}
+$$
+
+Với SHA-256 ($$ N = 2^{256} $$):
+
+$$
 k \approx 1.177 \times 2^{128} \approx 4.01 \times 10^{38}
-\]
+$$
 
 **Ước tính thời gian tìm va chạm bằng vét cạn**:
 
-Giả sử năng lực tính toán là \( C \) phép băm/giây:
-\[
+Giả sử năng lực tính toán là $$ C $$ phép băm/giây:
+
+$$
 \text{Time} = \frac{k}{C}
-\]
+$$
 
 **Ví dụ minh họa**:
-- Giả sử huy động toàn bộ mạng Bitcoin với tốc độ \( C \approx 600 \times 10^{18} \) hash/giây (600 EH/s).
+- Giả sử huy động toàn bộ mạng Bitcoin với tốc độ $$ C \approx 600 \times 10^{18} $$ hash/giây (600 EH/s).
 - Thời gian để đạt xác suất va chạm 50%:
-  \[
+  
+  $$
   T = \frac{4.01 \times 10^{38}}{600 \times 10^{18}} \approx 6.68 \times 10^{17} \text{ seconds}
-  \]
-  \[
+  $$
+  
+  $$
   T \approx 2.1 \times 10^{10} \text{ years} = 21 \text{ billion years}
-  \]
+  $$
 
 Tuổi của vũ trụ hiện ước tính khoảng 13,8 tỷ năm. Ngay cả khi dùng toàn bộ sức mạnh tính toán của mạng Bitcoin, thời gian kỳ vọng vẫn lớn hơn tuổi của vũ trụ.
 
 ### 4.2. Kháng tiền ảnh và giới hạn nhiệt động lực học
 
-Để tìm tiền ảnh của một giá trị băm \( h \) bằng phương pháp vét cạn, số phép thử kỳ vọng là:
-\[
+Để tìm tiền ảnh của một giá trị băm $$ h $$ bằng phương pháp vét cạn, số phép thử kỳ vọng là:
+
+$$
 E[\text{attempts}] = \frac{2^{256}}{2} = 2^{255}
-\]
+$$
 
 **So sánh với giới hạn vật lý**:
 
-Theo nguyên lý Landauer, năng lượng tối thiểu để xóa hoặc đảo 1 bit ở nhiệt độ \( T \) là:
-\[
+Theo nguyên lý Landauer, năng lượng tối thiểu để xóa hoặc đảo 1 bit ở nhiệt độ $$ T $$ là:
+
+$$
 E_{\text{min}} = kT \ln 2
-\]
+$$
 
-Ở nhiệt độ phòng \( T = 300\text{ K} \):
-\[
+Ở nhiệt độ phòng $$ T = 300\text{ K} $$:
+
+$$
 E_{\text{min}} \approx 2.87 \times 10^{-21} \text{ joules}
-\]
+$$
 
-Nếu mỗi phép băm chỉ tiêu tốn tối thiểu tương đương 1 thao tác bit lý tưởng, năng lượng để thực hiện \( 2^{256} \) phép tính là:
-\[
+Nếu mỗi phép băm chỉ tiêu tốn tối thiểu tương đương 1 thao tác bit lý tưởng, năng lượng để thực hiện $$ 2^{256} $$ phép tính là:
+
+$$
 E_{\text{total}} = 2^{256} \times 2.87 \times 10^{-21} \approx 3.3 \times 10^{56} \text{ joules}
-\]
+$$
 
-Quy đổi theo hệ thức tương đương khối lượng — năng lượng (\( E = mc^2 \)):
-\[
+Quy đổi theo hệ thức tương đương khối lượng — năng lượng ($$ E = mc^2 $$):
+
+$$
 m = \frac{E}{c^2} \approx \frac{3.3 \times 10^{56}}{9 \times 10^{16}} \approx 3.7 \times 10^{39} \text{ kg}
-\]
+$$
 
 So sánh tham khảo:
-- Khối lượng Trái Đất: \( 5.97 \times 10^{24} \) kg.
-- Khối lượng Mặt Trời: \( 1.99 \times 10^{30} \) kg.
+- Khối lượng Trái Đất: $$ 5.97 \times 10^{24} $$ kg.
+- Khối lượng Mặt Trời: $$ 1.99 \times 10^{30} $$ kg.
 - Giá trị trên tương đương khoảng 1,8 tỷ lần khối lượng Mặt Trời.
 
 Điều này cho thấy việc phá vỡ SHA-256 bằng phương pháp vét cạn hoàn toàn bất khả thi về mặt vật lý.
 
 ### 4.3. Kháng tiền ảnh thứ hai
 
-Với bài toán tìm \( m_2 \neq m_1 \) sao cho \( H(m_1) = H(m_2) \) khi \( m_1 \) đã cho trước, kẻ tấn công không thể dùng tấn công ngày sinh mà phải tìm kiếm vét cạn:
-\[
+Với bài toán tìm $$ m_2 \neq m_1 $$ sao cho $$ H(m_1) = H(m_2) $$ khi $$ m_1 $$ đã cho trước, kẻ tấn công không thể dùng tấn công ngày sinh mà phải tìm kiếm vét cạn:
+
+$$
 \text{Expected attempts} = 2^{256}
-\]
+$$
 
-**Độ phức tạp tấn công tổng quát (với độ dài băm \( n \) bit)**:
-- Kháng va chạm: \( O(2^{n/2}) \).
-- Kháng tiền ảnh: \( O(2^n) \).
-- Kháng tiền ảnh thứ hai: \( O(2^n) \).
+**Độ phức tạp tấn công tổng quát (với độ dài băm $$ n $$ bit)**:
+- Kháng va chạm: $$ O(2^{n/2}) $$.
+- Kháng tiền ảnh: $$ O(2^n) $$.
+- Kháng tiền ảnh thứ hai: $$ O(2^n) $$.
 
-Với SHA-256 (\( n = 256 \)), tìm va chạm cần cỡ \( 2^{128} \) phép tính và tìm tiền ảnh cần cỡ \( 2^{256} \) phép tính.
+Với SHA-256 ($$ n = 256 $$), tìm va chạm cần cỡ $$ 2^{128} $$ phép tính và tìm tiền ảnh cần cỡ $$ 2^{256} $$ phép tính.
 
 ### 4.4. Tấn công mở rộng độ dài (Length Extension Attack)
 
-Do sử dụng cấu trúc Merkle–Damgård, các hàm như MD5, SHA-1 và SHA-256 dễ bị ảnh hưởng bởi tấn công mở rộng độ dài: chỉ cần biết \( H(m) \) và độ dài của \( m \) (không cần biết nội dung \( m \)), kẻ tấn công có thể tính được \( H(m || \text{padding}(m) || m') \).
+Do sử dụng cấu trúc Merkle–Damgård, các hàm như MD5, SHA-1 và SHA-256 dễ bị ảnh hưởng bởi tấn công mở rộng độ dài: chỉ cần biết $$ H(m) $$ và độ dài của $$ m $$ (không cần biết nội dung $$ m $$), kẻ tấn công có thể tính được $$ H(m \Vert  \text{padding}(m) \Vert  m') $$.
 
 **Nguyên nhân**:
 Giá trị băm đầu ra của Merkle–Damgård chính là trạng thái nội bộ cuối cùng của thuật toán. Kẻ tấn công có thể:
-1. Khởi tạo trạng thái băm bằng đúng \( H(m) \).
-2. Tiếp tục nén thêm phần dữ liệu \( m' \).
-3. Thu được giá trị băm hợp lệ của \( m || \text{padding}(m) || m' \).
+1. Khởi tạo trạng thái băm bằng đúng $$ H(m) $$.
+2. Tiếp tục nén thêm phần dữ liệu $$ m' $$.
+3. Thu được giá trị băm hợp lệ của $$ m \Vert  \text{padding}(m) \Vert  m' $$.
 
 **Kịch bản tấn công minh họa**:
 ```
@@ -408,9 +428,11 @@ Attacker computes: H(secret || message || padding || malicious_data)
 
 **Biện pháp phòng chống**:
 - Sử dụng **HMAC** (Hash-based Message Authentication Code) thay vì ghép trực tiếp khóa bí mật với thông điệp:
-  \[
+  
+  $$
   \text{HMAC}(K, m) = H((K \oplus \text{opad}) || H((K \oplus \text{ipad}) || m))
-  \]
+  $$
+  
 - Hoặc sử dụng **SHA-3** (dựa trên cấu trúc bọt biển — sponge construction, không dễ bị tấn công mở rộng độ dài).
 
 ---
@@ -762,15 +784,15 @@ Nhóm nghiên cứu tại Google và CWI Amsterdam đã tạo thành công hai t
 
 ### 6.2. Nguy cơ từ máy tính lượng tử
 
-**Thuật toán Grover** cho phép tìm kiếm trong không gian chưa sắp xếp có kích thước \( N \) với độ phức tạp \( O(\sqrt{N}) \).
+**Thuật toán Grover** cho phép tìm kiếm trong không gian chưa sắp xếp có kích thước $$ N $$ với độ phức tạp $$ O(\sqrt{N}) $$.
 
 Đối với bài toán tìm ngược tiền ảnh của SHA-256:
-- Máy tính cổ điển: \( O(2^{256}) \) phép tính.
-- Máy tính lượng tử (Grover): \( O(2^{128}) \) phép tính.
+- Máy tính cổ điển: $$ O(2^{256}) $$ phép tính.
+- Máy tính lượng tử (Grover): $$ O(2^{128}) $$ phép tính.
 
-Tuy nhiên, \( 2^{128} \approx 3.4 \times 10^{38} \) vẫn là con số cực kỳ lớn, nên SHA-256 vẫn được đánh giá an toàn trước tấn công tìm tiền ảnh bằng máy tính lượng tử.
+Tuy nhiên, $$ 2^{128} \approx 3.4 \times 10^{38} $$ vẫn là con số cực kỳ lớn, nên SHA-256 vẫn được đánh giá an toàn trước tấn công tìm tiền ảnh bằng máy tính lượng tử.
 
-Đối với bài toán tìm va chạm, thuật toán lượng tử BHT (Brassard–Høyer–Tapp) có thể giảm độ phức tạp từ \( O(2^{n/2}) = O(2^{128}) \) xuống \( O(2^{n/3}) \approx O(2^{85.3}) \) (đòi hỏi đồng thời lượng bộ nhớ lượng tử tương ứng), nên chưa tạo thành mối đe dọa thực tiễn trong ngắn hạn.
+Đối với bài toán tìm va chạm, thuật toán lượng tử BHT (Brassard–Høyer–Tapp) có thể giảm độ phức tạp từ $$ O(2^{n/2}) = O(2^{128}) $$ xuống $$ O(2^{n/3}) \approx O(2^{85.3}) $$ (đòi hỏi đồng thời lượng bộ nhớ lượng tử tương ứng), nên chưa tạo thành mối đe dọa thực tiễn trong ngắn hạn.
 
 **Hướng dự phòng dài hạn**:
 - Sử dụng SHA-512 để tăng biên độ bảo mật hậu lượng tử.
@@ -810,9 +832,9 @@ Cơ chế PoW đòi hỏi tốc độ tính băm rất lớn, kéo theo sự chu
 
 ### 6.5. Đánh đổi về độ sâu cây Merkle
 
-Kích thước bằng chứng Merkle tăng theo hàm logarit của số giao dịch \( n \):
-- Độ sâu cây: \( \log_2 n \).
-- Kích thước bằng chứng: \( \log_2 n \times 32 \) byte (mỗi giá trị băm dài 32 byte).
+Kích thước bằng chứng Merkle tăng theo hàm logarit của số giao dịch $$ n $$:
+- Độ sâu cây: $$ \log_2 n $$.
+- Kích thước bằng chứng: $$ \log_2 n \times 32 $$ byte (mỗi giá trị băm dài 32 byte).
 
 **Ví dụ**:
 - 1.000 giao dịch: ~10 giá trị băm (320 byte).
@@ -868,16 +890,16 @@ Attacker cannot find different message with same SHA-256.
 
 HMAC kết hợp hàm băm với một khóa bí mật dùng chung để xác thực thông điệp:
 
-\[
+$$
 \text{HMAC}(K, m) = H((K \oplus \text{opad}) || H((K \oplus \text{ipad}) || m))
-\]
+$$
 
 Trong đó:
-- \( K \): Khóa bí mật.
-- \( m \): Thông điệp.
-- \( \text{ipad} \): Chuỗi đệm trong (lặp byte `0x36`).
-- \( \text{opad} \): Chuỗi đệm ngoài (lặp byte `0x5c`).
-- \( || \): Phép nối chuỗi.
+- $$ K $$: Khóa bí mật.
+- $$ m $$: Thông điệp.
+- $$ \text{ipad} $$: Chuỗi đệm trong (lặp byte `0x36`).
+- $$ \text{opad} $$: Chuỗi đệm ngoài (lặp byte `0x5c`).
+- $$ \Vert  $$: Phép nối chuỗi.
 
 **Tính chất**:
 - Đảm bảo đồng thời tính xác thực và tính toàn vẹn.
@@ -892,13 +914,13 @@ Trong đó:
 Hàm băm cho phép xây dựng **lược đồ cam kết** — khóa chặt một giá trị mà chưa cần tiết lộ nội dung:
 
 **Quy trình**:
-1. Alice cam kết: gửi \( c = H(m || r) \) (với \( m \) là thông điệp và \( r \) là số ngẫu nhiên nonce).
-2. Sau đó Alice mở cam kết: công bố \( m \) và \( r \).
-3. Bob xác minh: kiểm tra lại \( H(m || r) = c \).
+1. Alice cam kết: gửi $$ c = H(m \Vert  r) $$ (với $$ m $$ là thông điệp và $$ r $$ là số ngẫu nhiên nonce).
+2. Sau đó Alice mở cam kết: công bố $$ m $$ và $$ r $$.
+3. Bob xác minh: kiểm tra lại $$ H(m \Vert  r) = c $$.
 
 **Hai tính chất cơ bản**:
-- **Tính ẩn (Hiding)**: Không thể suy ra \( m \) từ \( c \) (nhờ tính kháng tiền ảnh và số ngẫu nhiên \( r \)).
-- **Tính ràng buộc (Binding)**: Không thể thay đổi \( m \) sau khi đã công bố \( c \) (nhờ tính kháng va chạm).
+- **Tính ẩn (Hiding)**: Không thể suy ra $$ m $$ từ $$ c $$ (nhờ tính kháng tiền ảnh và số ngẫu nhiên $$ r $$).
+- **Tính ràng buộc (Binding)**: Không thể thay đổi $$ m $$ sau khi đã công bố $$ c $$ (nhờ tính kháng va chạm).
 
 **Ứng dụng trong blockchain**:
 - Bỏ phiếu theo cơ chế cam kết — tiết lộ (commit–reveal voting).
@@ -957,9 +979,9 @@ Hàm băm cho phép xây dựng **lược đồ cam kết** — khóa chặt m�
 
 **Nền tảng kỹ thuật**:
 - SHA-256: kiến trúc Merkle–Damgård, 64 vòng nén, đầu ra 256 bit.
-- Kháng va chạm: theo nghịch lý ngày sinh cần khoảng \( 2^{128} \) phép thử.
-- Kháng tiền ảnh: cần cỡ \( 2^{255} \)–\( 2^{256} \) phép thử, vượt xa giới hạn nhiệt động lực học.
-- Cây Merkle: xác minh giao dịch với kích thước bằng chứng \( O(\log n) \).
+- Kháng va chạm: theo nghịch lý ngày sinh cần khoảng $$ 2^{128} $$ phép thử.
+- Kháng tiền ảnh: cần cỡ $$ 2^{255} $$–$$ 2^{256} $$ phép thử, vượt xa giới hạn nhiệt động lực học.
+- Cây Merkle: xác minh giao dịch với kích thước bằng chứng $$ O(\log n) $$.
 
 **Ứng dụng trong blockchain**:
 - Liên kết khối: mỗi block chứa giá trị băm của block liền trước.
@@ -989,7 +1011,7 @@ Hàm băm cho phép xây dựng **lược đồ cam kết** — khóa chặt m�
 ## Video tham khảo
 
 - **Xem trước:** [SHA: Secure Hashing Algorithm - Computerphile](https://www.youtube.com/watch?v=DMtFhACPnTY) — Computerphile, tiếng Anh. Phân tích hàm nén và cấu trúc Merkle–Damgård; nên xem trước khi đọc chi tiết SHA-256 ở phần nền tảng kỹ thuật.
-- [How secure is 256 bit security?](https://www.youtube.com/watch?v=S9JGmA5_unY) — 3Blue1Brown, tiếng Anh. Minh họa trực quan độ lớn của \( 2^{256} \) và lý do không thể dò ngược tiền ảnh SHA-256.
+- [How secure is 256 bit security?](https://www.youtube.com/watch?v=S9JGmA5_unY) — 3Blue1Brown, tiếng Anh. Minh họa trực quan độ lớn của $$ 2^{256} $$ và lý do không thể dò ngược tiền ảnh SHA-256.
 - [Merkle Tree | Merkle Root | Blockchain](https://www.youtube.com/watch?v=fB41w3JcR7U) — Telusko, tiếng Anh. Cách dựng Merkle root từ các lá giao dịch, phù hợp để đối chiếu với phần cây Merkle và nút nhẹ trong bài.
 
 ## References

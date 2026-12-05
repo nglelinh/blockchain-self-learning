@@ -54,22 +54,25 @@ Result: Verifier convinced, but learned NOTHING about password!
 
 **Định nghĩa hình thức** (Goldwasser, Micali, Rackoff, 1985):
 
-Một hệ thống ZKP cho mệnh đề \( x \) phải thỏa mãn ba tính chất sau:
+Một hệ thống ZKP cho mệnh đề $$ x $$ phải thỏa mãn ba tính chất sau:
 
 1. **Tính đầy đủ (Completeness)**: Nếu mệnh đề đúng, người chứng minh trung thực luôn có thể thuyết phục được người xác minh:
-\[
+
+$$
 P(\text{verifier accepts} | x \text{ is true}) = 1
-\]
+$$
 
 2. **Tính đúng đắn (Soundness)**: Nếu mệnh đề sai, không kẻ gian lận nào có thể thuyết phục được người xác minh (trừ xác suất không đáng kể):
-\[
+
+$$
 P(\text{verifier accepts} | x \text{ is false}) < \epsilon \quad \text{(negligible)}
-\]
+$$
 
 3. **Tính không tiết lộ thông tin (Zero-Knowledge)**: Người xác minh không thu được thông tin nào khác ngoài việc mệnh đề là đúng:
-\[
+
+$$
 \text{View}_{\text{verifier}} \stackrel{c}{\equiv} \text{Simulator output}
-\]
+$$
 
 Điều này có nghĩa là mọi thông tin mà người xác minh quan sát được đều có thể được mô phỏng mà không cần sự tham gia của người chứng minh.
 
@@ -559,7 +562,7 @@ contract ZKProver {
 
 ### 4.1. Giao thức Schnorr — Một ZKP đơn giản
 
-**Mục tiêu**: Cho \( y = g^x \mod p \), chứng minh biết giá trị logarit rời rạc \( x \) mà không tiết lộ \( x \).
+**Mục tiêu**: Cho $$ y = g^x \mod p $$, chứng minh biết giá trị logarit rời rạc $$ x $$ mà không tiết lộ $$ x $$.
 
 **Giao thức**:
 
@@ -587,20 +590,20 @@ g^s = g^(r + cx) = g^r · g^(cx) = g^r · (g^x)^c = t · y^c mod p ✓
 
 **Vì sao giao thức này đảm bảo tính không tiết lộ thông tin?**
 
-Người xác minh chỉ quan sát được bộ ba \( (t, c, s) \), và hoàn toàn có thể tự mô phỏng một bản ghi có phân phối giống hệt mà không cần biết \( x \):
-1. Chọn ngẫu nhiên \( s \) và \( c \).
-2. Tính \( t = g^s \cdot y^{-c} \mod p \).
-3. Xuất bộ ba \( (t, c, s) \).
+Người xác minh chỉ quan sát được bộ ba $$ (t, c, s) $$, và hoàn toàn có thể tự mô phỏng một bản ghi có phân phối giống hệt mà không cần biết $$ x $$:
+1. Chọn ngẫu nhiên $$ s $$ và $$ c $$.
+2. Tính $$ t = g^s \cdot y^{-c} \mod p $$.
+3. Xuất bộ ba $$ (t, c, s) $$.
 
-Vì bản ghi mô phỏng không thể phân biệt được với bản ghi thực, người xác minh không học thêm bất kỳ thông tin nào ngoài việc người chứng minh biết \( x \).
+Vì bản ghi mô phỏng không thể phân biệt được với bản ghi thực, người xác minh không học thêm bất kỳ thông tin nào ngoài việc người chứng minh biết $$ x $$.
 
 ### 4.2. Kỹ thuật Fiat-Shamir
 
-Kỹ thuật Fiat-Shamir cho phép chuyển một giao thức tương tác thành không tương tác. Thay vì để người xác minh chọn thử thách \( c \), người chứng minh tự tính \( c \) bằng hàm băm mật mã:
+Kỹ thuật Fiat-Shamir cho phép chuyển một giao thức tương tác thành không tương tác. Thay vì để người xác minh chọn thử thách $$ c $$, người chứng minh tự tính $$ c $$ bằng hàm băm mật mã:
 
-\[
+$$
 c = H(\text{public inputs} \parallel t)
-\]
+$$
 
 **Giao thức sau khi biến đổi**:
 ```
@@ -621,35 +624,35 @@ Non-interactive! Single message!
 
 ### 4.3. Hệ ràng buộc bậc 1 (R1CS — Rank-1 Constraint System)
 
-Mạch số học có thể được biểu diễn dưới dạng hệ ràng buộc R1CS. Xét ví dụ chứng minh \( x^3 + x + 5 = 35 \) với \( x = 3 \):
+Mạch số học có thể được biểu diễn dưới dạng hệ ràng buộc R1CS. Xét ví dụ chứng minh $$ x^3 + x + 5 = 35 $$ với $$ x = 3 $$:
 
 **Các biến trung gian**:
-- \( x \) (đầu vào bí mật)
-- \( sym_1 = x \times x = 9 \)
-- \( sym_2 = sym_1 \times x = 27 \)
-- \( sym_3 = sym_2 + x = 30 \)
-- \( out = sym_3 + 5 = 35 \)
+- $$ x $$ (đầu vào bí mật)
+- $$ sym_1 = x \times x = 9 $$
+- $$ sym_2 = sym_1 \times x = 27 $$
+- $$ sym_3 = sym_2 + x = 30 $$
+- $$ out = sym_3 + 5 = 35 $$
 
 **Các ràng buộc bậc 1**:
 
-\[
+$$
 \begin{align}
 x \times x &= sym_1 \\
 sym_1 \times x &= sym_2 \\
 (sym_2 + x) \times 1 &= sym_3 \\
 (sym_3 + 5) \times 1 &= out
 \end{align}
-\]
+$$
 
-**Biểu diễn dạng ma trận** (với ba ma trận \( A, B, C \)):
+**Biểu diễn dạng ma trận** (với ba ma trận $$ A, B, C $$):
 
-\[
+$$
 (A \cdot w) \circ (B \cdot w) = (C \cdot w)
-\]
+$$
 
 Trong đó:
-- \( w \) là vector nhân chứng (chứa toàn bộ các biến).
-- \( \circ \) là phép nhân từng phần tử (Hadamard product).
+- $$ w $$ là vector nhân chứng (chứa toàn bộ các biến).
+- $$ \circ $$ là phép nhân từng phần tử (Hadamard product).
 
 **Quy trình tạo bằng chứng**:
 1. Chuyển chương trình sang dạng R1CS.
@@ -661,19 +664,19 @@ Trong đó:
 
 **Kích thước bằng chứng SNARK**:
 
-\[
+$$
 |\text{Proof}_{\text{Groth16}}| = 128 \text{ bytes}
-\]
+$$
 
 Kích thước này giữ nguyên bất kể độ phức tạp của mạch.
 
 **Kích thước bằng chứng STARK**:
 
-\[
+$$
 |\text{Proof}_{\text{STARK}}| = O(\text{poly}\log(N))
-\]
+$$
 
-Trong đó \( N \) là kích thước mạch.
+Trong đó $$ N $$ là kích thước mạch.
 
 **Ví dụ so sánh**:
 ```
@@ -690,9 +693,9 @@ But STARK no trusted setup.
 
 Cả hai hệ thống đều đạt mức bảo mật xấp xỉ 128 bit:
 
-\[
+$$
 P(\text{forge proof}) \approx 2^{-128} \approx 10^{-38}
-\]
+$$
 
 Xác suất giả mạo này là bất khả thi về mặt tính toán.
 
@@ -700,11 +703,11 @@ Xác suất giả mạo này là bất khả thi về mặt tính toán.
 
 **Thời gian xác minh SNARK**:
 
-\[
+$$
 T_{\text{verify}} = O(|x| + |y|)
-\]
+$$
 
-Trong đó \( |x| \) là kích thước đầu vào công khai và \( |y| \) là kích thước đầu ra công khai. Thời gian xác minh không phụ thuộc vào kích thước của mạch tính toán.
+Trong đó $$ \vert x\vert  $$ là kích thước đầu vào công khai và $$ \vert y\vert  $$ là kích thước đầu ra công khai. Thời gian xác minh không phụ thuộc vào kích thước của mạch tính toán.
 
 **Ví dụ**:
 ```

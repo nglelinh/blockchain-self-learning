@@ -263,74 +263,81 @@ contract LightClientBridge {
 
 ## 4. Công thức toán học và mật mã học
 
-Với cầu nối dựa trên \(n\) trình xác thực yêu cầu ngưỡng \(t\) chữ ký (đa chữ ký \(t\)-trên-\(n\)), hệ thống an toàn khi và chỉ khi số trình xác thực bị xâm phạm nhỏ hơn \(t\):
+Với cầu nối dựa trên $$n$$ trình xác thực yêu cầu ngưỡng $$t$$ chữ ký (đa chữ ký $$t$$-trên-$$n$$), hệ thống an toàn khi và chỉ khi số trình xác thực bị xâm phạm nhỏ hơn $$t$$:
 
-\[
+$$
 \text{Secure} \iff |V_{\text{malicious}}| < t
-\]
+$$
 
-Nếu mỗi trình xác thực bị xâm phạm độc lập với xác suất \(p\), xác suất cầu nối bị chiếm quyền là:
+Nếu mỗi trình xác thực bị xâm phạm độc lập với xác suất $$p$$, xác suất cầu nối bị chiếm quyền là:
 
-\[
+$$
 P(\text{bridge compromised}) = \sum_{k=t}^{n} \binom{n}{k} p^k (1-p)^{n-k}
-\]
+$$
 
-Ví dụ với \(n = 9\) trình xác thực, ngưỡng 5-trên-9 và xác suất xâm phạm riêng lẻ \(p = 10\%\):
+Ví dụ với $$n = 9$$ trình xác thực, ngưỡng 5-trên-9 và xác suất xâm phạm riêng lẻ $$p = 10\%$$:
 
-\[
+$$
 P(\text{compromise}) = \sum_{k=5}^{9} \binom{9}{k} (0.1)^k (0.9)^{9-k} \approx 0.000891 = 0.089\%
-\]
+$$
 
-Khi rủi ro riêng lẻ tăng lên \(p = 20\%\), xác suất toàn bộ cầu nối bị xâm phạm tăng vọt hơn 20 lần:
+Khi rủi ro riêng lẻ tăng lên $$p = 20\%$$, xác suất toàn bộ cầu nối bị xâm phạm tăng vọt hơn 20 lần:
 
-\[
+$$
 P(\text{compromise at } p=0.2) = \sum_{k=5}^{9} \binom{9}{k} (0.2)^k (0.8)^{9-k} \approx 0.0196 = 1.96\%
-\]
+$$
 
 Mức rủi ro gần 2% là quá cao đối với một cầu nối quản lý hàng tỷ USD.
 
 **Phân tích chi phí gas cho xác minh khách nhẹ (Bitcoin SPV trên Ethereum)**:
 
 Trên EVM, lệnh `SSTORE` lưu mỗi khe nhớ 32 byte tốn 20.000 gas. Để lưu một tiêu đề khối Bitcoin kích thước 80 byte cần 3 khe nhớ (`ceil(80 / 32) = 3`):
-\[
+
+$$
 C_{\text{storage}} = 3 \text{ slots} \times 20,000 \text{ gas/slot} = 60,000 \text{ gas}
-\]
+$$
 
 Ở mức giá gas 50 gwei và 2.000 USD/ETH (chưa tính chi phí giao dịch cơ bản và xử lý calldata):
-\[
+
+$$
 \text{Cost} = 60,000 \times 50 \times 10^{-9} \times 2000 = \$6 \text{ per header}
-\]
+$$
 
 Dù chỉ vài USD cho một tiêu đề, việc lưu liên tục hàng trăm nghìn tiêu đề khối (cứ ~10 phút một khối Bitcoin) vẫn tạo ra chi phí duy trì rất lớn. Do đó các giải pháp thực tế thường chỉ lưu điểm kiểm tra (checkpoint mỗi 2.016 khối), lưu cửa sổ trượt các khối gần nhất hoặc xác minh theo yêu cầu.
 
 Trong khi đó, chi phí xác minh bằng chứng Merkle khá thấp:
-\[
+
+$$
 C_{\text{verify}} = \log_2(n) \times C_{\text{hash}}
-\]
+$$
 
 Với một khối chứa 2.000 giao dịch:
-\[
+
+$$
 C_{\text{verify}} = \log_2(2000) \times 30 \approx 11 \times 30 = 330 \text{ gas}
-\]
+$$
 
 Phần tốn kém nhất nằm ở việc cập nhật và lưu trữ tiêu đề khối chứ không phải bước kiểm tra bằng chứng Merkle.
 
 **Bảo mật kinh tế của cầu nối trình xác thực**:
 
 Một cuộc tấn công thông đồng có lợi nhuận khi:
-\[
-\text{Attack profitable} \iff V_{\text{stolen}} > \sum_{i=1}^{t} S_i + C_{\text{coordination}}
-\]
 
-Trong đó \(V_{\text{stolen}}\) là giá trị có thể đánh cắp, \(S_i\) là tài sản đặt cọc của trình xác thực \(i\), và \(C_{\text{coordination}}\) là chi phí phối hợp tấn công. Trong vụ Ronin:
-\[
+$$
+\text{Attack profitable} \iff V_{\text{stolen}} > \sum_{i=1}^{t} S_i + C_{\text{coordination}}
+$$
+
+Trong đó $$V_{\text{stolen}}$$ là giá trị có thể đánh cắp, $$S_i$$ là tài sản đặt cọc của trình xác thực $$i$$, và $$C_{\text{coordination}}$$ là chi phí phối hợp tấn công. Trong vụ Ronin:
+
+$$
 625M > 5 \times \$0 + \text{minimal coordination cost}
-\]
+$$
 
 Vì các trình xác thực không có tài sản đặt cọc tương xứng chịu cắt phạt, động cơ tấn công rất lớn. Để đảm bảo an toàn kinh tế, tổng tài sản đặt cọc của nhóm đạt ngưỡng cần vượt tổng giá trị khóa trên cầu (TVL):
-\[
+
+$$
 \sum_{i=1}^{t} S_i > \alpha \times TVL_{\text{bridge}} \quad (\alpha \geq 1)
-\]
+$$
 
 ---
 
@@ -572,11 +579,11 @@ contract SecureBridge {
 
 - **Xâm phạm khóa trình xác thực (Ronin Bridge)**: Kẻ tấn công dùng kỹ nghệ xã hội và khai thác hạ tầng để chiếm 5 trên 9 khóa trình xác thực, qua đó đúc tài sản trái phép và rút sạch quỹ. Bài học rút ra là phải đa dạng hóa địa lý, tách biệt quản trị khóa và sử dụng mô-đun bảo mật phần cứng (HSM).
 - **Lỗ hổng bỏ qua xác minh hợp đồng (Wormhole)**: Một lỗi tinh vi trong logic kiểm tra chữ ký guardian đã cho phép kẻ tấn công vượt qua bước xác thực và đúc token bọc mà không khóa tài sản gốc. Điều này nhấn mạnh tầm quan trọng của kiểm thử toàn diện, kiểm toán bảo mật và xác minh hình thức trên các đường thực thi trọng yếu.
-- **Đánh đổi giữa bảo mật và hiệu quả sử dụng vốn**: Với tổng giá trị khóa \(V\) và tài sản đặt cọc \(S\), kẻ tấn công có động cơ thông đồng khi:
+- **Đánh đổi giữa bảo mật và hiệu quả sử dụng vốn**: Với tổng giá trị khóa $$V$$ và tài sản đặt cọc $$S$$, kẻ tấn công có động cơ thông đồng khi:
 
-\[
+$$
 V_{\text{steal}} > S_{\text{lost}} + C_{\text{coordination}} + R_{\text{reputation}}
-\]
+$$
 
 Yêu cầu thế chấp vượt mức (chẳng hạn khóa 2 tỷ USD đặt cọc để bảo vệ 1 tỷ USD trên cầu) làm tăng độ an toàn nhưng gây kém hiệu quả về vốn — đây là sự đánh đổi căn bản của mô hình cầu nối đặt cọc.
 

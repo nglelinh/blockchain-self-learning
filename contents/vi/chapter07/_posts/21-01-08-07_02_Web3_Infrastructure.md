@@ -57,15 +57,15 @@ Các thành phần cốt lõi trong hạ tầng Web3 bao gồm:
 
 IPFS sử dụng **bảng băm phân tán (Distributed Hash Table — DHT)** để khám phá dữ liệu. Khi thêm dữ liệu vào IPFS, hệ thống chia tệp thành các khối (mặc định 256 KB), băm từng khối (mặc định dùng SHA-256) và tổ chức thành đồ thị có hướng không chu trình Merkle (Merkle DAG), tạo ra mã định danh nội dung:
 
-\[
+$$
 \text{CID} = \text{Hash}(\text{content})
-\]
+$$
 
 Khi một nút cần tải dữ liệu, nó truy vấn DHT (theo thuật toán **Kademlia**) để tìm nút đang lưu giữ CID tương ứng dựa trên khoảng cách XOR:
 
-\[
+$$
 d(a, b) = a \oplus b
-\]
+$$
 
 Truy vấn được định tuyến qua số chặng logarit tới các nút gần nhất với CID mục tiêu, sau đó tải trực tiếp ngang hàng.
 
@@ -152,9 +152,9 @@ if __name__ == "__main__":
 
 Biểu diễn hình thức của bước xác minh PoRep:
 
-\[
+$$
 \text{Verify}(\text{proof}, \text{data\_commitment}, \text{replica\_commitment}) \to \{\text{valid}, \text{invalid}\}
-\]
+$$
 
 **Hệ thống phân giải tên miền ENS** vận hành trên hợp đồng thông minh Ethereum, gồm hợp đồng đăng ký (`ENSRegistry`) và hợp đồng phân giải (`PublicResolver`):
 
@@ -198,31 +198,33 @@ Luồng phân giải: `alice.eth` → `namehash("alice.eth")` → truy vấn `EN
 
 ## 4. Công thức toán học và mật mã học
 
-Tính duy nhất của định địa chỉ nội dung dựa vào tính kháng va chạm của hàm băm. Với \(n\) tệp sử dụng SHA-256, xác suất xảy ra va chạm CID xấp xỉ:
+Tính duy nhất của định địa chỉ nội dung dựa vào tính kháng va chạm của hàm băm. Với $$n$$ tệp sử dụng SHA-256, xác suất xảy ra va chạm CID xấp xỉ:
 
-\[
+$$
 P(\text{collision}) \approx \frac{n^2}{2^{257}} \text{ for } n \text{ files}
-\]
+$$
 
-Ngay cả với một nghìn tỷ (\(10^{12}\)) tệp:
-\[
+Ngay cả với một nghìn tỷ ($$10^{12}$$) tệp:
+
+$$
 P(\text{collision}) \approx \frac{(10^{12})^2}{2^{256}} \approx 10^{-53}
-\]
+$$
 
 Xác suất này không đáng kể, đảm bảo tính duy nhất trong thực tế.
 
-Độ phức tạp tra cứu DHT theo thuật toán Kademlia trong mạng gồm \(N\) nút:
+Độ phức tạp tra cứu DHT theo thuật toán Kademlia trong mạng gồm $$N$$ nút:
 
-\[
+$$
 \text{Hops} = O(\log_2 N)
-\]
+$$
 
 Với mạng 1 triệu nút:
-\[
-\text{Hops} \approx \log_2(10^6) \approx 20
-\]
 
-Đối với bằng chứng lưu trữ trên Filecoin, cả kích thước bằng chứng lẫn thời gian xác minh đều có độ phức tạp \(O(\log n)\) theo dung lượng dữ liệu \(n\), cho phép xác minh dữ liệu cỡ 1 TB bằng bằng chứng khoảng 100 KB trong vài mili-giây.
+$$
+\text{Hops} \approx \log_2(10^6) \approx 20
+$$
+
+Đối với bằng chứng lưu trữ trên Filecoin, cả kích thước bằng chứng lẫn thời gian xác minh đều có độ phức tạp $$O(\log n)$$ theo dung lượng dữ liệu $$n$$, cho phép xác minh dữ liệu cỡ 1 TB bằng bằng chứng khoảng 100 KB trong vài mili-giây.
 
 ---
 

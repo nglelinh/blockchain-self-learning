@@ -245,11 +245,11 @@ Some people paid $100 in fees to move $500 in BTC!
 
 **Công thức trợ cấp khối (tính theo satoshi)**:
 
-\[
+$$
 \text{Reward}(h) = \frac{50 \times 10^8}{2^{\lfloor h / 210000 \rfloor}} \text{ satoshis}
-\]
+$$
 
-Trong đó \( h \) là chiều cao khối, \( 10^8 \) là số satoshi trong 1 BTC và 210.000 là số block giữa hai kỳ halving (~4 năm).
+Trong đó $$ h $$ là chiều cao khối, $$ 10^8 $$ là số satoshi trong 1 BTC và 210.000 là số block giữa hai kỳ halving (~4 năm).
 
 **Cài đặt trong Bitcoin Core (C++)**:
 ```cpp
@@ -273,11 +273,11 @@ CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
 
 **Tính tổng cung bằng cấp số nhân**:
 
-\[
+$$
 \text{Total Supply} = \sum_{i=0}^{63} 210000 \times \frac{50}{2^i}
-\]
+$$
 
-\[
+$$
 \begin{align}
 S &= 210000 \times 50 \times \left(1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots\right) \\
 &= 210000 \times 50 \times \sum_{i=0}^{\infty} \left(\frac{1}{2}\right)^i \\
@@ -285,7 +285,7 @@ S &= 210000 \times 50 \times \left(1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} +
 &= 210000 \times 50 \times 2 \\
 &= 21,000,000 \text{ BTC}
 \end{align}
-\]
+$$
 
 **Bảng lịch trình phát hành**:
 
@@ -304,9 +304,9 @@ Satoshi cuối cùng dự kiến được đào vào khoảng năm 2140; sau m�
 
 ### 3.2. Tỷ lệ lạm phát nguồn cung theo thời gian
 
-\[
+$$
 \text{Inflation Rate} = \frac{\text{New Supply (year)}}{\text{Existing Supply}} \times 100\%
-\]
+$$
 
 | Năm | Tỷ lệ phát hành năm | Tổng cung (Stock) | Lượng đào mới/năm (Flow) | Tỷ số Stock-to-Flow |
 |------|-----------------|--------|-----------------|---------------|
@@ -327,16 +327,17 @@ So sánh với tiền pháp định: tăng trưởng cung tiền M2 của USD gi
 
 Thợ đào tối đa hóa tổng phí thu được bằng cách chọn các giao dịch có **tỷ lệ phí trên kích thước ảo (`sat/vByte`)** cao nhất:
 
-\[
+$$
 \text{Fee Rate} = \frac{\text{Transaction Fee (satoshis)}}{\text{Virtual Size (vBytes)}}
-\]
+$$
 
 Bài toán đóng gói khối tối ưu (tương tự bài toán cái túi):
-\[
-\max \sum_{i \in \text{selected}} f_i \quad \text{subject to} \quad \sum_{i \in \text{selected}} s_i \leq S_{\max}
-\]
 
-Trong đó \( f_i \) là phí, \( s_i \) là kích thước giao dịch \( i \) và \( S_{\max} \) là dung lượng tối đa của khối (~4 MB trọng số với SegWit). Giải pháp tham lam (greedy) thực tế là sắp xếp giảm dần theo `fee/size` rồi chọn lần lượt cho đến khi đầy khối:
+$$
+\max \sum_{i \in \text{selected}} f_i \quad \text{subject to} \quad \sum_{i \in \text{selected}} s_i \leq S_{\max}
+$$
+
+Trong đó $$ f_i $$ là phí, $$ s_i $$ là kích thước giao dịch $$ i $$ và $$ S_{\max} $$ là dung lượng tối đa của khối (~4 MB trọng số với SegWit). Giải pháp tham lam (greedy) thực tế là sắp xếp giảm dần theo `fee/size` rồi chọn lần lượt cho đến khi đầy khối:
 
 ```python
 def select_transactions(mempool, max_size):
@@ -363,9 +364,10 @@ def select_transactions(mempool, max_size):
 **Ước lượng phí từ góc độ người dùng**:
 
 Người dùng cần ước lượng mức phí phù hợp với thời gian xác nhận mong muốn dựa trên phân phối phí trong mempool:
-\[
+
+$$
 \text{Required Fee Rate} \approx P_{target}(\text{mempool fee distribution})
-\]
+$$
 
 ```
 Mempool state:
@@ -386,24 +388,27 @@ To get confirmed eventually:
 
 ### 3.4. Kinh tế học của hoạt động đào
 
-\[
+$$
 \text{Profit} = \text{Revenue} - \text{Costs}
-\]
+$$
 
 **Doanh thu kỳ vọng mỗi ngày**:
-\[
+
+$$
 \text{Revenue per day} = \frac{\text{Hash Rate}}{\text{Network Hash Rate}} \times 144 \times (\text{Block Reward} + \text{Avg Fees})
-\]
+$$
 
 **Chi phí mỗi ngày**:
-\[
+
+$$
 \text{Costs per day} = \text{Electricity Cost} + \text{Hardware Amortization} + \text{Operations}
-\]
+$$
 
 **Chi phí điện năng mỗi ngày**:
-\[
+
+$$
 \text{Electricity Cost per day} = \text{Power (kW)} \times 24 \times \text{Price (\$/kWh)}
-\]
+$$
 
 **Ví dụ tính toán với máy đào Antminer S19 Pro**:
 ```
@@ -443,27 +448,32 @@ Conclusion: Profitable at $0.06/kWh, but tight margins!
 
 **Cân bằng Nash trong cạnh tranh đào**:
 Ở trạng thái cân bằng cạnh tranh, doanh thu cận biên tiệm cận chi phí cận biên:
-\[
+
+$$
 \text{Marginal Revenue} = \text{Marginal Cost}
-\]
+$$
+
 Các thợ đào mới tiếp tục tham gia cho đến khi lợi nhuận ròng tiến gần về 0 (chỉ còn phần bù cho rủi ro và chi phí vốn).
 
 ### 3.5. Mô hình Stock-to-Flow (SF)
 
-\[
+$$
 \text{SF}(t) = \frac{S(t)}{F(t)} = \frac{\text{Cumulative Supply at time } t}{\text{Annual New Supply at time } t}
-\]
+$$
 
 Mô hình hồi quy hàm lũy thừa (được PlanB phổ biến):
-\[
-\text{Market Cap} = \exp(a) \times \text{SF}^b
-\]
-với các tham số ước lượng thực nghiệm \( a \approx 14.6 \) và \( b \approx 3.3 \), kéo theo dự phóng giá:
-\[
-\text{Price} = \frac{\text{Market Cap}}{\text{Supply}} = \frac{\exp(14.6) \times \text{SF}^{3.3}}{\text{Supply}}
-\]
 
-Nếu thay trực tiếp \( \text{SF} = 120 \) (sau halving 2024) vào biểu thức trên, giá trị tính ra lên tới khoảng 15,9 nghìn tỷ USD vốn hóa (~796.000 USD/BTC với ~20 triệu BTC), cho thấy mô hình ngoại suy cực kỳ nhạy với hệ số mũ \( b \) và gây nhiều tranh cãi.
+$$
+\text{Market Cap} = \exp(a) \times \text{SF}^b
+$$
+
+với các tham số ước lượng thực nghiệm $$ a \approx 14.6 $$ và $$ b \approx 3.3 $$, kéo theo dự phóng giá:
+
+$$
+\text{Price} = \frac{\text{Market Cap}}{\text{Supply}} = \frac{\exp(14.6) \times \text{SF}^{3.3}}{\text{Supply}}
+$$
+
+Nếu thay trực tiếp $$ \text{SF} = 120 $$ (sau halving 2024) vào biểu thức trên, giá trị tính ra lên tới khoảng 15,9 nghìn tỷ USD vốn hóa (~796.000 USD/BTC với ~20 triệu BTC), cho thấy mô hình ngoại suy cực kỳ nhạy với hệ số mũ $$ b $$ và gây nhiều tranh cãi.
 
 **Các điểm phê bình chính đối với mô hình SF**:
 - Tương quan trong quá khứ không đồng nghĩa với quan hệ nhân quả.
@@ -477,44 +487,51 @@ Nếu thay trực tiếp \( \text{SF} = 120 \) (sau halving 2024) vào biểu th
 
 ### 4.1. Lý thuyết trò chơi — Thế tiến thoái lưỡng nan của thợ đào (Miner's Dilemma)
 
-Xét một thợ đào có tỷ trọng sức mạnh băm \( \alpha \), phần còn lại của mạng là \( 1 - \alpha \) với hai chiến lược: **trung thực** (công bố khối ngay lập tức) và **ích kỷ** (giữ khối có tính toán).
+Xét một thợ đào có tỷ trọng sức mạnh băm $$ \alpha $$, phần còn lại của mạng là $$ 1 - \alpha $$ với hai chiến lược: **trung thực** (công bố khối ngay lập tức) và **ích kỷ** (giữ khối có tính toán).
 
 **Ma trận lợi ích (rút gọn)**:
 
 |  | Những người khác trung thực | Những người khác ích kỷ |
 |---|---|---|
-| **Bạn trung thực** | \( \alpha R \) | \( \alpha R (1 - \epsilon) \) |
-| **Bạn ích kỷ** | \( \alpha R (1 + \delta) \) | \( \alpha R (1 - \epsilon') \) |
+| **Bạn trung thực** | $$ \alpha R $$ | $$ \alpha R (1 - \epsilon) $$ |
+| **Bạn ích kỷ** | $$ \alpha R (1 + \delta) $$ | $$ \alpha R (1 - \epsilon') $$ |
 
-Trong đó \( R \) là tổng phần thưởng khối, \( \delta \) là phần lợi ích tăng thêm khi đào ích kỷ đơn lẻ, còn \( \epsilon, \epsilon' \) là tổn thất do xung đột phân nhánh.
+Trong đó $$ R $$ là tổng phần thưởng khối, $$ \delta $$ là phần lợi ích tăng thêm khi đào ích kỷ đơn lẻ, còn $$ \epsilon, \epsilon' $$ là tổn thất do xung đột phân nhánh.
 
 **Phân tích cân bằng Nash**:
-- Nếu mọi thợ đào đều trung thực, mỗi người nhận đúng \( \alpha R \).
-- Một thợ đào chỉ có động cơ lệch sang chiến lược ích kỷ khi \( \delta > 0 \) và vượt ngưỡng:
-  \[
+- Nếu mọi thợ đào đều trung thực, mỗi người nhận đúng $$ \alpha R $$.
+- Một thợ đào chỉ có động cơ lệch sang chiến lược ích kỷ khi $$ \delta > 0 $$ và vượt ngưỡng:
+  
+  $$
   \alpha > \frac{1 - \gamma}{3 - 2\gamma} \approx 0.25 - 0.33
-  \]
+  $$
+  
 - Tuy nhiên, nếu nhiều thợ đào cùng hành xử ích kỷ, xung đột tăng mạnh khiến tất cả cùng bị thiệt hại (lợi ích cá nhân mâu thuẫn với lợi ích tập thể). Trong thực tế, hành vi đào ích kỷ cũng dễ bị mạng lưới phát hiện, chịu rủi ro khối mồ côi và kém hấp dẫn hơn so với giả định lý thuyết.
 
 ### 4.2. Bi kịch của tài sản chung — Bài toán thị trường phí sau năm 2140
 
 Khi trợ cấp khối bằng 0 và thợ đào chỉ sống bằng phí giao dịch, mỗi người dùng cá nhân muốn trả phí thấp nhưng lại kỳ vọng toàn mạng duy trì mức bảo mật cao — trong khi bảo mật lại phụ thuộc vào tổng lượng phí mọi người cùng đóng góp.
 
-Hàm hữu dụng của người dùng \( i \):
-\[
+Hàm hữu dụng của người dùng $$ i $$:
+
+$$
 U_i = V_i - f_i - c \times (1 - S)
-\]
-trong đó \( V_i \) là giá trị giao dịch, \( f_i \) là mức phí trả, \( S = S(\sum_j f_j) \) là mức bảo mật toàn mạng và \( c \) là tổn thất nếu mạng kém an toàn.
+$$
+
+trong đó $$ V_i $$ là giá trị giao dịch, $$ f_i $$ là mức phí trả, $$ S = S(\sum_j f_j) $$ là mức bảo mật toàn mạng và $$ c $$ là tổn thất nếu mạng kém an toàn.
 
 **Tối ưu xã hội**:
-\[
+
+$$
 \sum_i f_i^* = \arg\max_{\{f_i\}} \left[\sum_i V_i - \sum_i f_i - N \times c \times (1 - S(\sum_i f_i))\right]
-\]
+$$
 
 **Cân bằng Nash** (mỗi người tối thiểu hóa phí của riêng mình khi coi phí của người khác cố định):
-\[
+
+$$
 f_i^{\text{NE}} < f_i^*
-\]
+$$
+
 Hệ quả là tình trạng đầu tư dưới mức tối ưu cho bảo mật (hiệu ứng ăn theo — free-rider problem). Các hướng bù đắp đang được thảo luận gồm áp lực khan hiếm không gian khối tự đẩy phí lên, các giải pháp Layer 2 gộp nhiều giao dịch để chia sẻ chi phí bảo mật lớp nền, hoặc thay đổi quy tắc mức phí tối thiểu (vốn gây nhiều tranh luận).
 
 ### 4.3. Điểm Schelling — Quy tắc đồng thuận xã hội
@@ -525,48 +542,55 @@ Không có cơ quan trung tâm, làm sao các nút phối hợp thống nhất v
 3. Kích thước khối nền **1 MB** (mở rộng qua SegWit).
 
 Trạng thái hiện hữu giữ được tính ổn định chừng nào:
-\[
+
+$$
 \text{Cost of Deviation} > \text{Benefit of Change}
-\]
+$$
 
 Chẳng hạn, bất kỳ nỗ lực nào nhằm tăng giới hạn 21 triệu BTC đều vấp phải rủi ro phá vỡ khế ước xã hội về độ khan hiếm, gây phân nhánh chuỗi (hard fork) và làm suy giảm niềm tin. Trường hợp Bitcoin Cash (2017) cho thấy khi cộng đồng bị chia rẽ bởi hard fork, hiệu ứng mạng lưới bị phân tán:
-\[
+
+$$
 V_{\text{original}} + V_{\text{fork}} < V_{\text{unified}}
-\]
+$$
 
 ### 4.4. Thiết kế cơ chế (Mechanism Design) của Bitcoin
 
 Một cơ chế khuyến khích bền vững hướng tới ba tính chất:
 1. **Tương thích động cơ (Incentive Compatibility — IC)**: Hành xử trung thực là tối ưu:
-   \[
+   
+   $$
    \pi(\text{honest}) \geq \pi(\text{selfish}) \quad \forall i
-   \]
-   Đạt được khi không có bên nào vượt ngưỡng \( \alpha < 0.5 \) (chống tấn công 51%) và \( \alpha < 0.25\text{–}0.33 \) (chống đào ích kỷ).
-2. **Tính hợp lý cá nhân (Individual Rationality — IR)**: Thợ đào sẵn sàng tham gia khi lợi nhuận kỳ vọng không âm (\( \pi(\text{honest}) \geq 0 \)), tức doanh thu bù đắp được chi phí điện năng và phần cứng.
+   $$
+   
+   Đạt được khi không có bên nào vượt ngưỡng $$ \alpha < 0.5 $$ (chống tấn công 51%) và $$ \alpha < 0.25\text{–}0.33 $$ (chống đào ích kỷ).
+2. **Tính hợp lý cá nhân (Individual Rationality — IR)**: Thợ đào sẵn sàng tham gia khi lợi nhuận kỳ vọng không âm ($$ \pi(\text{honest}) \geq 0 $$), tức doanh thu bù đắp được chi phí điện năng và phần cứng.
 3. **Cân bằng ngân sách (Budget Balance)**:
-   \[
+   
+   $$
    \text{Block Rewards + Fees} \geq \text{Security Costs}
-   \]
+   $$
+   
    Hiện nay trợ cấp khối vẫn chiếm trên 95% doanh thu của thợ đào; về dài hạn, khả năng chuyển dịch sang mô hình thuần phí giao dịch vẫn là câu hỏi mở:
-   \[
+   
+   $$
    \lim_{t \to \infty} \frac{\text{Security Cost}}{\text{Transaction Volume}} = \text{?}
-   \]
+   $$
 
 ### 4.5. Hiệu ứng mạng lưới và Định luật Metcalfe
 
-Theo định luật Metcalfe, giá trị của một mạng lưới kết nối tỷ lệ với bình phương số người dùng \( n \) (vì mỗi người có thể giao dịch với \( n - 1 \) người khác, tạo ra \( \frac{n(n-1)}{2} \approx \frac{n^2}{2} \) cặp kết nối):
+Theo định luật Metcalfe, giá trị của một mạng lưới kết nối tỷ lệ với bình phương số người dùng $$ n $$ (vì mỗi người có thể giao dịch với $$ n - 1 $$ người khác, tạo ra $$ \frac{n(n-1)}{2} \approx \frac{n^2}{2} $$ cặp kết nối):
 
-\[
+$$
 V \propto n^2
-\]
+$$
 
 Các nghiên cứu thực nghiệm trên dữ liệu Bitcoin thường đánh giá mối quan hệ theo dạng logarit dựa trên các chỉ số như số địa chỉ hoạt động, khối lượng giao dịch, hash rate, hoạt động phát triển mã nguồn và mức độ chấp nhận thanh toán:
 
-\[
+$$
 \log(\text{Market Cap}) = a + b \times \log(\text{Active Addresses})
-\]
+$$
 
-Nhiều ước lượng thực nghiệm ghi nhận \( b \approx 1.5\text{–}2 \), cho thấy mối quan hệ siêu tuyến tính và động lực tập trung thanh khoản mạnh vào mạng lưới dẫn đầu.
+Nhiều ước lượng thực nghiệm ghi nhận $$ b \approx 1.5\text{–}2 $$, cho thấy mối quan hệ siêu tuyến tính và động lực tập trung thanh khoản mạnh vào mạng lưới dẫn đầu.
 
 ---
 
