@@ -111,4 +111,5 @@ ENV/
 # TODO.md
 # NOTES.md
 # SCRATCH.md
-
+.dev.vars
+.wrangler/
