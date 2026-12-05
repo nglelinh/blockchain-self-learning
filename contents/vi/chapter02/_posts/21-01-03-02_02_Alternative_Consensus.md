@@ -1283,5 +1283,5 @@ if __name__ == "__main__":
 ## Video tham khảo
 
 - **Xem trước:** [Avalanche Consensus Simply Explained](https://www.youtube.com/watch?v=3TAgLJHTYRg) — Decentralized Thought, tiếng Anh. Giải thích cơ chế lấy mẫu ngẫu nhiên lặp của Avalanche; nên xem trước nhóm cơ chế đồng thuận mới trong bài.
-- [The Stellar Consensus Protocol | David Mazières | Talks at Google](https://www.youtube.com/watch?v=vmwnhZmEZjc) — Talks at Google, tiếng Anh. David Mazières trình bày về Stellar Consensus Protocol; đối chiếu với mục Federated Byzantine Agreement.
+- [The Stellar Consensus Protocol &#124; David Mazières &#124; Talks at Google](https://www.youtube.com/watch?v=vmwnhZmEZjc) — Talks at Google, tiếng Anh. David Mazières trình bày về Stellar Consensus Protocol; đối chiếu với mục Federated Byzantine Agreement.
 - [How Proof of History Works on Solana](https://www.youtube.com/watch?v=GU4igNeYr-Q) — base256, tiếng Anh. Giải thích cách Proof-of-History tạo đồng hồ mật mã trước bước biểu quyết, tương ứng với phần Solana trong bài.

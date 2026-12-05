@@ -67,6 +67,7 @@ def blank_code(text):
     text = re.sub(r'^(```|~~~)[^\n]*\n.*?^\1[ \t]*$', blank, text, flags=re.S | re.M)
     text = re.sub(r'`[^`\n]*`', blank, text)
     text = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', blank, text, flags=re.S | re.I)
+    text = re.sub(r'\{\{\s*[A-Za-z_\'"][^{}\\\n]*?\}\}|\{%[^%\n]*%\}', blank, text)   # Liquid tags (filters use |); not TeX like \frac{{1}}
     return text
 
 def math_spans(text, single=True):
@@ -441,8 +442,15 @@ def scan_markdown(path, rel, out, has_plugin, fix, has_single=True):
                         out.add('ERROR', 'PIPE', rel, ln + 1, 'kramdown turns this paragraph into a table because math contains | : ' + inner[:40])
                         if fix and bare: fixes.append((ln, a - ls, b - ls, k, inner))
             if is_first and not real_table:
-                # '|' in plain prose on the first line also starts a table
-                pass
+                # '|' in plain prose on the first line of a paragraph / list item also turns it into a table
+                ls0 = line_starts[ln]
+                prose = list(line)
+                for (a2, b2, k2, i2) in spans_all:
+                    for q in range(max(a2, ls0), min(b2, ls0 + len(line))): prose[q - ls0] = ' '
+                prose = ''.join(prose)
+                if re.search(r'(?<!\\)\|', prose) and not re.match(r'^\s*\|', line):
+                    out.add('ERROR', 'PIPE', rel, ln + 1, "kramdown turns this line into a TABLE: unescaped '|' in text (write &#124;): " + s[:70])
+                    if fix: fixes.append((ln, 0, 0, 'txt', ''))
         if table_run is False and s.startswith('|'): table_run = True
     # TeX commands outside any math span (lost $$ delimiters)
     masked = list(text)
@@ -468,6 +476,10 @@ def scan_markdown(path, rel, out, has_plugin, fix, has_single=True):
     if fix and fixes:
         L = raw.split('\n')
         for (ln, a, b, k, inner) in sorted(fixes, key=lambda x: (x[0], -x[1])):
+            if k == 'txt':
+                parts = re.split(r'(\$\$.*?\$\$|`[^`]*`|<[^>]*>|\{\{\s*[A-Za-z_\'"][^{}\\\n]*?\}\}|\{%[^%\n]*%\})', L[ln])
+                L[ln] = ''.join(pt if q % 2 else re.sub(r'(?<!\\)\|', '&#124;', pt) for q, pt in enumerate(parts))
+                continue
             seg = L[ln][a:b]
             if k == 'tbl': seg = seg.replace('\\|', '\\vert ')
             new = re.sub(r'(?<!\\)\|\|(?=[A-Za-z])', lambda m: '\\Vert ', seg)
@@ -578,6 +590,9 @@ def scan_html(path, rel, out, site_dir='.'):
         if len({w for w in re.findall(r'[^\s\\{}$^_=+()\[\],.;:|]+', t) if VI.search(w)}) >= 3: add('ERROR', 'H-PROSE', a, 'Vietnamese text inside math (outside \\text): %s' % sn)
         if LOSTBS.search(inner) or LOSTNL.search(inner): add('ERROR', 'H-LOSTBS', a, 'lost backslash in math: %s' % sn)
         if len(inner) > 1500: add('WARN', 'H-LONG', a, 'math span of %d chars' % len(inner))
+    for mt in re.finditer(r'<td[^>]*>([^<]*\]\(https?://[^<]*)</td>', outside):
+        add('ERROR', 'H-TABLE', mt.start(), 'markdown link split into a table cell (a | in a list item or paragraph made a table): ' + mt.group(1)[:60])
+        break
     # unrendered delimiters / TeX outside math
     plain = re.sub(r'<[^>]+>', ' ', outside)
     # bare \begin{env}..\end{env} is rendered by MathJax (processEnvironments)

@@ -118,7 +118,7 @@ Người học vẫn cần nắm vững các bài 07.00–07.05 về DAO, chuẩ
 
 ## Video tham khảo
 
-- **Xem trước:** [Ethereum Inclusion Lists Explained | Censorship Resistance & EIP-7547](https://www.youtube.com/watch?v=n2P_ZUqP6Fs) — Wolfgang Vitale, tiếng Anh. Giải thích inclusion lists và EIP-7547; nên xem trước thuộc tính chống kiểm duyệt so với PBS thuần túy.
+- **Xem trước:** [Ethereum Inclusion Lists Explained &#124; Censorship Resistance & EIP-7547](https://www.youtube.com/watch?v=n2P_ZUqP6Fs) — Wolfgang Vitale, tiếng Anh. Giải thích inclusion lists và EIP-7547; nên xem trước thuộc tính chống kiểm duyệt so với PBS thuần túy.
 - [Axelar Tech Talks With Sreeram Kannan of EigenLayer](https://www.youtube.com/watch?v=yuIlzgValaA) — Axelar Network, tiếng Anh. Sreeram Kannan trình bày về EigenLayer, phù hợp cho mục restaking và điều kiện cắt phạt bổ sung.
 - [ERC 6551: Token Bound Accounts Explained](https://www.youtube.com/watch?v=8N8OdTyFmd8) — The Web3 IP Lawyer, tiếng Anh. Giải thích tài khoản gắn với token theo ERC-6551, đối chiếu với phần mở rộng khả năng của NFT trong bài.
 

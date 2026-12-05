@@ -1012,7 +1012,7 @@ Hàm băm cho phép xây dựng **lược đồ cam kết** — khóa chặt m�
 
 - **Xem trước:** [SHA: Secure Hashing Algorithm - Computerphile](https://www.youtube.com/watch?v=DMtFhACPnTY) — Computerphile, tiếng Anh. Phân tích hàm nén và cấu trúc Merkle–Damgård; nên xem trước khi đọc chi tiết SHA-256 ở phần nền tảng kỹ thuật.
 - [How secure is 256 bit security?](https://www.youtube.com/watch?v=S9JGmA5_unY) — 3Blue1Brown, tiếng Anh. Minh họa trực quan độ lớn của $$ 2^{256} $$ và lý do không thể dò ngược tiền ảnh SHA-256.
-- [Merkle Tree | Merkle Root | Blockchain](https://www.youtube.com/watch?v=fB41w3JcR7U) — Telusko, tiếng Anh. Cách dựng Merkle root từ các lá giao dịch, phù hợp để đối chiếu với phần cây Merkle và nút nhẹ trong bài.
+- [Merkle Tree &#124; Merkle Root &#124; Blockchain](https://www.youtube.com/watch?v=fB41w3JcR7U) — Telusko, tiếng Anh. Cách dựng Merkle root từ các lá giao dịch, phù hợp để đối chiếu với phần cây Merkle và nút nhẹ trong bài.
 
 ## References
 

@@ -1107,6 +1107,6 @@ contract FlashLoanArbitrage is IFlashLoanReceiver {
 
 ## Video tham khảo
 
-- **Xem trước:** [How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) | DEFI Explained](https://www.youtube.com/watch?v=cizLhxSKrAc) — Finematics, tiếng Anh. Minh họa cơ chế bể thanh khoản và đường cong AMM; nên xem trước công thức $$ x \cdot y = k $$.
+- **Xem trước:** [How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) &#124; DEFI Explained](https://www.youtube.com/watch?v=cizLhxSKrAc) — Finematics, tiếng Anh. Minh họa cơ chế bể thanh khoản và đường cong AMM; nên xem trước công thức $$ x \cdot y = k $$.
 - [UNISWAP V3 - New Era Of AMMs? Architecture Explained](https://www.youtube.com/watch?v=Ehm-OYBmlPM) — Finematics, tiếng Anh. Phân tích kiến trúc Uniswap v3 và thanh khoản tập trung, mở rộng từ mô hình AMM cổ điển.
 - [What is AAVE? (Animated) Crypto Borrowing and Lending Explained](https://www.youtube.com/watch?v=dTCwssZ116A) — Whiteboard Crypto, tiếng Anh. Giải thích cơ chế cho vay có tài sản thế chấp của Aave, đối chiếu trực tiếp với mục giao thức cho vay.

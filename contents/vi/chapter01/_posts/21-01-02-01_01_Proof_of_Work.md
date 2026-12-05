@@ -1141,7 +1141,7 @@ Thực tế cho thấy tính kháng ASIC tuyệt đối rất khó duy trì dài
 ## Video tham khảo
 
 - **Xem trước:** [But how does bitcoin actually work?](https://www.youtube.com/watch?v=bBC-nXj3Ng4) — 3Blue1Brown, tiếng Anh. Phần giải thích cơ chế đào cho thấy cách hoạt động của `nonce` và ngưỡng mục tiêu; nên xem trước mục mining và target.
-- [Bitcoin Mining Difficulty Made Simple! | Hashpower Academy](https://www.youtube.com/watch?v=qrvdXAf1UOY) — Hashpower Academy, tiếng Anh. Giải thích cách điều chỉnh độ khó theo thời gian tạo khối, phù hợp đối chiếu với công thức trong bài.
+- [Bitcoin Mining Difficulty Made Simple! &#124; Hashpower Academy](https://www.youtube.com/watch?v=qrvdXAf1UOY) — Hashpower Academy, tiếng Anh. Giải thích cách điều chỉnh độ khó theo thời gian tạo khối, phù hợp đối chiếu với công thức trong bài.
 - [Cryptoeconomics - 3.5 - Bitcoin: Selfish Mining](https://www.youtube.com/watch?v=SWKjSEi-9pg) — Cryptoeconomics Study, tiếng Anh. Phân tích chiến lược selfish mining và lý do dưới 50% hashrate vẫn có thể trục lợi, khớp với phần phân tích bảo mật.
 
 ## References

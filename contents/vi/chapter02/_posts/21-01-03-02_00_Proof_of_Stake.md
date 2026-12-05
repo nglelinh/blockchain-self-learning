@@ -1088,5 +1088,5 @@ if __name__ == "__main__":
 ## Video tham khảo
 
 - **Xem trước:** [Proof of Stake and The Merge: Why, What, How, Wen? - Ethereum Foundation](https://www.youtube.com/watch?v=2xhAGQsF-Ss) — ETHBarcelona, tiếng Anh. Skyler Weaver (Ethereum Foundation) so sánh PoW và PoS, bao gồm cả weak subjectivity; nên xem trước khi đọc phần stake và slashing.
-- [POS Nothing At Stake Visually Explained | Episode 15](https://www.youtube.com/watch?v=giHReNiIKZ8) — EatTheBlocks, tiếng Anh. Minh họa trực quan vấn đề nothing-at-stake — lỗ hổng kinh tế dẫn đến cơ chế slashing.
+- [POS Nothing At Stake Visually Explained &#124; Episode 15](https://www.youtube.com/watch?v=giHReNiIKZ8) — EatTheBlocks, tiếng Anh. Minh họa trực quan vấn đề nothing-at-stake — lỗ hổng kinh tế dẫn đến cơ chế slashing.
 - [\[Updated\] Ethereum PoS: Casper FFG In Depth](https://www.youtube.com/watch?v=uQ3IqLDf-oo) — karl.tech, tiếng Anh. Phân tích sâu Casper FFG, phù hợp khi liên hệ PoS với cơ chế hoàn tất theo checkpoint của Ethereum.

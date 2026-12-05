@@ -118,7 +118,7 @@ Các bài 01.00–01.02 vẫn giữ vai trò nền tảng giải thích UTXO, Sc
 
 - **Xem trước:** [BIP324: Improving #bitcoin ’s P2P Transport Protocol](https://www.youtube.com/watch?v=7J7EfqknVpM) — Bitcoin Developers, tiếng Anh. Trình bày giao thức truyền tải P2P mã hóa BIP-324; nên xem trước mục giao thức v2.
 - [Ordinals Workshop with Casey Rodarmor](https://www.youtube.com/watch?v=MC_haVa6N3I) — PlebLab, tiếng Anh. Casey Rodarmor hướng dẫn Ordinals, giúp liên hệ witness Taproot với lớp xuất bản dữ liệu trong bài.
-- [Robin Linus Presents BitVM3 | Bitcoin Amsterdam 2025](https://www.youtube.com/watch?v=_lYakucObZ0) — Bitcoin Magazine, tiếng Anh. Robin Linus trình bày về BitVM3, phù hợp để đối chiếu với mô hình tính toán lạc quan trên Script trong bài.
+- [Robin Linus Presents BitVM3 &#124; Bitcoin Amsterdam 2025](https://www.youtube.com/watch?v=_lYakucObZ0) — Bitcoin Magazine, tiếng Anh. Robin Linus trình bày về BitVM3, phù hợp để đối chiếu với mô hình tính toán lạc quan trên Script trong bài.
 
 ## 7. Bài tập định hướng
 

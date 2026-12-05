@@ -130,8 +130,8 @@ Các bài 00.00–00.03 vẫn là tài liệu cốt lõi giải thích *vì sao*
 
 ## Video tham khảo
 
-- **Xem trước:** [Goodbye Merkle Trees? Verkle Trees & Multiproofs Demystified | Episode7 - Season 1 Finale](https://www.youtube.com/watch?v=3PyDkMYrzAs) — zkMarek, tiếng Anh. So sánh kích thước bằng chứng Merkle với Verkle multiproof; nên xem trước mục chuyển từ cây Merkle sang cam kết vector.
-- [What is EIP-4844? | Blobs & Proto-danksharding](https://www.youtube.com/watch?v=LmQTRGqUL9s) — Patrick Collins, tiếng Anh. Giải thích cơ chế blob và proto-danksharding, khớp với phần EIP-4844 và cam kết KZG trên dữ liệu tạm.
+- **Xem trước:** [Goodbye Merkle Trees? Verkle Trees & Multiproofs Demystified &#124; Episode7 - Season 1 Finale](https://www.youtube.com/watch?v=3PyDkMYrzAs) — zkMarek, tiếng Anh. So sánh kích thước bằng chứng Merkle với Verkle multiproof; nên xem trước mục chuyển từ cây Merkle sang cam kết vector.
+- [What is EIP-4844? &#124; Blobs & Proto-danksharding](https://www.youtube.com/watch?v=LmQTRGqUL9s) — Patrick Collins, tiếng Anh. Giải thích cơ chế blob và proto-danksharding, khớp với phần EIP-4844 và cam kết KZG trên dữ liệu tạm.
 - [5. BLS aggregation by Vitalik Buterin and Justin Drake (Ethereum Foundation)](https://www.youtube.com/watch?v=DpV0Hh9YajU) — Ethereum Foundation, tiếng Anh. Vitalik Buterin và Justin Drake trình bày cơ chế gộp chữ ký BLS, tương ứng với phần beacon chain và EIP-2537.
 
 ## 7. Bài tập định hướng

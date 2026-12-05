@@ -309,7 +309,7 @@ Bài tiếp theo: Lecture 05.05 — Advanced Privacy Techniques
 
 ## Video tham khảo
 
-- **Xem trước:** [How Quantum Computers Break Encryption | Shor's Algorithm Explained](https://www.youtube.com/watch?v=lvTqbM5Dq4Q) — minutephysics, tiếng Anh. Giải thích thuật toán Shor và lý do nó tác động trực tiếp đến bài toán logarit rời rạc; nên xem trước phần mối đe dọa với ECDSA.
+- **Xem trước:** [How Quantum Computers Break Encryption &#124; Shor's Algorithm Explained](https://www.youtube.com/watch?v=lvTqbM5Dq4Q) — minutephysics, tiếng Anh. Giải thích thuật toán Shor và lý do nó tác động trực tiếp đến bài toán logarit rời rạc; nên xem trước phần mối đe dọa với ECDSA.
 - [NIST standardization of Post Quantum Cryptography](https://www.youtube.com/watch?v=I2v7AaKuxR4) — IoT Security Foundation, tiếng Anh. Điểm lại quá trình chuẩn hóa PQC của NIST, phù hợp với nội dung chuyển từ nghiên cứu sang tiêu chuẩn.
 - [Dilithium Signatures (ML-DSA) \[Post-Quantum Cryptography Explained\]](https://www.youtube.com/watch?v=JvqUS8Ai87g) — Cryptography 101, tiếng Anh. Trình bày cơ chế chữ ký Dilithium (ML-DSA) thuộc họ chữ ký hậu lượng tử trên mạng lưới.
 

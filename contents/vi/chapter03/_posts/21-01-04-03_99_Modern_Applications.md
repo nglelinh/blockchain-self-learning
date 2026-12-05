@@ -130,7 +130,7 @@ Các bài 03.00–03.03 vẫn là nền tảng để hiểu trạng thái, gas, 
 
 ## Video tham khảo
 
-- **Xem trước:** [EIP-7702 (Type 4 transactions) | Everything you need to know](https://www.youtube.com/watch?v=0uy4nd8vIe8) — Patrick Collins, tiếng Anh. Giải thích giao dịch loại 4 và EIP-7702; nên xem trước mục EOA ủy quyền mã sau Pectra.
+- **Xem trước:** [EIP-7702 (Type 4 transactions) &#124; Everything you need to know](https://www.youtube.com/watch?v=0uy4nd8vIe8) — Patrick Collins, tiếng Anh. Giải thích giao dịch loại 4 và EIP-7702; nên xem trước mục EOA ủy quyền mã sau Pectra.
 - [What is Account Abstraction? ERC-4337](https://www.youtube.com/watch?v=PZ8svp68NXM) — Patrick Collins, tiếng Anh. Trình bày ERC-4337 gồm UserOperation, bundler và paymaster, giúp phân biệt rõ với EIP-7702.
 - [What is Uniswap V4? - Uniswap V4 Upgrade Proposal Explained](https://www.youtube.com/watch?v=tpYeroi4zCc) — University of Crypto, tiếng Anh. Giới thiệu kiến trúc singleton pool và cơ chế callback hook của Uniswap v4.
 

@@ -889,5 +889,5 @@ contract TokenImplementationV2 {
 
 ## Video tham khảo
 
-- **Xem trước:** [Learn Solidity, Blockchain Development, & Smart Contracts | Powered By AI - Full Course (0 - 6)](https://www.youtube.com/watch?v=umepbfKp5rI) — Patrick Collins, tiếng Anh. Khóa học đầy đủ của Patrick Collins về Solidity và hợp đồng thông minh; nên bắt đầu từ các phần đầu về cú pháp, biến trạng thái và quy trình triển khai (chưa có mốc thời gian cụ thể).
+- **Xem trước:** [Learn Solidity, Blockchain Development, & Smart Contracts &#124; Powered By AI - Full Course (0 - 6)](https://www.youtube.com/watch?v=umepbfKp5rI) — Patrick Collins, tiếng Anh. Khóa học đầy đủ của Patrick Collins về Solidity và hợp đồng thông minh; nên bắt đầu từ các phần đầu về cú pháp, biến trạng thái và quy trình triển khai (chưa có mốc thời gian cụ thể).
 - [Solidity 0.8 New Features](https://www.youtube.com/watch?v=xv9OmztShIw) — Smart Contract Programmer, tiếng Anh. Điểm lại các thay đổi trong Solidity 0.8, bao gồm phép toán số học có kiểm tra tràn số, hỗ trợ cho phần tối ưu gas và an toàn kiểu.

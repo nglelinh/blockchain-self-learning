@@ -148,7 +148,7 @@ Bài tiếp theo: Lecture 07.05 — Future of Blockchain Technology
 
 - **Xem trước:** [Bitcoin Q&A: Is Quantum Computing a Threat?](https://www.youtube.com/watch?v=wlzJyp3Qm7s) — aantonop, tiếng Anh. Giải thích liệu máy tính lượng tử có đe dọa Bitcoin hay không và sự khác biệt giữa địa chỉ đã lộ khóa công khai với địa chỉ chỉ mới lộ mã băm; nên xem trước phần kế hoạch chuyển đổi.
 - [Dilithium Signatures (ML-DSA) \[Post-Quantum Cryptography Explained\]](https://www.youtube.com/watch?v=JvqUS8Ai87g) — Cryptography 101, tiếng Anh. Trình bày chữ ký Dilithium (ML-DSA), giúp đối chiếu mục lược đồ chữ ký hậu lượng tử.
-- [What Is Hybrid Cryptography? | Bridging Classical and Post-Quantum Security](https://www.youtube.com/watch?v=QDF5d4PdQfQ) — Cyberpedia by Palo Alto Networks, tiếng Anh. Giải thích mật mã lai kết hợp cổ điển và hậu lượng tử, tương ứng với chiến lược chuyển tiếp trong bài.
+- [What Is Hybrid Cryptography? &#124; Bridging Classical and Post-Quantum Security](https://www.youtube.com/watch?v=QDF5d4PdQfQ) — Cyberpedia by Palo Alto Networks, tiếng Anh. Giải thích mật mã lai kết hợp cổ điển và hậu lượng tử, tương ứng với chiến lược chuyển tiếp trong bài.
 
 ## Tài liệu tham khảo
 

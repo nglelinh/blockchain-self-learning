@@ -1181,4 +1181,4 @@ if __name__ == "__main__":
 
 - **Xem trước:** [\[CS198.2x Week 1\] Practical Byzantine Fault Tolerance](https://www.youtube.com/watch?v=IafgKJN3nwU) — Blockchain at BerkeleyX, tiếng Anh. Bài giảng của BerkeleyX về PBFT: hai pha prepare và commit với quorum 2/3; nên xem trước mục thuật toán.
 - [Tendermint - How the consensus mechanism works](https://www.youtube.com/watch?v=AFiLxS7f1Lo) — PONTON, tiếng Anh. Minh họa vòng đề xuất, prevote và precommit của Tendermint; đối chiếu trực tiếp với mục Tendermint trong bài.
-- [Dr. Ted Yin: Consensus Mechanisms (HotStuff) | Gigabrains Blockchain Reading Group 2024](https://www.youtube.com/watch?v=RKRk-TpaVrg) — Nubit, tiếng Anh. Ted Yin, đồng tác giả HotStuff, trình bày cơ chế giảm độ phức tạp truyền thông so với PBFT.
+- [Dr. Ted Yin: Consensus Mechanisms (HotStuff) &#124; Gigabrains Blockchain Reading Group 2024](https://www.youtube.com/watch?v=RKRk-TpaVrg) — Nubit, tiếng Anh. Ted Yin, đồng tác giả HotStuff, trình bày cơ chế giảm độ phức tạp truyền thông so với PBFT.

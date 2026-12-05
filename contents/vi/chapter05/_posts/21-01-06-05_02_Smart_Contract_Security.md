@@ -925,6 +925,6 @@ contract SecureToken {
 
 ## Video tham khảo
 
-- **Xem trước:** [Reentrancy | Hack Solidity (0.6)](https://www.youtube.com/watch?v=4Mm3BCyHtDY) — Smart Contract Programmer, tiếng Anh. Video dựng lại lỗi reentrancy trên Solidity 0.6; nên xem trước mẫu Checks-Effects-Interactions.
+- **Xem trước:** [Reentrancy &#124; Hack Solidity (0.6)](https://www.youtube.com/watch?v=4Mm3BCyHtDY) — Smart Contract Programmer, tiếng Anh. Video dựng lại lỗi reentrancy trên Solidity 0.6; nên xem trước mẫu Checks-Effects-Interactions.
 - [Solidity 0.8 New Features](https://www.youtube.com/watch?v=xv9OmztShIw) — Smart Contract Programmer, tiếng Anh. Giới thiệu các thay đổi của Solidity 0.8, bao gồm kiểm tra tràn số học mặc định — liên quan trực tiếp tới mục tràn số trong bài.
 - [Onward with Smart Contract Security](https://www.youtube.com/watch?v=RipXdV7vygs) — OpenZeppelin, tiếng Anh. OpenZeppelin chia sẻ hướng thực hành bảo mật hợp đồng, phù hợp khi chuyển từ từng lỗ hổng riêng lẻ sang quy trình kiểm toán tổng thể.

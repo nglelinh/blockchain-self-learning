@@ -118,7 +118,7 @@ Các bài 04.00–04.02 cung cấp nền tảng lý thuyết về bộ ba bất 
 ## Video tham khảo
 
 - **Xem trước:** [Unlocking Ethereum’s Scaling: EIP-4844 Explained](https://www.youtube.com/watch?v=HT9PHWloIiU) — Finematics, tiếng Anh. Giải thích cơ chế blob và EIP-4844; nên xem trước mục proto-danksharding và phí blob.
-- [PeerDAS in 4 min by Tim Beiko | How Ethereum's Fusaka Upgrade Enhances Scalability #ethereum](https://www.youtube.com/watch?v=LSjSwsnpxyo) — ECH Institute, tiếng Anh. Tim Beiko tóm tắt PeerDAS trong khoảng 4 phút về phân cột và lấy mẫu, tương ứng với mục Fusaka và EIP-7594.
+- [PeerDAS in 4 min by Tim Beiko &#124; How Ethereum's Fusaka Upgrade Enhances Scalability #ethereum](https://www.youtube.com/watch?v=LSjSwsnpxyo) — ECH Institute, tiếng Anh. Tim Beiko tóm tắt PeerDAS trong khoảng 4 phút về phân cột và lấy mẫu, tương ứng với mục Fusaka và EIP-7594.
 - [Arbitrum’s BoLD - A Layer 2 Rollup Dispute Protocol (Explained with Animation)](https://www.youtube.com/watch?v=OQQfAbMUNro) — Whiteboard Crypto, tiếng Anh. Minh họa giao thức tranh chấp BoLD của Arbitrum, đối chiếu với mục phòng chống tấn công kéo dài thời gian.
 
 ## 7. Bài tập định hướng
