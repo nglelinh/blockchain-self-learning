@@ -486,7 +486,9 @@ Atomicity: Either all succeed or all fail!
 
 ### 3.3. Optimistic Rollups
 
+<div class="textbook-statement" markdown="1">
 **Nguyên lý cốt lõi**: Mặc định coi lô giao dịch là hợp lệ và mở khoảng thời gian tranh chấp để phát hiện gian lận.
+</div>
 
 ```python
 class OptimisticRollup:

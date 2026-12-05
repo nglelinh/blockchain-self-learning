@@ -53,9 +53,11 @@ Tại sao cùng kế thừa bảo mật của Ethereum mà giao dịch trên Lay
 
 **Rollups** đã trở thành **giải pháp mở rộng chủ đạo** của Ethereum trong lộ trình lấy rollup làm trung tâm (rollup-centric roadmap) do Vitalik Buterin đề xuất. Rollup thực thi giao dịch ngoài chuỗi (off-chain) nhưng đăng dữ liệu giao dịch lên Layer 1, qua đó kế thừa tính bảo mật của Ethereum trong khi tăng thông lượng lên khoảng 10–100 lần.
 
+<div class="textbook-statement" markdown="1">
 **Nguyên lý cốt lõi**:
 
 Thay vì thực thi từng giao dịch trực tiếp trên mạng chính Ethereum với chi phí cao và tốc độ chậm, rollup thực hiện bốn bước:
+</div>
 
 1. **Thực thi ngoài chuỗi**: Xử lý hàng nghìn giao dịch bên ngoài Ethereum L1.
 2. **Gom lô (Batching)**: Gộp nhiều giao dịch thành một lô duy nhất.

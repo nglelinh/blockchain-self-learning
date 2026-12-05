@@ -72,6 +72,7 @@ Satoshi Nakamoto điều chỉnh cơ chế này cho bài toán đồng thuận p
 3. **Điều tiết tốc độ tạo khối**: Duy trì thời gian tạo khối trung bình khoảng 10 phút.
 4. **Tạo rào cản chi phí kinh tế**: Muốn tấn công mạng lưới, kẻ tấn công phải chi trả tài nguyên thực tương đương hoặc lớn hơn mạng trung thực.
 
+<div class="textbook-statement" markdown="1">
 **Nguyên lý cốt lõi**:
 
 Các thợ đào (miners) cạnh tranh tìm một số gọi là **nonce** sao cho giá trị băm kép của phần đầu khối nhỏ hơn một ngưỡng mục tiêu (`Target`) cho trước:
@@ -79,6 +80,7 @@ Các thợ đào (miners) cạnh tranh tìm một số gọi là **nonce** sao c
 $$
 \text{SHA256}(\text{SHA256}(\text{Block Header with Nonce})) < \text{Target}
 $$
+</div>
 
 Cơ chế này hiệu quả nhờ bốn đặc điểm:
 - **Khó tìm**: Trung bình cần khoảng $$ \text{Difficulty} \times 2^{32} $$ phép thử băm để tìm ra một khối hợp lệ.

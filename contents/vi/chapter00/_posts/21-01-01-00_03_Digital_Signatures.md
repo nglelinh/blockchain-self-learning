@@ -226,6 +226,7 @@ Bitcoin và Ethereum dùng **ECDSA** thay vì RSA nhờ kích thước khóa ng�
 | 128 bit | 3072 bit | 256 bit | Mạnh |
 | 256 bit | 15360 bit | 512 bit | Rất mạnh |
 
+<div class="textbook-definition" markdown="1">
 **Định nghĩa đường cong Elliptic**:
 
 Một đường cong elliptic trên trường hữu hạn $$ \mathbb{F}_p $$ có phương trình:
@@ -233,6 +234,7 @@ Một đường cong elliptic trên trường hữu hạn $$ \mathbb{F}_p $$ có
 $$
 y^2 \equiv x^3 + ax + b \pmod{p}
 $$
+</div>
 
 với điều kiện không suy biến $$ 4a^3 + 27b^2 \not\equiv 0 \pmod{p} $$.
 
@@ -403,7 +405,9 @@ So sánh nhanh:
 
 ### 4.2. Tấn công tái sử dụng Nonce (Nonce Reuse Attack)
 
+<div class="textbook-statement" markdown="1">
 **Quy tắc an toàn tuyệt đối**: KHÔNG BAO GIỜ dùng lại cùng một giá trị `nonce` $$ k $$ cho hai chữ ký khác nhau.
+</div>
 
 **Kịch bản tấn công**:
 

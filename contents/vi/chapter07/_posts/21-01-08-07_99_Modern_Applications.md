@@ -82,7 +82,9 @@ Giả sử một Validator đang stake **$$100\text{ ETH}$$** trên Ethereum L1 
    $$
    Nếu mức phạt mỗi sự cố là cắt $$50\%$$ lượng cọc ($$-50\text{ ETH}$$), tổn thất kỳ vọng riêng từ rủi ro slashing đã là $$5.88\% \times 50 = 2.94\text{ ETH/năm}$$ — **ăn gần sạch phần lãi suất cộng thêm ($$+4.5\text{ ETH}$$) và biến Restaking thành bài toán quản trị rủi ro cực kỳ chặt chẽ!**
 
+<div class="textbook-statement" markdown="1">
 **Bài học hệ thống:** Trong kinh tế học mật mã không bao giờ có lợi suất miễn phí — Restaking mở rộng *bảo mật dùng chung*, đồng thời ghép thêm *rủi ro tương quan* mà mỗi operator phải định giá cẩn thận trước khi tham gia.
+</div>
 
 ## 3. Góc nhìn triển khai
 

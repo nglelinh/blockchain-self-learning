@@ -726,19 +726,23 @@ Tập ẩn danh càng lớn thì mức độ bảo vệ quyền riêng tư càng
 
 Các công cụ phân tích chuỗi thường sử dụng các **quy tắc kinh nghiệm (heuristics)** để gom cụm địa chỉ:
 
+<div class="textbook-statement" markdown="1">
 **Quy tắc đồng sở hữu đầu vào (Common Input Ownership)**:
 ```
 If transaction has inputs from A1 and A2:
 P(A1 and A2 same owner) ≈ 0.9
+</div>
 
 Assumption: Different people unlikely to coordinate
 ```
 
+<div class="textbook-statement" markdown="1">
 **Quy tắc nhận diện địa chỉ tiền thối (Change Address Detection)**:
 ```
 Transaction:
 Input: 10 BTC from A
 Outputs: 6 BTC to B, 4 BTC to C
+</div>
 
 Heuristic: C is change (round number to B)
 P(C is sender's change) ≈ 0.7

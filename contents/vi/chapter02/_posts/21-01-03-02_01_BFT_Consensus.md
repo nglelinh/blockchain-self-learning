@@ -237,7 +237,9 @@ New primary = Node 1 (round-robin)
 
 **Vì sao cần $$ 2f + 1 $$ phiếu thay vì đa số quá bán thông thường?**
 
+<div class="textbook-statement" markdown="1">
 **Tính chất cốt lõi**: Hai tập quorum bất kỳ luôn giao nhau tại ít nhất $$ f + 1 $$ nút.
+</div>
 
 ```
 Total nodes: n = 3f + 1 = 10 (f = 3)
@@ -817,7 +819,9 @@ Trên phần cứng hiện đại, PBFT có thể xử lý khoảng 10.000 yêu 
 
 ### 4.4. Phân tích tính an toàn của Tendermint
 
+<div class="textbook-statement" markdown="1">
 **Tính chất an toàn**: Nếu tập validator có tổng quyền biểu quyết là $$ V $$ và nhóm validator Byzantine nắm giữ quyền biểu quyết $$ B < V/3 $$, tính an toàn được đảm bảo.
+</div>
 
 **Phác thảo chứng minh**:
 

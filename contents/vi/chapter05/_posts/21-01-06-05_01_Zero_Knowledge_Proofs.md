@@ -52,9 +52,11 @@ Verifier: [Verifies proof] "OK, I believe you"
 Result: Verifier convinced, but learned NOTHING about password!
 ```
 
+<div class="textbook-definition" markdown="1">
 **Định nghĩa hình thức** (Goldwasser, Micali, Rackoff, 1985):
 
 Một hệ thống ZKP cho mệnh đề $$ x $$ phải thỏa mãn ba tính chất sau:
+</div>
 
 1. **Tính đầy đủ (Completeness)**: Nếu mệnh đề đúng, người chứng minh trung thực luôn có thể thuyết phục được người xác minh:
 
