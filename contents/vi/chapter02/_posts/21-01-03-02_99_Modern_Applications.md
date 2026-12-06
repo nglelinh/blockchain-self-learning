@@ -63,13 +63,13 @@ Xem thêm sơ đồ validator và attestation tại [ethereum.org — Proof of S
 
 ### 2.1. The Merge dưới góc độ hệ thống phân tán
 
-The Merge yêu cầu mọi client tầng thực thi (execution client) và tầng đồng thuận (consensus client) đồng bộ tại cùng một ngưỡng `Terminal Total Difficulty`, sau đó chuyển sang chu kỳ slot/epoch. Đây là một đợt *hard fork có phối hợp* trên hai tầng, minh họa cho bài toán FLP và tính đồng bộ từng phần ở bài 00.01: tính an toàn dựa trên đồng hồ slot 12 giây và biểu quyết của ủy ban thay vì năng lượng tính toán. [Paris / Bellatrix specs](https://github.com/ethereum/consensus-specs) là tài liệu tham khảo tiếp theo sau khi đã nắm vững Gasper trong bài 02.00.
+The Merge yêu cầu mọi client tầng thực thi (execution client) và tầng đồng thuận (consensus client) đồng bộ tại cùng một ngưỡng `Terminal Total Difficulty`, sau đó chuyển sang chu kỳ slot/epoch. Đây là một đợt *hard fork có phối hợp* trên hai tầng, minh họa cho bài toán FLP và tính đồng bộ từng phần ở bài 00.01: tính an toàn dựa trên đồng hồ slot 12 giây và biểu quyết của ủy ban thay vì năng lượng tính toán. Paris / Bellatrix specs là tài liệu tham khảo tiếp theo sau khi đã nắm vững Gasper trong bài 02.00.
 
 Về mặt kinh tế, phần thưởng phát hành từ PoW chấm dứt; lợi suất staking và phí giao dịch (bao gồm cả MEV) trở thành động lực chính, nối trực tiếp phần lựa chọn validator và slashing của bài 02.00 với môi trường vận hành thực tế.
 
 ### 2.2. Proposer-Builder Separation và MEV-Boost
 
-Sau The Merge, phần lớn khối trên Ethereum được xây dựng bởi các *builder* chuyên biệt và gửi tới proposer thông qua [MEV-Boost](https://github.com/flashbots/mev-boost) (Flashbots): proposer chọn block header có giá đặt cao nhất từ relay mà không thấy nội dung giao dịch cho tới khi nhận payload. Đây là cơ chế PBS *ngoài giao thức* (out-of-protocol), tách biệt vai trò tạo khối và đề xuất khối nhằm hạn chế sự tập trung lợi thế MEV vào các validator lớn.
+Sau The Merge, phần lớn khối trên Ethereum được xây dựng bởi các *builder* chuyên biệt và gửi tới proposer thông qua MEV-Boost (Flashbots): proposer chọn block header có giá đặt cao nhất từ relay mà không thấy nội dung giao dịch cho tới khi nhận payload. Đây là cơ chế PBS *ngoài giao thức* (out-of-protocol), tách biệt vai trò tạo khối và đề xuất khối nhằm hạn chế sự tập trung lợi thế MEV vào các validator lớn.
 
 Về mặt đồng thuận, tính sống của mạng phụ thuộc một phần vào độ tin cậy của relay và builder, đồng thời vấn đề kiểm duyệt giao dịch (như các relay tuân thủ OFAC năm 2022) trở thành thách thức gắn sát với giao thức. Các hướng nghiên cứu giai đoạn 2023–2026 hướng tới ePBS (enshrined PBS) và danh sách bắt buộc đưa vào khối (inclusion lists), sẽ được trình bày ở Chương 07. Điểm cần rút ra trong Chương 02 là **đồng thuận trong thực tế không chỉ dừng ở quy tắc chọn nhánh (fork-choice)**, mà còn liên quan trực tiếp đến thị trường quyền đề xuất khối.
 
@@ -112,7 +112,7 @@ Các chứng minh về tính an toàn và tính sống từ bài 02.00 đến 02
 | Nguồn | Năm | Đóng góp |
 | --- | --- | --- |
 | [The Merge (ethereum.org)](https://ethereum.org/roadmap/merge/) | 2022-09-15 | Triển khai PoS thực tế trên mainnet |
-| [MEV-Boost](https://github.com/flashbots/mev-boost) | 2022– | PBS ngoài giao thức |
+| MEV-Boost | 2022– | PBS ngoài giao thức |
 | [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) | 2025 | Tăng số dư hiệu dụng tối đa lên 2048 ETH |
 | [EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) | 2025 | Kích hoạt rút validator từ tầng thực thi |
 | [Pectra announcement](https://blog.ethereum.org/2025/04/23/pectra-mainnet) | 2025-05-07 | Bản nâng cấp Electra + Prague |

@@ -110,7 +110,7 @@ Người học vẫn cần nắm vững các bài 07.00–07.05 về DAO, chuẩ
 | --- | --- | --- |
 | [EigenLayer whitepaper](https://docs.eigenlayer.xyz/) | 2023– | Mô hình restaking và dịch vụ AVS |
 | [ERC-6551](https://eips.ethereum.org/EIPS/eip-6551) | 2023 | Tài khoản gắn với token (Token-bound accounts) |
-| [MEV-Boost](https://github.com/flashbots/mev-boost) | 2022– | Tách biệt proposer–builder ngoài giao thức |
+| MEV-Boost | 2022– | Tách biệt proposer–builder ngoài giao thức |
 | [ethereum.org PBS](https://ethereum.org/roadmap/pbs/) | 2023– | Lộ trình tích hợp PBS vào giao thức lõi (ePBS) |
 | [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) | 2024-08-13 | Chuẩn hóa ML-KEM |
 | [Pectra](https://blog.ethereum.org/2025/04/23/pectra-mainnet) | 2025 | Nâng cấp trình xác thực, blob và EIP-7702 |

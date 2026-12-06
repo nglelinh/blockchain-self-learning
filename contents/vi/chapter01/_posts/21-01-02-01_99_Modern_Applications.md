@@ -57,7 +57,7 @@ Nâng cấp Taproot (BIP-340/341/342, kích hoạt tháng 11 năm 2021) đóng v
 
 ### 2.1. BIP-324: Giao thức truyền tải v2, không phải đồng thuận mới
 
-[BIP-324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki) (Mehta, Ruffing, Schnelli, Wuille; trạng thái *Deployed*, phiên bản 1.0.0 ngày 10/07/2024) thay thế giao thức P2P v1 truyền văn bản rõ bằng tầng truyền tải mã hóa cơ hội (opportunistic encryption): bắt tay bằng ECDH, biến luồng byte thành dạng giả ngẫu nhiên trước các bên nghe lén thụ động và cho phép thương lượng nâng cấp *trước* khi trao đổi thông điệp tầng ứng dụng. Các nút hỗ trợ sẽ quảng bá cờ dịch vụ `NODE_P2P_V2`; nếu nút đối tác ngắt kết nối, phần mềm khách tự động quay lại v1.
+BIP-324 (Mehta, Ruffing, Schnelli, Wuille; trạng thái *Deployed*, phiên bản 1.0.0 ngày 10/07/2024) thay thế giao thức P2P v1 truyền văn bản rõ bằng tầng truyền tải mã hóa cơ hội (opportunistic encryption): bắt tay bằng ECDH, biến luồng byte thành dạng giả ngẫu nhiên trước các bên nghe lén thụ động và cho phép thương lượng nâng cấp *trước* khi trao đổi thông điệp tầng ứng dụng. Các nút hỗ trợ sẽ quảng bá cờ dịch vụ `NODE_P2P_V2`; nếu nút đối tác ngắt kết nối, phần mềm khách tự động quay lại v1.
 
 Đây là ứng dụng trực tiếp của bài toán hệ thống phân tán ở bài 00.01 vào mạng Bitcoin: bên quan sát ở cấp nhà cung cấp mạng (ISP) không còn dễ dàng đọc trực tiếp danh sách giao dịch hay dữ liệu truyền qua, đồng thời chi phí phân tích lưu lượng tăng lên. BIP-324 **không** thêm opcode mới và **không** thay đổi PoW. Từ Bitcoin Core phiên bản 26 trở đi, kết nối v2 được bật mặc định cho các kết nối đi ra (outbound).
 
@@ -107,11 +107,11 @@ Các bài 01.00–01.02 vẫn giữ vai trò nền tảng giải thích UTXO, Sc
 
 | Nguồn | Năm | Đóng góp |
 | --- | --- | --- |
-| [BIP-324: Version 2 P2P Encrypted Transport](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki) | 2024 (Final) | Mã hóa tầng truyền tải P2P cơ hội |
+| BIP-324: Version 2 P2P Encrypted Transport | 2024 (Final) | Mã hóa tầng truyền tải P2P cơ hội |
 | [BitVM (Linus, Dec 2023)](https://bitvm.org/bitvm.pdf) | 2023 | Tính toán lạc quan trên Taproot |
 | [BitVM2 / BitVM Bridge](https://bitvm.org/bitvm_bridge.pdf) | 2024 | Phản biện không cần cấp phép; cầu nối 1-trên-n |
-| [BIP-340/341/342 Taproot](https://github.com/bitcoin/bips) | 2021 | Điều kiện tiên quyết Schnorr và MAST |
-| [assumeUTXO design notes](https://github.com/bitcoin/bitcoin) / Bitcoin Core docs | 2023–2025 | Đồng bộ khối ban đầu song song với bản chụp UTXO |
+| BIP-340/341/342 Taproot | 2021 | Điều kiện tiên quyết Schnorr và MAST |
+| assumeUTXO design notes / Bitcoin Core docs | 2023–2025 | Đồng bộ khối ban đầu song song với bản chụp UTXO |
 | Ordinals / inscriptions (Rodarmor) | 2023 | Sử dụng witness như lớp xuất bản dữ liệu |
 
 ## Video tham khảo

@@ -1014,7 +1014,7 @@ Một số BIP nền tảng:
 | Mô tả | Nguồn | Ghi chú |
 |-------------|--------|-------|
 | **Luồng giao dịch Bitcoin** | [Bitcoin.org Developer Guide](https://bitcoin.org/en/developer-guide) | Tài liệu kỹ thuật chính thức |
-| **Sơ đồ cấu trúc block** | [Mastering Bitcoin Ch9](https://github.com/bitcoinbook/bitcoinbook) | Sách của Andreas Antonopoulos |
+| **Sơ đồ cấu trúc block** | Mastering Bitcoin Ch9 | Sách của Andreas Antonopoulos |
 | **Minh họa mô hình UTXO** | [Bitcoin Stack Exchange](https://bitcoin.stackexchange.com/questions/49853) | Giải thích chi tiết từ cộng đồng |
 | **Quy trình đào block** | [Anders Brownworth Demo](https://andersbrownworth.com/blockchain/blockchain) | Minh họa tương tác |
 | **Bản đồ mạng lưới nút** | [Bitnodes](https://bitnodes.io/) | Dữ liệu mạng lưới theo thời gian thực |

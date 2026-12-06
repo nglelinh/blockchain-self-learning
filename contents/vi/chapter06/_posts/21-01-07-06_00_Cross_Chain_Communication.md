@@ -575,6 +575,6 @@ Bài tiếp theo: Lecture 06.01 — Blockchain Bridges: Architecture và Securit
 1. Nolan, T. (2013). *Atomic Cross-Chain Swaps*. BitcoinTalk Forum.
 2. Wood, G. (2016). *Polkadot: Vision for a Heterogeneous Multi-Chain Framework*. Polkadot Whitepaper.
 3. Kwon, J., & Buchman, E. (2016). *Cosmos: A Network of Distributed Ledgers*. Cosmos Whitepaper.
-4. Cosmos Network. (2020). *IBC Protocol Specification*. https://github.com/cosmos/ibc
+4. Cosmos Network. (2020). *IBC Protocol Specification*. 
 5. LayerZero Labs. (2021). *LayerZero: Trustless Omnichain Interoperability Protocol*. LayerZero Whitepaper.
 6. L2Beat Team. (2024). *Bridge Risk Framework*. https://l2beat.com/bridges/risk

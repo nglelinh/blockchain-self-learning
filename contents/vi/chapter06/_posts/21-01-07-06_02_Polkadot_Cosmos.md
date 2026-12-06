@@ -418,6 +418,6 @@ Chương tiếp theo: Chapter 07 — Advanced Blockchain Topics
 
 1. Wood, G. (2016). *Polkadot: Vision for a Heterogeneous Multi-Chain Framework*. Polkadot Whitepaper.
 2. Kwon, J., & Buchman, E. (2016). *Cosmos: A Network of Distributed Ledgers*. Cosmos Whitepaper.
-3. Cosmos Network. (2020). *IBC Protocol Specification*. https://github.com/cosmos/ibc
+3. Cosmos Network. (2020). *IBC Protocol Specification*. 
 4. Web3 Foundation. (2020). *Polkadot Runtime Specification*.
 5. Parity Technologies. (2021). *XCMP Design Documentation*.

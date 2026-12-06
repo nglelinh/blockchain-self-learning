@@ -215,4 +215,4 @@ Chương tiếp theo: Chapter 06 — Cross-Chain Communication
 
 1. Back, A. (2016). *Confidential Transactions*. Bitcoin Elements Project.
 2. Bünz, B., et al. (2017). *Bulletproofs: Short proofs for confidential transactions and more*. IEEE S&P 2018.
-3. Poelstra, A., et al. (2016). *Mimblewimble*. https://github.com/mimblewimble/docs
+3. Poelstra, A., et al. (2016). *Mimblewimble*. 

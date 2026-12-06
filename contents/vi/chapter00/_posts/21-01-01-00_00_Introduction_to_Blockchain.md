@@ -718,7 +718,7 @@ Blockchain:      DAG:
 
 | Mô tả | Nguồn | Ghi chú |
 |-------------|--------|-------|
-| **Sơ đồ cấu trúc blockchain** | [Mastering Bitcoin - Chapter 7](https://github.com/bitcoinbook/bitcoinbook) của Andreas Antonopoulos | Tài liệu mở, minh họa cách liên kết các block |
+| **Sơ đồ cấu trúc blockchain** | Mastering Bitcoin - Chapter 7 của Andreas Antonopoulos | Tài liệu mở, minh họa cách liên kết các block |
 | **Minh họa hàm băm** | [Khan Academy - Cryptographic Hash Functions](https://www.khanacademy.org/computing/computer-science/cryptography) | Dễ hình dung tính chất một chiều của hàm băm |
 | **Luồng giao dịch Bitcoin** | [Bitcoin.org - How Bitcoin Works](https://bitcoin.org/en/how-it-works) | Tài liệu chính thức của Bitcoin |
 | **Minh họa cây Merkle** | [Ethereum.org - Merkle Proofs](https://ethereum.org/en/developers/tutorials/merkle-proofs-for-offline-data-integrity/) | Trình bày cơ chế xác minh hiệu quả |

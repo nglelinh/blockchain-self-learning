@@ -998,7 +998,7 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 |-------------|--------|-------|
 | **Minh họa đường cong Elliptic** | [Andrea Corbellini's ECC Series](https://andrea.corbellini.name/2015/05/17/elliptic-curve-cryptography-a-gentle-introduction/) | Chuỗi bài trực quan và dễ tiếp cận về ECC |
 | **Luồng thuật toán ECDSA** | [Bitcoin Developer Guide](https://developer.bitcoin.org/devguide/transactions.html) | Hướng dẫn triển khai thực tế |
-| **Quy trình sinh khóa và địa chỉ** | [Mastering Bitcoin Ch4](https://github.com/bitcoinbook/bitcoinbook/blob/develop/ch04.asciidoc) | Đi từ khóa bí mật tới địa chỉ Bitcoin |
+| **Quy trình sinh khóa và địa chỉ** | Mastering Bitcoin Ch4 | Đi từ khóa bí mật tới địa chỉ Bitcoin |
 | **Quy trình chữ ký số** | [Practical Cryptography](http://www.crypto-it.net/eng/theory/digital-signature.html) | Minh họa từng bước |
 | **Đồ thị đường cong secp256k1** | [Desmos secp256k1](https://www.desmos.com/calculator/ialhd71we3) | Công cụ khám phá đường cong tương tác |
 
