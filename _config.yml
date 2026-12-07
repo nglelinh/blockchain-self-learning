@@ -33,10 +33,6 @@ t:
     switch_language: "Chuyển sang tiếng Anh"
     required: "Bắt buộc"
     optional: "Tùy chọn"
-# About/contact
-author:
-  name:              Nguyen Le Linh
-  email:             nglelinh@gmail.com
 
 # Gems
 plugins:
@@ -73,6 +69,8 @@ exclude:
   - tests
   - MEZON_LOGIN.md
   - "2026"
+  - README.md
+  - DEPLOYMENT.md
 
 include:
   - _routes.json
