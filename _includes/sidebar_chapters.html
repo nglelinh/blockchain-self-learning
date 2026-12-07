@@ -31,11 +31,6 @@
           {% for lesson in chapter_lessons %}
             <a class="sidebar-nav-item sidebar-lesson{% if page.url == lesson.url %} active{% endif %}" href="{{ lesson.url | absolute_url }}">
               {{ lesson.title }}
-              {% if lesson.lesson_type == 'required' %}
-                <span class="lesson-badge required">{{ site.t[nav_lang].required }}</span>
-              {% elsif lesson.lesson_type == 'optional' %}
-                <span class="lesson-badge optional">{{ site.t[nav_lang].optional }}</span>
-              {% endif %}
             </a>
           {% endfor %}
         </div>
