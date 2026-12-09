@@ -44,7 +44,7 @@ Hãy tính nhanh một phép chia đơn giản để thấy vì sao EIP-7251 là
    $$
    \frac{204\,800\text{ ETH}}{2\,048\text{ ETH/validator}} = \mathbf{100\text{ validator}}!
    $$
-3. **Hệ quả hệ thống:** Tổng lượng cổ phần bảo vệ mạng **không hề giảm một wei nào**, nhưng lưu lượng tin nhắn chứng thực P2P của tổ chức đó giảm **đúng 64 lần**! (Đồng thời, để tránh bất công cho người đặt cọc lớn, phạt slashing khởi điểm cũng được điều chỉnh tỉ lệ hợp lý, và EIP-7002 cho phép hợp đồng thông minh tầng thực thi chủ động kích hoạt lệnh rút validator không cần khóa ký đồng thuận.)
+3. **Hệ quả hệ thống:** Tổng lượng cổ phần bảo vệ mạng **không hề giảm một wei nào**, nhưng lưu lượng tin nhắn chứng thực P2P của tổ chức đó giảm **đúng 64 lần**! (Đồng thời, để tránh bất công cho người đặt cọc lớn, phạt slashing khởi điểm cũng được điều chỉnh tỷ lệ hợp lý, và EIP-7002 cho phép hợp đồng thông minh tầng thực thi chủ động kích hoạt lệnh rút validator không cần khóa ký đồng thuận.)
 
 ---
 

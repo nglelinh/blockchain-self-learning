@@ -82,7 +82,7 @@ $$
 
 **Kiểm tra lại bằng tay:** $$A x_{\text{gấp}} = 2(23) + 1(11) = 46 + 11 = 57 = b_{\text{gấp}}$$!
 - **Nếu Prover gian lận ở bước 2** (ví dụ bịa $$b_2 = 11 \neq 10$$), thì vế phải thành $$7 + 5(11) = 62 \neq 57$$ — chỉ trừ trường hợp cực hiếm $$r$$ rơi đúng nghiệm của một phương trình bậc 1 trên trường $$\mathbb{F}_p$$ (xác suất $$1/p \approx 2^{-256}$$)!
-- Nhờ cơ chế gấp siêu rẻ này (chỉ cần phép cộng vectơ và cam kết đường cong), ta có thể gấp **1 triệu bước thực thi liên tiếp** rồi chỉ chạy bộ tạo bằng chứng SNARK nặng nề **đúng 1 lần duy nhất ở bước cuối cùng**!
+- Nhờ cơ chế gấp siêu rẻ này (chỉ cần phép cộng vector và cam kết đường cong), ta có thể gấp **1 triệu bước thực thi liên tiếp** rồi chỉ chạy bộ tạo bằng chứng SNARK nặng nề **đúng 1 lần duy nhất ở bước cuối cùng**!
 
 ## 3. Góc nhìn triển khai
 

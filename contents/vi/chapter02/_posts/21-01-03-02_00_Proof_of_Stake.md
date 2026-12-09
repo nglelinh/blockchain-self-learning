@@ -20,7 +20,7 @@ Nhưng đằng sau bước nhảy ngoạn mục ấy là hàng loạt câu hỏi
 ## Kiến thức cần nhớ: Proof-of-Stake đứng trên ba trụ cột toán học – kinh tế nào?
 
 ### 1. Chọn validator có trọng số cổ phần và Ngẫu nhiên phân tán (RANDAO / VRF)
-Trong PoS, xác suất được chọn đề xuất khối tỉ lệ trực tiếp với lượng tài sản khóa đặt cọc $$s_i / S$$. Thách thức mật mã học là phải tạo ra **nguồn ngẫu nhiên công bằng không thể thao túng** (như cơ chế trộn băm **RANDAO** của Ethereum hay hàm ngẫu nhiên kiểm chứng được **VRF** của Algorand/Cardano) để không ai biết trước quá xa hoặc cố tình bỏ lượt nhằm lái kết quả xổ số về phía mình.
+Trong PoS, xác suất được chọn đề xuất khối tỷ lệ trực tiếp với lượng tài sản khóa đặt cọc $$s_i / S$$. Thách thức mật mã học là phải tạo ra **nguồn ngẫu nhiên công bằng không thể thao túng** (như cơ chế trộn băm **RANDAO** của Ethereum hay hàm ngẫu nhiên kiểm chứng được **VRF** của Algorand/Cardano) để không ai biết trước quá xa hoặc cố tình bỏ lượt nhằm lái kết quả xổ số về phía mình.
 
 ### 2. Kinh tế học răn đe: Trừng phạt Slashing và Giải quyết Nothing-at-Stake
 PoS giải quyết bài toán *Nothing-at-Stake* bằng một vũ khí mà PoW không thể có ở tầng giao thức: **Slashing** (tịch thu và đốt bỏ tài sản đặt cọc). Nếu một validator ký hai khối mâu thuẫn ở cùng một độ cao (equivocation), chính hai chữ ký số hợp lệ đó tạo thành **bằng chứng gian lận không thể chối cãi**; bất kỳ ai gửi hai chữ ký ấy lên chuỗi đều khiến tài sản đặt cọc của kẻ gian bị cắt phạt ngay lập tức!
@@ -44,7 +44,7 @@ Hãy kiểm tra cơ chế kinh tế của Ethereum PoS bằng những con số s
      (phần lớn thu nhập ổn định hằng ngày thực ra đến từ nhiệm vụ ký chứng thực *attestation* mỗi 6.4 phút, không chỉ từ đề xuất khối!).
 2. **Toán học của Phạt tương quan (Correlated Slashing) chống tấn công 1/3:**
    - Nếu chỉ 1 validator vô tình cấu hình lỗi ký đúp (lỗi kỹ thuật đơn lẻ), hình phạt tương quan gần như bằng 0 (chỉ mất khoản phạt khởi điểm nhỏ khoảng $$1/32$$ cọc) — tránh đẩy người dùng lương thiện phá sản vì sự cố phần mềm.
-   - Ngược lại, trong một cuộc tấn công có tổ chức, giả sử tỉ lệ $$\alpha$$ tổng số validator cùng ký mâu thuẫn trong cửa sổ 36 ngày. Công thức phạt tương quan của Ethereum cắt tỉ lệ $$\min(1,\ 3\alpha)$$ số dư đặt cọc!
+   - Ngược lại, trong một cuộc tấn công có tổ chức, giả sử tỷ lệ $$\alpha$$ tổng số validator cùng ký mâu thuẫn trong cửa sổ 36 ngày. Công thức phạt tương quan của Ethereum cắt tỷ lệ $$\min(1,\ 3\alpha)$$ số dư đặt cọc!
    - Để phá vỡ tính chốt khối (chốt 2 chuỗi đối nghịch), giao nhau của hai tập đại biểu $$2/3$$ buộc ít nhất **$$\alpha = \frac{1}{3}$$** tổng cổ phần phải ký đúp. Thay $$\alpha = \frac{1}{3}$$ vào công thức phạt:
      $$
      \text{Tỉ lệ bị đốt} = \min\!\Bigl(1,\ 3 \times \frac{1}{3}\Bigr) = \mathbf{100\%}!

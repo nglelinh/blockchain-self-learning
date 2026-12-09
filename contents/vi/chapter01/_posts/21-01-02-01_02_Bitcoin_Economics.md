@@ -44,10 +44,10 @@ Hãy kiểm chứng các con số cốt lõi của chính sách tiền tệ Bitc
      S_{\max} = 210\,000 \times \sum_{k=0}^{\infty} \frac{50}{2^k} = 210\,000 \times 50 \times \frac{1}{1 - 1/2} = 210\,000 \times 100 = \mathbf{21\,000\,000\text{ BTC}}!
      $$
    - (Chi tiết triển khai thực tế: vì Bitcoin chỉ chia nhỏ tới $$1\text{ satoshi} = 10^{-8}\text{ BTC}$$ và làm tròn xuống theo phép dịch bit số nguyên, sau 33 lần halving phần thưởng giảm hẳn về $$0$$ vào khoảng năm 2140, nên tổng cung thực tế xấp xỉ $$20\,999\,999.9769\text{ BTC}$$.)
-2. **Tính tay tỉ lệ lạm phát nguồn cung sau Halving lần 4 (tháng 4/2024):**
+2. **Tính tay tỷ lệ lạm phát nguồn cung sau Halving lần 4 (tháng 4/2024):**
    - Phần thưởng hiện tại: $$\frac{50}{2^4} = \mathbf{3.125\text{ BTC/khối}}$$.
    - Với trung bình $$144$$ khối/ngày ($$24 \times 6$$), lượng BTC đúc mới mỗi ngày là $$144 \times 3.125 = 450\text{ BTC}$$, tức khoảng $$450 \times 365 = 164\,250\text{ BTC/năm}$$.
-   - Chia cho lượng cung đang lưu hành khoảng $$19.7\text{ triệu BTC}$$, tỉ lệ lạm phát nguồn cung hằng năm chỉ còn:
+   - Chia cho lượng cung đang lưu hành khoảng $$19.7\text{ triệu BTC}$$, tỷ lệ lạm phát nguồn cung hằng năm chỉ còn:
      $$
      \frac{164\,250}{19\,700\,000} \approx \mathbf{0.83\%/\text{năm}}
      $$

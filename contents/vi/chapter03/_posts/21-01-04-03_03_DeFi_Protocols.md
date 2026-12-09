@@ -44,7 +44,7 @@ Hãy tự tay tính hai phép tính quan trọng mà mọi nhà đầu tư và k
    - Lượng USDC Alice thực nhận: $$\Delta y = 300\,000 - 272\,727.27 = \mathbf{27\,272.73\text{ USDC}}$$.
    - Giá thực khớp trung bình chỉ là $$2\,727.27\text{ USDC/ETH}$$ — Alice chịu **độ trượt giá $$\frac{3\,000 - 2\,727.27}{3\,000} \approx 9.09\%$$** vì lệnh bán chiếm tới 10% độ sâu bể! (Và giá mới trong bể lập tức tụt xuống $$P_1 = \frac{272\,727.27}{110} \approx 2\,479.34\text{ USDC/ETH}$$.)
 2. **Tính Tổn thất tạm thời (Impermanent Loss) khi giá ETH tăng gấp 4 lần ($$r = 4$$):**
-   - Ban đầu Bob nạp 1 ETH + 3.000 USDC (tổng 6.000 USD). Khi giá ETH bên ngoài tăng gấp 4 lên 12.000 USDC, các bot chênh lệch giá (arbitrage) mua ETH giá rẻ từ bể cho đến khi tỉ lệ mới thỏa $$y/x = 12\,000$$ và $$xy = 3\,000 \implies x_{\text{mới}} = 0.5\text{ ETH},\ y_{\text{mới}} = 6\,000\text{ USDC}$$.
+   - Ban đầu Bob nạp 1 ETH + 3.000 USDC (tổng 6.000 USD). Khi giá ETH bên ngoài tăng gấp 4 lên 12.000 USDC, các bot chênh lệch giá (arbitrage) mua ETH giá rẻ từ bể cho đến khi tỷ lệ mới thỏa $$y/x = 12\,000$$ và $$xy = 3\,000 \implies x_{\text{mới}} = 0.5\text{ ETH},\ y_{\text{mới}} = 6\,000\text{ USDC}$$.
    - Giá trị phần góp của Bob trong bể lúc này: $$0.5 \times 12\,000 + 6\,000 = \mathbf{12\,000\text{ USD}}$$.
    - Nếu Bob chỉ ngồi yên giữ (HODL) 1 ETH + 3.000 USDC ban đầu: $$1 \times 12\,000 + 3\,000 = \mathbf{15\,000\text{ USD}}$$.
    - Bob bị hụt mất $$\frac{12\,000 - 15\,000}{15\,000} = \mathbf{-20\%}$$ — khớp chính xác công thức tổng quát:

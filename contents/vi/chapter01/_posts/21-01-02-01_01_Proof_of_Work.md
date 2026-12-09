@@ -28,7 +28,7 @@ Vì SHA-256 hoạt động như một hàm ngẫu nhiên đồng đều (random 
 Tốc độ băm (hashrate) toàn cầu tăng giảm liên tục theo giá điện và phần cứng ASIC. Cứ sau đúng **2.016 khối** (lý tưởng là $$2\,016 \times 10\text{ phút} = 14\text{ ngày} = 1\,209\,600\text{ giây}$$), mọi nút Bitcoin tự động so sánh thời gian thực tế $$T_{\text{thực}}$$ với 2 tuần chuẩn rồi cập nhật mục tiêu: $$\text{Target}_{\text{mới}} = \text{Target}_{\text{cũ}} \times \frac{T_{\text{thực}}}{14\text{ ngày}}$$ (giới hạn biến động tối đa 4 lần mỗi chu kỳ để chống thao túng).
 
 ### 3. Bài toán con bạc phá sản và An ninh xác suất (Tấn công 51%)
-Trong Chương 11 của whitepaper Bitcoin, Satoshi mô hình hóa cuộc đua giữa chuỗi trung thực (tỉ lệ hashrate $$p$$) và kẻ tấn công chi tiêu gấp đôi đào bí mật (tỉ lệ $$q = 1 - p$$) bằng **bước đi ngẫu nhiên (Gambler's Ruin)** kết hợp phân phối Poisson. Kết quả chứng minh rằng chỉ cần $$q < 0.5$$, xác suất kẻ tấn công bắt kịp sau $$z$$ khối xác nhận **giảm theo hàm mũ về 0**!
+Trong Chương 11 của whitepaper Bitcoin, Satoshi mô hình hóa cuộc đua giữa chuỗi trung thực (tỷ lệ hashrate $$p$$) và kẻ tấn công chi tiêu gấp đôi đào bí mật (tỷ lệ $$q = 1 - p$$) bằng **bước đi ngẫu nhiên (Gambler's Ruin)** kết hợp phân phối Poisson. Kết quả chứng minh rằng chỉ cần $$q < 0.5$$, xác suất kẻ tấn công bắt kịp sau $$z$$ khối xác nhận **giảm theo hàm mũ về 0**!
 
 ---
 

@@ -42,7 +42,7 @@ Tại sao chỉ hỏi đúng $$k = 20$$ hàng xóm ngẫu nhiên trong một m�
      $$
      P(X_{\text{Xanh}} \ge 14) = \sum_{j=14}^{20} \binom{20}{j} (0.4)^j (0.6)^{20-j} \approx \mathbf{0.65\%}!
      $$
-3. **Hiệu ứng khuếch đại (Quả cầu tuyết):** Chỉ cần một độ lệch ban đầu khiêm tốn $$60/40$$, tỉ lệ nút chuyển sang Đỏ đã lớn gấp **gần 40 lần** tỉ lệ nút chuyển sang Xanh! Ngay ở vòng kế tiếp, tỉ lệ Đỏ vọt lên $$> 70\%$$, khiến xác suất ra $$\ge 14$$ Đỏ tăng lên $$> 60\%$$ trong khi Xanh rớt xuống dưới $$0.03\%$$!
+3. **Hiệu ứng khuếch đại (Quả cầu tuyết):** Chỉ cần một độ lệch ban đầu khiêm tốn $$60/40$$, tỷ lệ nút chuyển sang Đỏ đã lớn gấp **gần 40 lần** tỷ lệ nút chuyển sang Xanh! Ngay ở vòng kế tiếp, tỷ lệ Đỏ vọt lên $$> 70\%$$, khiến xác suất ra $$\ge 14$$ Đỏ tăng lên $$> 60\%$$ trong khi Xanh rớt xuống dưới $$0.03\%$$!
 4. **Độ chắc chắn cuối cùng:** Nếu một nút thấy cùng một màu thắng liên tiếp $$\beta = 20$$ vòng liền, nút đó chốt khối vĩnh viễn. Tổng số gói tin mỗi nút chỉ là $$O(k\log n)$$ — độc lập gần hoàn toàn với kích thước khổng lồ của mạng lưới!
 
 ---
