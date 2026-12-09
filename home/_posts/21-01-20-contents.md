@@ -2,60 +2,50 @@
 layout: post
 title: Course Contents
 chapter: home
-order: 1
-owner: Blockchain Course
+order: 2
 ---
 
-A comprehensive introduction to Blockchain, covering neural network fundamentals, modern architectures (CNNs, RNNs, Transformers), training techniques, generative models, and practical applications in computer vision, natural language processing, and beyond.
+# Tổng quan 8 chương (40 bài học)
 
-# Course Objectives
+Khóa học gồm **8 chương** (Chương 00 đến 07, 40 bài giảng tiếng Việt), đi từ nền tảng hệ phân tán và mật mã học đến kiến trúc Layer-1, Layer-2, Zero-Knowledge Proofs và tương tác đa chuỗi.
 
-- Provide students with fundamental knowledge of Blockchain theory and practice to support their study and research in data science and AI.
+---
 
-- Enable students to understand, implement, and train deep neural networks from scratch and using modern frameworks.
+## Phần I. Nền tảng, Đồng thuận và Kiến trúc Layer-1 (Chương 00–03)
 
-- Develop skills in applying Blockchain to real-world problems across various domains including computer vision, NLP, and reinforcement learning.
+### [Chương 00: Nền tảng Blockchain và Hệ phân tán]({{ site.baseurl }}/contents/vi/chapter00/) (5 bài)
+Sổ cái phân tán, định lý bất khả FLP và bài toán các tướng Byzantine, hàm băm mật mã (SHA-256), cây Merkle, chữ ký số và nền tảng Web3 hiện đại.
 
-- Prepare students to read and implement cutting-edge research papers and contribute to the advancement of Blockchain.
+### [Chương 01: Kiến trúc Bitcoin và Proof-of-Work]({{ site.baseurl }}/contents/vi/chapter01/) (4 bài)
+Mô hình UTXO, cơ chế đào khối bằng Proof-of-Work ($$2^{32}$$ phép thử mỗi nonce), phân tích tấn công 51%, chính sách phát hành tiền tệ và lý thuyết trò chơi của thợ đào.
 
-## Optional modern path (2022–2026)
+### [Chương 02: Các cơ chế đồng thuận nâng cao]({{ site.baseurl }}/contents/vi/chapter02/) (4 bài)
+Proof-of-Stake (kinh tế đặt cọc và *slashing*), đồng thuận dung sai lỗi Byzantine (**PBFT, Tendermint, HotStuff**), Proof-of-Space, Proof-of-Authority và các mô hình lai.
 
-Each Vietnamese content chapter (00–07) now has one **optional** lesson `XX.99` (badge: Tùy chọn) plus a one-sentence pointer on the chapter landing page. These notes cite recent EIPs, research papers, and production L2/ZK systems. They do **not** replace the required theory lectures. An English theory track is not present on `main`, so optional lessons are Vietnamese-only.
+### [Chương 03: Ethereum và Hợp đồng thông minh]({{ site.baseurl }}/contents/vi/chapter03/) (5 bài)
+Mô hình tài khoản Ethereum, kiến trúc máy ảo **EVM**, cơ chế tính gas, lập trình Solidity, chuẩn token và thiết kế hệ thống DeFi cơ bản.
 
-## Main Textbooks
+---
 
-### Primary References
+## Phần II. Mở rộng Quy mô, Quyền riêng tư và Đa chuỗi (Chương 04–07)
 
-Beginner / Conceptual
+### [Chương 04: Khả năng mở rộng và Giải pháp Layer-2]({{ site.baseurl }}/contents/vi/chapter04/) (4 bài)
+Bộ ba bất khả (*Scalability Trilemma*), kiến trúc **Optimistic Rollups** và **ZK-Rollups**, phân mảnh dữ liệu (*Sharding*) và các cải tiến giai đoạn 2022–2026 (EIP-4844 blobs, PeerDAS, Fault Proofs).
 
-The Basics of Bitcoins and Blockchains by Antony Lewis — A clear, non-technical introduction to cryptocurrencies + blockchain. 
-MIT OpenCourseWare
-+3
-Investopedia
-+3
-insights.btoes.com
-+3
+### [Chương 05: Quyền riêng tư và Bảo mật Blockchain]({{ site.baseurl }}/contents/vi/chapter05/) (7 bài)
+Ẩn danh vs quyền riêng tư thực sự, **Chứng minh không tiết lộ thông tin (Zero-Knowledge Proofs)**, mô hình zk-SNARKs/zk-STARKs, phân tích lỗ hổng hợp đồng thông minh (reentrancy, oracle manipulation) và kiểm thử an toàn.
 
-Blockchain Basics: A Non‑Technical Introduction in 25 Steps by Daniel Drescher — Designed for someone with little or no technical background. 
-Metana
+### [Chương 06: Khả năng tương tác đa chuỗi]({{ site.baseurl }}/contents/vi/chapter06/) (4 bài)
+Giao tiếp liên chuỗi (*Cross-chain communication*), mô hình tin cậy của cầu nối blockchain (*Bridges*), và kiến trúc hệ sinh thái Polkadot (Relay Chain/Parachains) cùng Cosmos (IBC).
 
-Blockchain Revolution: How the Technology Behind Bitcoin and Other Cryptocurrencies is Changing the World by Don & Alex Tapscott — Helps you understand how blockchain might impact business, society, etc. 
-Metana
-+1
+### [Chương 07: Chủ đề nâng cao và Tương lai Web3]({{ site.baseurl }}/contents/vi/chapter07/) (7 bài)
+Tổ chức tự trị phi tập trung (**DAO**), quyền sở hữu số (NFTs), hạ tầng lưu trữ và lập chỉ mục phi tập trung (IPFS, The Graph), Account Abstraction và định hướng phát triển Web3.
 
-Intermediate / Technical
+---
 
-Mastering Blockchain: Inner Workings of Blockchain, from Cryptography and Decentralized Identities, to DeFi, NFTs and Web3 by Imran Bashir — Covers a good chunk of the technical internals (cryptography, consensus, DApps). 
-techtarget.com
-+1
+## Tài liệu tham khảo chuẩn mực
 
-Blockchain in Action by Bina Ramamurthy — Geared toward actually building decentralized applications, with code and smart-contract examples. 
-Manning Publications
-
-Business / Legal / Strategic
-
-The Business Blockchain: Promise, Practice, and Application of the Next Internet Technology by William Mougayar — How blockchain can apply to business models, strategy. 
-Goodreads
-
-Blockchain and the Law: The Rule of Code by Primavera De Filippi & Aaron Wright — A deep dive into legal, governance, regulatory dimensions of blockchain. 
-Metana
+- Satoshi Nakamoto, *Bitcoin: A Peer-to-Peer Electronic Cash System* (2008); Vitalik Buterin, *Ethereum Whitepaper* (2013).
+- Arvind Narayanan et al., *Bitcoin and Cryptocurrency Technologies*, Princeton University Press, 2016.
+- Andreas M. Antonopoulos, *Mastering Bitcoin* và *Mastering Ethereum*, O'Reilly Media.
+- Christian Cachin, Rachid Guerraoui, Luís Rodrigues, *Introduction to Reliable and Secure Distributed Programming*, Springer.
