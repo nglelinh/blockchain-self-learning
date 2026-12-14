@@ -61,7 +61,7 @@ Nếu xem blockchain như một công trình xây dựng, thì **hàm băm mật
 
 Một **hàm băm (hash function)** là thuật toán toán học nhận đầu vào có độ dài bất kỳ và trả về đầu ra có độ dài cố định, gọi là **giá trị băm (hash)**, **bản tóm tắt (digest)** hoặc **dấu vân tay số (fingerprint)**. Chẳng hạn, SHA-256 (Secure Hash Algorithm 256-bit) — thuật toán băm được Bitcoin sử dụng — luôn cho ra kết quả dài 256 bit (32 byte), bất kể đầu vào chỉ dài 1 byte hay 1 gigabyte.
 
-Tuy nhiên, không phải mọi hàm băm đều là **hàm băm mật mã**. Để đáp ứng yêu cầu bảo mật mật mã học, một hàm băm phải thỏa mãn ba tính chất Điểm chính:
+Tuy nhiên, không phải mọi hàm băm đều là **hàm băm mật mã**. Để đáp ứng yêu cầu bảo mật mật mã học, một hàm băm phải thỏa mãn ba tính chất quan trọng:
 
 **1. Kháng tiền ảnh (Pre-image Resistance / Tính một chiều)**:
 Cho trước một giá trị băm $$ h $$, việc tìm ra bất kỳ thông điệp $$ m $$ nào sao cho $$ H(m) = h $$ là bất khả thi về mặt tính toán. Tính chất "một chiều" này giống như việc pha cà phê sữa: thao tác trộn hai thành phần rất dễ dàng, nhưng tách ngược lại thành cà phê và sữa riêng biệt sau khi đã trộn gần như không thể thực hiện.
