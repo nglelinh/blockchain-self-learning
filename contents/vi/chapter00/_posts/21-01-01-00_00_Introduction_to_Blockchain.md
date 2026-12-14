@@ -698,7 +698,7 @@ Blockchain:      DAG:
 |-------|------|-----------|--------------|
 | **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Giới thiệu blockchain và đồng thuận Proof-of-Work, giải quyết bài toán chi tiêu gấp đôi |
 | **"Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform"** | 2014 | Vitalik Buterin | Mở rộng blockchain thành nền tảng lập trình hỗ trợ hợp đồng thông minh |
-| **"Practical Byzantine Fault Tolerance"** | 1999 | Miguel Castro, Barbara Liskov | Làm cơ sở cho các thuật toán đồng thuận chịu lỗi Byzantine thực tế (PBFT) |
+| **"Practical Byzantine Fault Tolerance"** | 1999 | Miguel Castro, Barbara Liskov | Mở đường cho các thuật toán đồng thuận chịu lỗi Byzantine thực tế (PBFT) |
 | **"The Byzantine Generals Problem"** | 1982 | Leslie Lamport, Robert Shostak, Marshall Pease | Hình thức hóa bài toán chịu lỗi Byzantine |
 | **"Merkle Tree"** (khái niệm) | 1979 | Ralph Merkle | Đề xuất cấu trúc cây băm giúp xác minh dữ liệu hiệu quả |
 | **"Secure Hash Standard (SHS)"** | 2015 | NIST FIPS 180-4 | Đặc tả chuẩn của thuật toán SHA-256 |

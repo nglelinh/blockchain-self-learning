@@ -976,8 +976,8 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 | **"New Directions in Cryptography"** | 1976 | Diffie, Hellman | Khởi xướng khái niệm mật mã khóa công khai |
 | **"A Method for Obtaining Digital Signatures"** | 1978 | Rivest, Shamir, Adleman | Thuật toán RSA — hệ mật khóa công khai thực tiễn đầu tiên |
 | **"A Digital Signature Based on a Conventional Encryption Function"** | 1987 | Ralph Merkle | Lược đồ chữ ký Merkle |
-| **"Elliptic Curve Cryptosystems"** | 1985 | Neal Koblitz | Làm cơ sở cho mật mã đường cong elliptic (ECC) |
-| **"Elliptic Curve Discrete Logarithm Problem"** | 1985 | Victor Miller | Làm cơ sở cho mật mã đường cong elliptic (ECC) |
+| **"Elliptic Curve Cryptosystems"** | 1985 | Neal Koblitz | Mở đường cho mật mã đường cong elliptic (ECC) |
+| **"Elliptic Curve Discrete Logarithm Problem"** | 1985 | Victor Miller | Mở đường cho mật mã đường cong elliptic (ECC) |
 | **"Digital Signature Standard (DSS)"** | 1994 | NIST FIPS 186 | Chuẩn hóa thuật toán DSA và ECDSA |
 | **"SEC 2: Recommended Elliptic Curve Domain Parameters"** | 2010 | SECG | Đặc tả tham số đường cong `secp256k1` dùng trong Bitcoin |
 | **"Deterministic Usage of DSA and ECDSA"** | 2013 | RFC 6979 | Chuẩn sinh `nonce` tất định an toàn |

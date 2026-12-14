@@ -67,7 +67,7 @@ Ngày 13/8/2024, NIST chính thức ban hành ba tiêu chuẩn hậu lượng t�
 
 ### Giải thích: tự tay kiểm tra cơ chế Gấp (Folding) hai bài toán thành một trong Nova
 
-Tại sao **Folding** lại thay đổi lớn tính toán kiểm chứng tăng dần (IVC — *Incrementally Verifiable Computation*)? Hãy thử trực tiếp trên hai hệ phương trình tuyến tính siêu nhỏ (mô hình thu gọn của R1CS):
+Tại sao **Folding** lại làm thay đổi hẳn tính toán kiểm chứng tăng dần (IVC — *Incrementally Verifiable Computation*)? Hãy thử trực tiếp trên hai hệ phương trình tuyến tính siêu nhỏ (mô hình thu gọn của R1CS):
 
 - **Bước 1 hợp lệ:** $$A x_1 = b_1$$ với $$A = \begin{pmatrix}2 & 1\end{pmatrix}$$, nghiệm $$x_1 = \begin{pmatrix}3\\ 1\end{pmatrix} \;\Longrightarrow\; b_1 = 2(3) + 1(1) = 7$$.
 - **Bước 2 hợp lệ:** $$A x_2 = b_2$$ với cùng ma trận $$A$$, nghiệm $$x_2 = \begin{pmatrix}4\\ 2\end{pmatrix} \;\Longrightarrow\; b_2 = 2(4) + 1(2) = 10$$.

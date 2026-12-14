@@ -58,7 +58,7 @@ Chỉ trong 6 bước ngăn xếp hoàn toàn tất định, mọi nút trên to
 
 ## 1. Tổng quan về khái niệm
 
-Ngày 31 tháng 10 năm 2008, giữa bối cảnh khủng hoảng tài chính toàn cầu, một cá nhân hoặc nhóm tác giả ẩn danh lấy bút danh **Satoshi Nakamoto** đã công bố whitepaper *"Bitcoin: A Peer-to-Peer Electronic Cash System"* trên một diễn đàn thư điện tử về mật mã học. Tài liệu dài 9 trang này làm cơ sở cho sự ra đời của hệ thống tiền điện tử phi tập trung đầu tiên vận hành ổn định trong thực tế.
+Ngày 31 tháng 10 năm 2008, giữa bối cảnh khủng hoảng tài chính toàn cầu, một cá nhân hoặc nhóm tác giả ẩn danh lấy bút danh **Satoshi Nakamoto** đã công bố whitepaper *"Bitcoin: A Peer-to-Peer Electronic Cash System"* trên một diễn đàn thư điện tử về mật mã học. Tài liệu dài 9 trang này mở đường cho sự ra đời của hệ thống tiền điện tử phi tập trung đầu tiên vận hành ổn định trong thực tế.
 
 Bitcoin giải quyết bài toán chi tiêu gấp đôi (double-spending) mà không cần bên thứ ba tin cậy. Trước Bitcoin, các nỗ lực xây dựng tiền mặt số (digital cash) đều gặp một trong hai rào cản chính:
 1. Phụ thuộc vào một cơ quan vận hành tập trung (như e-gold, DigiCash) nên dễ bị đóng cửa hoặc kiểm soát.
@@ -989,7 +989,7 @@ Một số BIP nền tảng:
 
 | Bài báo | Năm | Tác giả | Đóng góp chính |
 |-------|------|-----------|--------------|
-| **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Whitepaper gốc làm cơ sở cho Bitcoin |
+| **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Whitepaper gốc mở đường cho Bitcoin |
 | **"Hashcash - A Denial of Service Counter-Measure"** | 2002 | Adam Back | Cơ chế Proof-of-Work tiền thân |
 | **"B-Money"** | 1998 | Wei Dai | Thiết kế khái niệm tiền mã hóa phân tán |
 | **"Bit Gold"** | 2005 | Nick Szabo | Ý tưởng tiền thân của Bitcoin |
