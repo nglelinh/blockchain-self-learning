@@ -75,7 +75,7 @@ Giao thức Ordinals (Casey Rodarmor, 2023) đánh số từng satoshi và nhún
 
 Điểm chính cần nắm không phải là câu chuyện NFT mà là cơ chế: sự kết hợp giữa *UTXO và ưu đãi trọng số witness* đã mở ra một thị trường lưu trữ dữ liệu ngoài dự kiến ban đầu của whitepaper năm 2008, trong khi trò chơi đấu giá phí và điều chỉnh độ khó vẫn là yếu tố quyết định giao dịch nào được đưa vào block.
 
-### 2.4. assumeUTXO và cluster mempool: Nút Bitcoin dưới cách nhìn hệ thống phân tán
+### 2.4. assumeUTXO và cluster mempool: Nút Bitcoin theo cách nhìn hệ thống phân tán
 
 Cơ chế **assumeUTXO** (triển khai dần trong Bitcoin Core giai đoạn 2023–2025) cho phép nút mới tải một bản chụp nhanh (snapshot) tập UTXO đã được cam kết để bắt kịp ngay đầu chuỗi hiện tại, *song song* với quá trình xác minh ngầm toàn bộ lịch sử từ khối nguyên thủy. Đây là cách tiếp cận tương tự điểm kiểm tra có chủ đích: không thay đổi cơ chế PoW mà chỉ thay đổi *trình tự đồng bộ hóa*.
 

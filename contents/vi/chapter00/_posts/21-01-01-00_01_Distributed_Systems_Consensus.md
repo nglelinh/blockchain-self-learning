@@ -58,7 +58,7 @@ Tại sao hệ thống chịu lỗi Byzantine lại cần đúng $$3f + 1$$ nút
 
 ## 1. Tổng quan về khái niệm
 
-Để hiểu sâu cơ chế vận hành của blockchain, trước hết cần nắm vững **hệ thống phân tán (distributed systems)** — nền tảng lý thuyết mà blockchain được xây dựng trên đó. Một hệ thống phân tán là tập hợp các máy tính độc lập kết nối với nhau qua mạng, phối hợp để thực hiện một mục tiêu chung sao cho từ cách nhìn của người dùng cuối, toàn bộ hệ thống hoạt động như một thực thể thống nhất.
+Để hiểu sâu cơ chế vận hành của blockchain, trước hết cần nắm vững **hệ thống phân tán (distributed systems)** — nền tảng lý thuyết mà blockchain được xây dựng trên đó. Một hệ thống phân tán là tập hợp các máy tính độc lập kết nối với nhau qua mạng, phối hợp để thực hiện một mục tiêu chung sao cho theo cách nhìn của người dùng cuối, toàn bộ hệ thống hoạt động như một thực thể thống nhất.
 
 Bài toán chính của hệ thống phân tán là **sự đồng thuận (consensus)**: làm thế nào để nhiều máy tính độc lập — vốn có thể gặp sự cố bất kỳ lúc nào, chịu độ trễ mạng hoặc thậm chí hành xử ác ý — vẫn có thể thống nhất về cùng một giá trị hay trạng thái duy nhất?
 

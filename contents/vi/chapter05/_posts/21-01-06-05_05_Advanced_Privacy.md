@@ -101,7 +101,7 @@ Giả sử Alice đang nắm một đầu vào **10 đồng** (đã được ni�
 
 1. **Bước 1 — Niêm phong hai đầu ra:**
    - Cho Bob ($$v_1 = 7$$): Alice chọn ngẫu nhiên $$r_1 = 2$$ và tính $$C_1 = 7G + 2H$$.
-   - Tiền thối ($$v_2 = 3$$): Alice chọn hợp lý $$r_2 = r_{\text{in}} - r_1 = 5 - 2 = 3$$ và tính $$C_2 = 3G + 3H$$.
+   - Tiền thối ($$v_2 = 3$$): Alice chọn đúng $$r_2 = r_{\text{in}} - r_1 = 5 - 2 = 3$$ và tính $$C_2 = 3G + 3H$$.
    - Alice chỉ đăng 3 điểm đường cong $$(C_{\text{in}}, C_1, C_2)$$ lên blockchain — **không hề công bố các con số $$10, 7, 3$$!**
 
 2. **Bước 2 — Nút mạng kiểm tra cân bằng kế toán mà không biết số tiền:**
