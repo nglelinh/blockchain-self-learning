@@ -14,7 +14,7 @@ lesson_type: optional
 
 > Bài này là **tùy chọn**, **không** viết lại các kiến thức về UTXO, Script, điều chỉnh độ khó hay lý thuyết trò chơi của phí giao dịch. Nội dung dưới đây chỉ ra những hệ thống *đã triển khai hoặc đang đặc tả* dựa trên chính kiến trúc Bitcoin mà Chapter 01 đã trình bày.
 
-Nhiều người từng nghĩ Bitcoin là một "hóa thạch số" đóng băng từ năm 2009 và không thể tiến hóa thêm. Thực tế giai đoạn **2022–2026** chứng minh điều ngược lại: ngay cả khi tầng đồng thuận cốt lõi (PoW, UTXO, quy tắc 21 triệu BTC) gần như giữ nguyên bất biến để bảo vệ độ tin cậy, bốn lớp bao quanh nó đã trải qua bước nhảy vọt đáng kinh ngạc — từ **BIP-324** mã hóa toàn bộ đường truyền P2P chống nghe lén, **BitVM / BitVM2** đưa khả năng kiểm chứng tính toán tổng quát lên Script mà không cần sửa giao thức, **Ordinals / Inscriptions** khai thác phần witness thành không gian xuất bản dữ liệu, cho đến **assumeUTXO** rút ngắn thời gian khởi chạy nút đầy đủ từ nhiều ngày xuống vài phút.
+Nhiều người từng nghĩ Bitcoin là một "hóa thạch số" đóng băng từ năm 2009 và không thể tiến hóa thêm. Thực tế giai đoạn **2022–2026** chứng minh điều ngược lại: ngay cả khi tầng đồng thuận chính (PoW, UTXO, quy tắc 21 triệu BTC) gần như giữ nguyên bất biến để bảo vệ độ tin cậy, bốn lớp bao quanh nó đã trải qua bước nhảy vọt đáng kinh ngạc — từ **BIP-324** mã hóa toàn bộ đường truyền P2P chống nghe lén, **BitVM / BitVM2** đưa khả năng kiểm chứng tính toán tổng quát lên Script mà không cần sửa giao thức, **Ordinals / Inscriptions** khai thác phần witness thành không gian xuất bản dữ liệu, cho đến **assumeUTXO** rút ngắn thời gian khởi chạy nút đầy đủ từ nhiều ngày xuống vài phút.
 
 ---
 
@@ -53,7 +53,7 @@ Nâng cấp Taproot (BIP-340/341/342, kích hoạt tháng 11 năm 2021) đóng v
 ![Cấu trúc block Bitcoin — UTXO/Script vẫn là lớp BitVM và BIP-324 bám vào](https://upload.wikimedia.org/wikipedia/commons/5/55/Bitcoin_Block_Data.svg)
 *Nguồn: [Wikimedia Commons — Bitcoin block data](https://commons.wikimedia.org/wiki/File:Bitcoin_Block_Data.svg)*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. BIP-324: Giao thức truyền tải v2, không phải đồng thuận mới
 
@@ -73,15 +73,15 @@ Bài học kiến trúc rút ra: Bitcoin không cần EVM để *xác minh* các
 
 Giao thức Ordinals (Casey Rodarmor, 2023) đánh số từng satoshi và nhúng dữ liệu tùy ý vào phần witness của giao dịch Taproot. Về mặt kỹ thuật, đây là hệ quả trực tiếp của thiết kế SegWit kết hợp Taproot, khi dữ liệu witness được tính trọng số giảm giá và không nằm trong phần tính `txid`. Về mặt kinh tế, hiện tượng này tạo ra cú sốc nhu cầu cho thị trường phí mà bài 01.02 đã phân tích, khi không gian khối phát sinh thêm nhu cầu phi thanh toán. Bitcoin Core không chặn inscriptions ở tầng đồng thuận; các tranh luận chủ yếu xoay quanh chính sách mempool (như tham số `datacarrier` và giới hạn kích thước dữ liệu witness).
 
-Điểm cốt lõi cần nắm không phải là câu chuyện NFT mà là cơ chế: sự kết hợp giữa *UTXO và ưu đãi trọng số witness* đã mở ra một thị trường lưu trữ dữ liệu ngoài dự kiến ban đầu của whitepaper năm 2008, trong khi trò chơi đấu giá phí và điều chỉnh độ khó vẫn là yếu tố quyết định giao dịch nào được đưa vào block.
+Điểm chính cần nắm không phải là câu chuyện NFT mà là cơ chế: sự kết hợp giữa *UTXO và ưu đãi trọng số witness* đã mở ra một thị trường lưu trữ dữ liệu ngoài dự kiến ban đầu của whitepaper năm 2008, trong khi trò chơi đấu giá phí và điều chỉnh độ khó vẫn là yếu tố quyết định giao dịch nào được đưa vào block.
 
-### 2.4. assumeUTXO và cluster mempool: Nút Bitcoin dưới góc nhìn hệ thống phân tán
+### 2.4. assumeUTXO và cluster mempool: Nút Bitcoin dưới cách nhìn hệ thống phân tán
 
 Cơ chế **assumeUTXO** (triển khai dần trong Bitcoin Core giai đoạn 2023–2025) cho phép nút mới tải một bản chụp nhanh (snapshot) tập UTXO đã được cam kết để bắt kịp ngay đầu chuỗi hiện tại, *song song* với quá trình xác minh ngầm toàn bộ lịch sử từ khối nguyên thủy. Đây là cách tiếp cận tương tự điểm kiểm tra có chủ đích: không thay đổi cơ chế PoW mà chỉ thay đổi *trình tự đồng bộ hóa*.
 
 Trong khi đó, **cluster mempool** (thiết kế giai đoạn 2023–2025 theo lộ trình tích hợp vào Bitcoin Core) mô hình hóa mempool thành các cụm đồ thị phụ thuộc cha — con (ancestor/descendant), giúp chọn gói giao dịch tối ưu phí tốt hơn so với thuật toán tính điểm tổ tiên truyền thống. Cả hai đều là cải tiến kỹ thuật hệ thống trên kiến trúc bài 01.00, không làm thay đổi cơ chế đồng thuận.
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Một cầu nối BitVM2 không gửi BTC vào một hợp đồng kiểu EVM. Thay vào đó, đơn vị vận hành và ủy ban ký trước một tập giao dịch xử lý tranh chấp; người dùng khóa UTXO vào một script mà *bất kỳ ai* cũng có thể gửi bằng chứng phản biện nếu kết quả đầu ra sai lệch. Khi tất cả các bên hành xử trung thực, dấu vết trên chuỗi rất nhỏ — đúng với nguyên lý ở bài 01.00 rằng Bitcoin Script đóng vai trò bộ xác minh chứ không phải máy tính đa dụng.
 

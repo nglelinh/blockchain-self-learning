@@ -52,20 +52,20 @@ Hãy tính nhanh hai phép nhân để thấy vì sao Ethereum *bắt buộc* ph
 
 ## 1. Vì sao chương nền tảng vẫn cần thiết — và điều gì đã thay đổi
 
-Ba trụ cột của Chapter 00 — đồng thuận phân tán, hàm băm/cây Merkle và chữ ký số — không hề bị thay thế; điều thay đổi là *hình thức triển khai thực tế* của chúng. Một block Ethereum sau nâng cấp Dencun không chỉ gồm phần đầu khối, danh sách giao dịch và Merkle root, mà còn mang theo **blob** (EIP-4844) để các nút cam kết và lưu trữ tạm thời. Một tài khoản cũng không còn chỉ là cặp khóa ECDSA trên `secp256k1`: EIP-7702 cho phép tài khoản sở hữu bên ngoài (EOA) *ủy quyền tạm thời* cho mã hợp đồng thông minh. Tương tự, chứng thực của trình xác thực (validator) không còn là từng chữ ký ECDSA riêng lẻ mà chuyển sang dùng **BLS12-381** trên beacon chain để gộp hàng nghìn chứng thực thành một chữ ký gọn nhẹ.
+Ba phần chính của Chapter 00 — đồng thuận phân tán, hàm băm/cây Merkle và chữ ký số — không hề bị thay thế; điều thay đổi là *hình thức triển khai thực tế* của chúng. Một block Ethereum sau nâng cấp Dencun không chỉ gồm phần đầu khối, danh sách giao dịch và Merkle root, mà còn mang theo **blob** (EIP-4844) để các nút cam kết và lưu trữ tạm thời. Một tài khoản cũng không còn chỉ là cặp khóa ECDSA trên `secp256k1`: EIP-7702 cho phép tài khoản sở hữu bên ngoài (EOA) *ủy quyền tạm thời* cho mã hợp đồng thông minh. Tương tự, chứng thực của trình xác thực (validator) không còn là từng chữ ký ECDSA riêng lẻ mà chuyển sang dùng **BLS12-381** trên beacon chain để gộp hàng nghìn chứng thực thành một chữ ký gọn nhẹ.
 
-Nếu các bài cốt lõi của Chapter 00 giới thiệu hàm băm như dấu vân tay số, cây Merkle như bằng chứng thành viên và chữ ký số như cơ chế ủy quyền, thì bài học này trình bày ba biến thể sản xuất của chính các ý tưởng đó: cam kết đa thức (Verkle / KZG), tính sẵn có dữ liệu tạm thời (blobs) và chữ ký có thể gộp (BLS).
+Nếu các bài phần chính của Chapter 00 giới thiệu hàm băm như dấu vân tay số, cây Merkle như bằng chứng thành viên và chữ ký số như cơ chế ủy quyền, thì bài học này trình bày ba biến thể sản xuất của chính các ý tưởng đó: cam kết đa thức (Verkle / KZG), tính sẵn có dữ liệu tạm thời (blobs) và chữ ký có thể gộp (BLS).
 
 ![Cấu trúc block Bitcoin — điểm xuất phát cho mọi “block” sau này](https://upload.wikimedia.org/wikipedia/commons/5/55/Bitcoin_Block_Data.svg)
 *Nguồn: [Wikimedia Commons — Bitcoin block data](https://commons.wikimedia.org/wiki/File:Bitcoin_Block_Data.svg)*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. Từ cây Merkle tới cây Verkle và cam kết KZG
 
 Cây Merkle trong bài 00.02 cho phép chứng minh giao dịch $$T$$ nằm trong block bằng một đường dẫn gồm $$O(\log n)$$ giá trị băm. Cây Verkle (Kuszmaul 2018; Dankrad Feist và nhóm nghiên cứu Ethereum giai đoạn 2021–2024) thay thế các giá trị băm dọc đường đi bằng **cam kết vector (vector commitment)** — cụ thể trong thực tế là cam kết KZG trên đa thức. Nhờ đó, kích thước bằng chứng thành viên trở thành *hằng số* (chỉ vài phần tử nhóm toán học) thay vì tăng theo $$\log n$$, đánh đổi thêm chi phí xác minh để nén đáng kể dữ liệu chứng minh (witness) khi trạng thái Ethereum vượt hàng trăm GB.
 
-Bạn không cần học lại định nghĩa hàm băm. Điểm cốt lõi là trong *cùng bài toán chứng minh thành viên*, đối tượng mật mã chuyển từ:
+Bạn không cần học lại định nghĩa hàm băm. Điểm chính là trong *cùng bài toán chứng minh thành viên*, đối tượng mật mã chuyển từ:
 
 $$
 \pi_{\text{Merkle}} = \big(h_1, h_2, \ldots, h_{\log n}\big)
@@ -96,7 +96,7 @@ Song song với đó, mô hình truyền thống coi mỗi tài khoản chỉ l�
 ![Cây hash / Merkle — primitive membership mà Verkle và KZG vẫn giải](https://upload.wikimedia.org/wikipedia/commons/9/95/Hash_Tree.svg)
 *Nguồn: [Wikimedia Commons — Hash Tree](https://commons.wikimedia.org/wiki/File:Hash_Tree.svg)*
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Khi một rollup gửi gói giao dịch sau nâng cấp Dencun, ví của người dùng không gửi dữ liệu trực tiếp qua `calldata`. Trình sắp xếp giao dịch (sequencer) tạo giao dịch mang blob, còn phần mềm lớp thực thi chỉ thấy trường `blob_versioned_hashes`. Cơ chế tính phí được tách thành hai thị trường độc lập: `gas` cho EVM và `blob_gas` (theo EIP-4844 mục 3.1, kết hợp opcode `BLOBBASEFEE` trong EIP-7516). Cách tiếp cận này kế thừa nguyên lý đo lường tài nguyên của cơ chế gas (Chapter 03), nhưng áp dụng riêng cho thành phần sẵn có dữ liệu của Chapter 00.
 
@@ -114,7 +114,7 @@ Cây Verkle và PeerDAS làm tăng đáng kể độ phức tạp của phần m
 
 ## 5. Giá trị bổ sung của bài học này
 
-Các bài 00.00–00.03 vẫn là tài liệu cốt lõi giải thích *vì sao* hàm băm có tính một chiều, *vì sao* cây Merkle chống giả mạo và *vì sao* chữ ký số không thể làm giả. Bài học tùy chọn này chỉ kết nối những nền tảng đó với EIP-4844, Verkle, EIP-2537, EIP-4337 và EIP-7702 mà không chứng minh lại các tính chất mật mã cơ bản.
+Các bài 00.00–00.03 vẫn là tài liệu chính giải thích *vì sao* hàm băm có tính một chiều, *vì sao* cây Merkle chống giả mạo và *vì sao* chữ ký số không thể làm giả. Bài học tùy chọn này chỉ kết nối những nền tảng đó với EIP-4844, Verkle, EIP-2537, EIP-4337 và EIP-7702 mà không chứng minh lại các tính chất mật mã cơ bản.
 
 ## 6. Tài liệu gốc (2022–2026)
 

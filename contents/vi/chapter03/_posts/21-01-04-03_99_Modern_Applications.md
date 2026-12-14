@@ -52,12 +52,12 @@ Hãy so sánh một giao dịch hoán đổi 3 chặng quen thuộc **`ETH → U
 
 ## 1. Cùng một EVM nhưng quy trình tương tác với L1 đã thay đổi
 
-Các bài 03.00–03.03 giới thiệu Ethereum như một máy tính toàn cầu với mô hình tài khoản, cây trạng thái, EVM, gas, AMM kiểu Uniswap v2 và giao thức cho vay như Aave, Compound. Từ The Merge (2022) qua Shanghai (2023), Dencun (2024) đến Pectra (2025), hàm chuyển đổi trạng thái cốt lõi hầu như giữ nguyên, nhưng cách người dùng và hợp đồng tương tác với L1 đã thay đổi đáng kể: rollup chuyển sang dùng blob thay cho calldata, tài khoản EOA có thể gắn mã ủy quyền (EIP-7702), bundler của ERC-4337 tạo thành mempool phụ, Uniswap v4 mở rộng pool với cơ chế hook, và Foundry (`forge`/`cast`/`anvil`) thay thế Truffle làm bộ công cụ chuẩn.
+Các bài 03.00–03.03 giới thiệu Ethereum như một máy tính toàn cầu với mô hình tài khoản, cây trạng thái, EVM, gas, AMM kiểu Uniswap v2 và giao thức cho vay như Aave, Compound. Từ The Merge (2022) qua Shanghai (2023), Dencun (2024) đến Pectra (2025), hàm chuyển đổi trạng thái chính hầu như giữ nguyên, nhưng cách người dùng và hợp đồng tương tác với L1 đã thay đổi đáng kể: rollup chuyển sang dùng blob thay cho calldata, tài khoản EOA có thể gắn mã ủy quyền (EIP-7702), bundler của ERC-4337 tạo thành mempool phụ, Uniswap v4 mở rộng pool với cơ chế hook, và Foundry (`forge`/`cast`/`anvil`) thay thế Truffle làm bộ công cụ chuẩn.
 
 ![Logo Ethereum — cùng máy trạng thái; Dencun và Pectra đổi hạ tầng giao dịch, không đổi mô hình tài khoản/EVM](https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg)
 *Nguồn: [Wikimedia Commons — Ethereum logo](https://commons.wikimedia.org/wiki/File:Ethereum_logo_2014.svg). Tài liệu EVM: [ethereum.org](https://ethereum.org/developers/docs/evm/).*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. Dencun ở tầng thực thi: không chỉ giảm phí cho L2
 
@@ -75,7 +75,7 @@ Bản nâng cấp [Dencun](https://blog.ethereum.org/2024/02/27/dencun-mainnet-a
 
 [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) (kích hoạt trong Pectra ngày 07/05/2025) đưa khả năng tương tự xuống tầng giao thức: tài khoản EOA ký một ủy quyền để nút gắn mã thực thi cho chính địa chỉ đó thông qua giao dịch loại 4 (type-4). Giữ nguyên địa chỉ và khóa ECDSA nhưng có thể gộp giao dịch (batch), tài trợ gas và ủy quyền logic, giúp các ví như MetaMask hay ví phần cứng hỗ trợ trải nghiệm tương tự ERC-4337 mà không cần tạo tài khoản hợp đồng mới.
 
-Điểm phân biệt cốt lõi là **ERC-4337 vận hành ở hạ tầng tầng ứng dụng**, còn **EIP-7702 mở rộng ngữ nghĩa tài khoản ngay ở tầng giao thức**. Cả hai đều dựa trên mô hình tài khoản của bài 03.00 và không thay đổi cấu trúc cây trạng thái.
+Điểm phân biệt chính là **ERC-4337 vận hành ở hạ tầng tầng ứng dụng**, còn **EIP-7702 mở rộng ngữ nghĩa tài khoản ngay ở tầng giao thức**. Cả hai đều dựa trên mô hình tài khoản của bài 03.00 và không thay đổi cấu trúc cây trạng thái.
 
 ### 2.3. Uniswap v4 hooks và chuẩn ERC-4626
 
@@ -89,7 +89,7 @@ Foundry (do Paradigm phát triển, phổ biến từ 2022) cho phép viết ki�
 
 Bản nâng cấp Pectra còn bổ sung [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537) (precompile BLS12-381) trên tầng thực thi, hỗ trợ phép ghép cặp (pairing) cho account abstraction, light client và bộ xác minh ZK, kết nối trực tiếp EVM với đường cong mật mã của Beacon Chain.
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Một luồng giao dịch điển hình năm 2025 có thể gồm: tài khoản EOA dùng EIP-7702 ủy quyền cho hợp đồng thực thi gộp; giao dịch đi qua `UserOperation` của ERC-4337 hoặc giao dịch type-4; lệnh hoán đổi gọi vào pool Uniswap v4 có hook tính phí; thanh khoản được gửi trong vault chuẩn ERC-4626. Ở tầng dưới cùng, toàn bộ vẫn là các lệnh `CALL`, `SSTORE` và phát log như bài 03.01.
 

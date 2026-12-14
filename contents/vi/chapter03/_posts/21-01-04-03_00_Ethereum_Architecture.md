@@ -17,7 +17,7 @@ Câu trả lời đó là **Ethereum**. Để biến blockchain từ "sổ cái 
 
 ---
 
-## Kiến thức cần nhớ: Kiến trúc Ethereum đứng trên ba trụ cột khoa học máy tính nào?
+## Kiến thức cần nhớ: Kiến trúc Ethereum đứng trên ba phần chính khoa học máy tính nào?
 
 ### 1. Máy chuyển trạng thái tất định (Deterministic State Machine)
 Về mặt toán học, toàn bộ mạng Ethereum chỉ là một hàm chuyển trạng thái thuần túy:
@@ -64,7 +64,7 @@ Hãy đóng vai một nút Ethereum cập nhật trạng thái thế giới cho 
 
 Năm 2013, **Vitalik Buterin** — khi đó là một lập trình viên 19 tuổi tham gia cộng đồng Bitcoin — nhận thấy ngôn ngữ Script của Bitcoin có giới hạn rõ rệt: nó chỉ xử lý được các điều kiện đơn giản mà không hỗ trợ tính toán phức tạp. Đề xuất tích hợp một ngôn ngữ lập trình đầy đủ Turing (Turing-complete) vào Bitcoin không được chấp nhận.
 
-Vì vậy, trong năm 2013, ông đã công bố **Sách trắng Ethereum (Ethereum Whitepaper)** với tiêu đề "A Next-Generation Smart Contract and Decentralized Application Platform". Ý tưởng cốt lõi là:
+Vì vậy, trong năm 2013, ông đã công bố **Sách trắng Ethereum (Ethereum Whitepaper)** với tiêu đề "A Next-Generation Smart Contract and Decentralized Application Platform". Ý chính là:
 
 > "What blockchain needs is a built-in Turing-complete programming language that allows anyone to write smart contracts and decentralized applications where they can create their own arbitrary rules for ownership, transaction formats and state transition functions."
 
@@ -681,7 +681,7 @@ def validate_block(block, parent_block, state):
 
 ### 3.5. Hàm chuyển đổi trạng thái
 
-**Hàm cốt lõi của Ethereum**:
+**Hàm phần chính của Ethereum**:
 
 ```python
 def apply_transaction(state, tx):

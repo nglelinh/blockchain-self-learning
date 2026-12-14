@@ -645,7 +645,7 @@ Trên các mạng như Ethereum, giá trị MEV tích lũy hàng năm có thể 
 
 **Sửa bằng 1 nhát cắt (Checks–Effects–Interactions):** Đưa dòng `(3) balances[msg.sender] = 0;` lên **trước** dòng `(2)`. Ngay khi lượt gọi 2 tái nhập, dòng `(1)` lập tức đọc thấy `0 < 1` và hoàn tác (revert) toàn bộ cuộc tấn công!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Các mẫu thiết kế hợp đồng an toàn
 

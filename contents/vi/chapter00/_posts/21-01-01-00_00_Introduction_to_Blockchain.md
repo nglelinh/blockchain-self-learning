@@ -13,13 +13,13 @@ categories:
 
 Tháng 10 năm 2008, khi cuộc khủng hoảng tài chính toàn cầu đang làm lung lay niềm tin vào các ngân hàng lớn nhất thế giới, một bức thư điện tử ngắn xuất hiện trên danh sách thư của giới mật mã học. Tác giả ký tên **Satoshi Nakamoto** và đặt ra một câu hỏi tưởng như nghịch lý: *làm thế nào hai người xa lạ ở hai đầu Trái Đất có thể chuyển tiền điện tử trực tiếp cho nhau mà không cần bất kỳ ngân hàng, công ty thẻ tín dụng hay trọng tài trung tâm nào đứng giữa kiểm tra xem đồng tiền đó đã bị chi tiêu hai lần hay chưa?*
 
-Trước năm 2008, mọi hệ thống thanh toán số đều xoay quanh một quyển sổ cái nằm trong phòng máy chủ của một tổ chức trung gian. Đột phá của **blockchain** không phải là phát minh ra một định dạng cơ sở dữ liệu kỳ bí, mà là sự kết hợp tinh tế giữa **mật mã học**, **hệ phân tán** và **động lực kinh tế** để hàng nghìn máy tính không tin nhau cùng ghi và bảo vệ chung một quyển sổ cái bất biến. Bài học mở đầu này giúp bạn nhìn xuyên qua lớp từ khóa truyền thông để nắm đúng kiến trúc cốt lõi của sổ cái phân tán.
+Trước năm 2008, mọi hệ thống thanh toán số đều xoay quanh một quyển sổ cái nằm trong phòng máy chủ của một tổ chức trung gian. Đột phá của **blockchain** không phải là phát minh ra một định dạng cơ sở dữ liệu kỳ bí, mà là sự kết hợp tinh tế giữa **mật mã học**, **hệ phân tán** và **động lực kinh tế** để hàng nghìn máy tính không tin nhau cùng ghi và bảo vệ chung một quyển sổ cái bất biến. Bài học mở đầu này giúp bạn nhìn xuyên qua lớp từ khóa truyền thông để nắm đúng kiến trúc phần chính của sổ cái phân tán.
 
 ---
 
-## Kiến thức cần nhớ: Blockchain đứng trên ba trụ cột khoa học nào?
+## Kiến thức cần nhớ: Blockchain đứng trên ba phần chính khoa học nào?
 
-Với nền tảng toán học và tin học đại học (cấu trúc dữ liệu, xác suất, lý thuyết đồ thị), bạn có thể tách blockchain thành ba trụ cột rõ ràng:
+Với nền tảng toán học và tin học đại học (cấu trúc dữ liệu, xác suất, lý thuyết đồ thị), bạn có thể tách blockchain thành ba phần chính rõ ràng:
 
 ### 1. Mật mã học ứng dụng (Hàm băm & Chữ ký số)
 Nếu sổ cái mở công khai cho mọi người cùng giữ, điều gì ngăn kẻ gian sửa lại một giao dịch từ năm ngoái? **Hàm băm mật mã** tạo ra "dấu vân tay" duy nhất cho mỗi khối dữ liệu và móc nối khối sau vào dấu vân tay của khối trước thành một **chuỗi băm (hash chain)** — sửa một bit ở quá khứ sẽ làm vỡ dây chuyền mọi dấu vân tay phía sau. Song song đó, **chữ ký số khóa công khai** bảo đảm chỉ chủ sở hữu khóa bí mật mới có quyền ký tiêu số dư của mình.
@@ -75,7 +75,7 @@ Blockchain giải quyết bài toán này bằng cách thay thế bên trung gia
 
 Phạm vi ứng dụng của blockchain không chỉ dừng lại ở Bitcoin mà mở rộng sang một mô hình lưu trữ và xác thực dữ liệu mới trong môi trường không tin cậy lẫn nhau. Từ hợp đồng thông minh (smart contracts) trên Ethereum đến quản lý chuỗi cung ứng, bỏ phiếu điện tử và quản lý danh tính số, công nghệ này đang được triển khai trong nhiều lĩnh vực khác nhau.
 
-Để nắm vững nguyên lý hoạt động của blockchain, chúng ta cần hiểu rõ ba trụ cột cốt lõi:
+Để nắm vững nguyên lý hoạt động của blockchain, chúng ta cần hiểu rõ ba phần chính:
 1. **Mật mã học (Cryptography)**: Hàm băm (hash functions), chữ ký số (digital signatures) và mật mã khóa công khai (public-key cryptography).
 2. **Cấu trúc dữ liệu phân tán (Distributed Data Structures)**: Cây Merkle (Merkle trees), khối (blocks) và chuỗi khối (chains).
 3. **Cơ chế đồng thuận (Consensus Mechanisms)**: Proof-of-Work, Proof-of-Stake và khả năng chịu lỗi Byzantine (Byzantine Fault Tolerance).
@@ -530,7 +530,7 @@ interface Block {
 
 ### 6.1. Bộ ba bất khả thi của Blockchain (Blockchain Trilemma)
 
-Vitalik Buterin khái quát "Blockchain Trilemma" như sự đánh đổi giữa ba thuộc tính cốt lõi:
+Vitalik Buterin khái quát "Blockchain Trilemma" như sự đánh đổi giữa ba thuộc tính chính:
 
 1. **Tính phi tập trung (Decentralization)**: Số lượng và mức độ phân tán của các nút tham gia.
 2. **Bảo mật (Security)**: Khả năng chống chịu của mạng lưới trước các cuộc tấn công.
@@ -698,7 +698,7 @@ Blockchain:      DAG:
 |-------|------|-----------|--------------|
 | **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Giới thiệu blockchain và đồng thuận Proof-of-Work, giải quyết bài toán chi tiêu gấp đôi |
 | **"Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform"** | 2014 | Vitalik Buterin | Mở rộng blockchain thành nền tảng lập trình hỗ trợ hợp đồng thông minh |
-| **"Practical Byzantine Fault Tolerance"** | 1999 | Miguel Castro, Barbara Liskov | Đặt nền móng cho các thuật toán đồng thuận chịu lỗi Byzantine thực tế (PBFT) |
+| **"Practical Byzantine Fault Tolerance"** | 1999 | Miguel Castro, Barbara Liskov | Làm cơ sở cho các thuật toán đồng thuận chịu lỗi Byzantine thực tế (PBFT) |
 | **"The Byzantine Generals Problem"** | 1982 | Leslie Lamport, Robert Shostak, Marshall Pease | Hình thức hóa bài toán chịu lỗi Byzantine |
 | **"Merkle Tree"** (khái niệm) | 1979 | Ralph Merkle | Đề xuất cấu trúc cây băm giúp xác minh dữ liệu hiệu quả |
 | **"Secure Hash Standard (SHS)"** | 2015 | NIST FIPS 180-4 | Đặc tả chuẩn của thuật toán SHA-256 |
@@ -722,7 +722,7 @@ Blockchain:      DAG:
 | **Minh họa hàm băm** | [Khan Academy - Cryptographic Hash Functions](https://www.khanacademy.org/computing/computer-science/cryptography) | Dễ hình dung tính chất một chiều của hàm băm |
 | **Luồng giao dịch Bitcoin** | [Bitcoin.org - How Bitcoin Works](https://bitcoin.org/en/how-it-works) | Tài liệu chính thức của Bitcoin |
 | **Minh họa cây Merkle** | [Ethereum.org - Merkle Proofs](https://ethereum.org/en/developers/tutorials/merkle-proofs-for-offline-data-integrity/) | Trình bày cơ chế xác minh hiệu quả |
-| **Khái niệm sổ cái phân tán** | [IBM Blockchain Docs](https://www.ibm.com/blockchain/what-is-blockchain) | Góc nhìn doanh nghiệp về DLT |
+| **Khái niệm sổ cái phân tán** | [IBM Blockchain Docs](https://www.ibm.com/blockchain/what-is-blockchain) | Cách nhìn doanh nghiệp về DLT |
 | **Minh họa bài toán các tướng Byzantine** | [Martin Kleppmann's Blog](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | Các khái niệm hệ thống phân tán |
 | **Sơ đồ Blockchain Trilemma** | [Vitalik Buterin's Blog](https://vitalik.ca) | Phân tích đánh đổi mở rộng — bảo mật — phi tập trung |
 
@@ -735,7 +735,7 @@ Blockchain:      DAG:
 
 ## 10. Tóm tắt và điểm chính
 
-**Khái niệm cốt lõi**:
+**Khái niệm chính**:
 1. Blockchain là sổ cái phân tán giải quyết bài toán chi tiêu gấp đôi mà không cần bên trung gian tin cậy.
 2. Các hàm băm mật mã tạo nên tính bất biến và khả năng phát hiện giả mạo cho chuỗi dữ liệu.
 3. Cơ chế đồng thuận giúp các nút đạt được thống nhất trong môi trường không tin cậy lẫn nhau.

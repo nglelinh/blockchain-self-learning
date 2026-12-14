@@ -11,7 +11,7 @@ categories:
 
 # Lecture: Cryptographic Hash Functions - Nền tảng của Blockchain
 
-Bạn tải về một tập tin hệ điều hành nặng 4 GB từ internet. Làm thế nào chỉ bằng một chuỗi 64 ký tự thập lục phân (như `e3b0c442...`) bạn có thể biết chắc 100% tập tin ấy chưa bị tin tặc sửa dù chỉ **một bit duy nhất** trong hàng chục tỷ bit? Phép màu đằng sau dấu vân tay số ấy chính là **hàm băm mật mã (cryptographic hash function)** — linh hồn của cả an ninh mạng hiện đại lẫn mọi kiến trúc blockchain.
+Bạn tải về một tập tin hệ điều hành nặng 4 GB từ internet. Làm thế nào chỉ bằng một chuỗi 64 ký tự thập lục phân (như `e3b0c442...`) bạn có thể biết chắc 100% tập tin ấy chưa bị tin tặc sửa dù chỉ **một bit duy nhất** trong hàng chục tỷ bit? Phép màu đằng sau dấu vân tay số ấy chính là **hàm băm mật mã (cryptographic hash function)** — phần chính của cả an ninh mạng hiện đại lẫn mọi kiến trúc blockchain.
 
 Trên blockchain, hàm băm không chỉ làm nhiệm vụ kiểm tra toàn vẹn dữ liệu. Nó vừa đóng vai trò "xi măng" gắn kết các khối thành chuỗi bất biến, vừa dựng nên **cây Merkle** giúp điện thoại di động xác minh một giao dịch trong tích tắc mà không cần tải cả trăm gigabyte lịch sử, lại vừa tạo ra "câu đố xổ số" cho cơ chế đào Proof-of-Work của Bitcoin.
 
@@ -19,7 +19,7 @@ Trên blockchain, hàm băm không chỉ làm nhiệm vụ kiểm tra toàn vẹ
 
 ## Kiến thức cần nhớ: Hàm băm mật mã, Xác suất va chạm và Cây Merkle nghiên cứu những gì?
 
-Với kiến thức toán rời rạc, xác suất và cấu trúc dữ liệu cây nhị phân ở bậc đại học, bạn có thể nắm trọn ba trụ cột của bài học này:
+Với kiến thức toán rời rạc, xác suất và cấu trúc dữ liệu cây nhị phân ở bậc đại học, bạn có thể nắm trọn ba phần chính của bài học này:
 
 ### 1. Mật mã học đối xứng và Ba tính chất an ninh của Hàm băm
 Một hàm băm $$H: \{0,1\}^* \to \{0,1\}^n$$ ánh xạ không gian đầu vào vô hạn về tập đầu ra hữu hạn $$2^n$$ phần tử (với SHA-256 là $$2^{256} \approx 1.15 \times 10^{77}$$, gần bằng số nguyên tử trong vũ trụ quan sát được). Theo nguyên lý chuồng bồ câu, va chạm *chắc chắn tồn tại*, nhưng hàm băm mật mã đòi hỏi ba bài toán sau phải bất khả thi về mặt tính toán: **kháng tiền ảnh** ($$O(2^n)$$), **kháng tiền ảnh bậc hai** ($$O(2^n)$$), và **kháng va chạm** ($$O(2^{n/2})$$), kèm **hiệu ứng tuyết lở (avalanche effect)** — đổi 1 bit đầu vào làm lật ngẫu nhiên khoảng 50% số bit đầu ra.
@@ -57,11 +57,11 @@ Hãy kiểm chứng hai con số quan trọng nhất của bài học chỉ bằ
 
 ## 1. Tổng quan về khái niệm
 
-Nếu xem blockchain như một công trình xây dựng, thì **hàm băm mật mã (cryptographic hash functions)** chính là những viên gạch cơ bản tạo nên phần móng. Mọi cơ chế cốt lõi của blockchain — từ liên kết các block với nhau, xác minh giao dịch cho đến quá trình đào block mới — đều dựa trên hàm băm.
+Nếu xem blockchain như một công trình xây dựng, thì **hàm băm mật mã (cryptographic hash functions)** chính là các thành phần cơ bản tạo nên phần móng. Mọi cơ chế phần chính của blockchain — từ liên kết các block với nhau, xác minh giao dịch cho đến quá trình đào block mới — đều dựa trên hàm băm.
 
 Một **hàm băm (hash function)** là thuật toán toán học nhận đầu vào có độ dài bất kỳ và trả về đầu ra có độ dài cố định, gọi là **giá trị băm (hash)**, **bản tóm tắt (digest)** hoặc **dấu vân tay số (fingerprint)**. Chẳng hạn, SHA-256 (Secure Hash Algorithm 256-bit) — thuật toán băm được Bitcoin sử dụng — luôn cho ra kết quả dài 256 bit (32 byte), bất kể đầu vào chỉ dài 1 byte hay 1 gigabyte.
 
-Tuy nhiên, không phải mọi hàm băm đều là **hàm băm mật mã**. Để đáp ứng yêu cầu bảo mật mật mã học, một hàm băm phải thỏa mãn ba tính chất then chốt:
+Tuy nhiên, không phải mọi hàm băm đều là **hàm băm mật mã**. Để đáp ứng yêu cầu bảo mật mật mã học, một hàm băm phải thỏa mãn ba tính chất Điểm chính:
 
 **1. Kháng tiền ảnh (Pre-image Resistance / Tính một chiều)**:
 Cho trước một giá trị băm $$ h $$, việc tìm ra bất kỳ thông điệp $$ m $$ nào sao cho $$ H(m) = h $$ là bất khả thi về mặt tính toán. Tính chất "một chiều" này giống như việc pha cà phê sữa: thao tác trộn hai thành phần rất dễ dàng, nhưng tách ngược lại thành cà phê và sữa riêng biệt sau khi đã trộn gần như không thể thực hiện.
@@ -972,10 +972,10 @@ Hàm băm cho phép xây dựng **lược đồ cam kết** — khóa chặt m�
 
 ## 10. Tóm tắt và điểm chính
 
-**Khái niệm cốt lõi**:
+**Khái niệm chính**:
 1. Hàm băm là phép biến đổi một chiều: tính xuôi rất nhanh nhưng tính ngược bất khả thi.
 2. Hàm băm mật mã cần thỏa mãn ba tính chất: kháng tiền ảnh, kháng va chạm và hiệu ứng tuyết lở.
-3. SHA-256 là thành phần cốt lõi trong Bitcoin và nhiều hệ thống blockchain khác.
+3. SHA-256 là thành phần chính trong Bitcoin và nhiều hệ thống blockchain khác.
 
 **Nền tảng kỹ thuật**:
 - SHA-256: kiến trúc Merkle–Damgård, 64 vòng nén, đầu ra 256 bit.
@@ -994,7 +994,7 @@ Hàm băm cho phép xây dựng **lược đồ cam kết** — khóa chặt m�
 - Máy tính lượng tử làm giảm biên độ bảo mật nhưng chưa phá vỡ SHA-256.
 - Cơ chế băm kép của Bitcoin giúp phòng chống tấn công mở rộng độ dài.
 
-**Góc nhìn triển khai**:
+**Cách nhìn triển khai**:
 - Có thể cài đặt thuần phần mềm (~7–8 chu kỳ CPU/byte) và tăng tốc bằng tập lệnh phần cứng SHA trên CPU hiện đại.
 - Lựa chọn hàm băm luôn là sự cân bằng giữa tốc độ xử lý, mức độ an toàn và tính kháng ASIC.
 

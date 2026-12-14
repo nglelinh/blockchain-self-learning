@@ -19,7 +19,7 @@ Câu chuyện ngụ ngôn năm 1982 của Leslie Lamport, Robert Shostak và Mar
 
 ## Kiến thức cần nhớ: Lý thuyết Hệ phân tán và Đồng thuận nghiên cứu những gì?
 
-Với hành trang khoa học máy tính đại học (mạng máy tính, xác suất, tổ hợp cơ bản), lý thuyết đồng thuận đứng trên ba trụ cột rõ ràng:
+Với hành trang khoa học máy tính đại học (mạng máy tính, xác suất, tổ hợp cơ bản), lý thuyết đồng thuận đứng trên ba phần chính rõ ràng:
 
 ### 1. Mô hình mạng: Đồng bộ, Bán đồng bộ và Bất đồng bộ
 Mọi giao thức phân tán đều phụ thuộc vào giả thiết về thời gian truyền tin:
@@ -31,7 +31,7 @@ Mọi giao thức phân tán đều phụ thuộc vào giả thiết về thời
 - **Crash Fault (CFT — như Raft, Paxos):** Nút có thể ngừng chạy đột ngột nhưng không bao giờ nói dối; chỉ cần quá bán $$n \ge 2f + 1$$ nút để chịu được $$f$$ nút lỗi.
 - **Byzantine Fault (BFT):** Nút ác ý có thể gửi hai thông điệp trái ngược cho hai nút khác nhau, giả mạo thời gian hoặc câu kết phá hoại; khi mạng bán đồng bộ/bất đồng bộ, ta bắt buộc phải có **$$n \ge 3f + 1$$** nút!
 
-### 3. Hai bất biến cốt lõi: Safety (An toàn) và Liveness (Sống động)
+### 3. Hai bất biến chính: Safety (An toàn) và Liveness (Sống động)
 - **Safety:** Không bao giờ có hai nút trung thực chốt hai khối mâu thuẫn nhau ở cùng một độ cao (không bị phân nhánh đôi).
 - **Liveness:** Mọi giao dịch hợp lệ cuối cùng đều sẽ được đưa vào chuỗi (hệ thống không bị treo chết mãi mãi).
 Định lý CAP và FLP cho thấy khi mạng bị phân mảnh, mọi blockchain đều phải chọn rõ: ưu tiên giữ **Safety** (tạm dừng chốt khối như Tendermint) hay ưu tiên giữ **Liveness** (vẫn tiếp tục tạo khối rồi chọn chuỗi dài nhất như Bitcoin).
@@ -58,9 +58,9 @@ Tại sao hệ thống chịu lỗi Byzantine lại cần đúng $$3f + 1$$ nút
 
 ## 1. Tổng quan về khái niệm
 
-Để hiểu sâu cơ chế vận hành của blockchain, trước hết cần nắm vững **hệ thống phân tán (distributed systems)** — nền tảng lý thuyết mà blockchain được xây dựng trên đó. Một hệ thống phân tán là tập hợp các máy tính độc lập kết nối với nhau qua mạng, phối hợp để thực hiện một mục tiêu chung sao cho từ góc nhìn của người dùng cuối, toàn bộ hệ thống hoạt động như một thực thể thống nhất.
+Để hiểu sâu cơ chế vận hành của blockchain, trước hết cần nắm vững **hệ thống phân tán (distributed systems)** — nền tảng lý thuyết mà blockchain được xây dựng trên đó. Một hệ thống phân tán là tập hợp các máy tính độc lập kết nối với nhau qua mạng, phối hợp để thực hiện một mục tiêu chung sao cho từ cách nhìn của người dùng cuối, toàn bộ hệ thống hoạt động như một thực thể thống nhất.
 
-Bài toán cốt lõi của hệ thống phân tán là **sự đồng thuận (consensus)**: làm thế nào để nhiều máy tính độc lập — vốn có thể gặp sự cố bất kỳ lúc nào, chịu độ trễ mạng hoặc thậm chí hành xử ác ý — vẫn có thể thống nhất về cùng một giá trị hay trạng thái duy nhất?
+Bài toán phần chính của hệ thống phân tán là **sự đồng thuận (consensus)**: làm thế nào để nhiều máy tính độc lập — vốn có thể gặp sự cố bất kỳ lúc nào, chịu độ trễ mạng hoặc thậm chí hành xử ác ý — vẫn có thể thống nhất về cùng một giá trị hay trạng thái duy nhất?
 
 Đây là một bài toán khó về mặt lý thuyết. Năm 1985, ba nhà khoa học máy tính **Fischer, Lynch và Paterson** đã chứng minh **Kết quả bất khả FLP (FLP Impossibility Result)**: trong một mạng bất đồng bộ (không có cận trên cho độ trễ truyền tin), chỉ cần tồn tại khả năng một nút gặp lỗi dừng (crash), sẽ không có bất kỳ thuật toán đồng thuận tất định (deterministic) nào đảm bảo luôn kết thúc trong thời gian hữu hạn. Kết quả này cho thấy đồng thuận tuyệt đối trong môi trường phân tán bất đồng bộ là bất khả thi.
 
@@ -891,7 +891,7 @@ Consensus Algorithm → Achieves → Data Consistency
 
 ## 10. Tóm tắt và điểm chính
 
-**Khái niệm cốt lõi**:
+**Khái niệm chính**:
 1. Đồng thuận trong hệ thống phân tán là bài toán khó về mặt lý thuyết (định lý bất khả FLP).
 2. Khả năng chịu lỗi Byzantine cổ điển yêu cầu tổng số nút $$ n \geq 3f + 1 $$.
 3. Blockchain sử dụng đồng thuận theo xác suất kết hợp với cơ chế khuyến khích kinh tế.

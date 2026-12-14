@@ -17,7 +17,7 @@ Một ứng dụng DeFi có thể chạy hợp đồng thông minh hoàn toàn p
 
 ---
 
-## Kiến thức cần nhớ: Chồng Hạ tầng Web3 Phi tập trung gồm bốn tầng cốt lõi nào?
+## Kiến thức cần nhớ: Chồng Hạ tầng Web3 Phi tập trung gồm bốn tầng chính nào?
 
 1. **Lưu trữ phi tập trung & Định địa chỉ theo nội dung (IPFS, Filecoin, Arweave):** Thay địa chỉ theo *vị trí máy chủ* (`https://server.com/file`) bằng địa chỉ theo *mã băm nội dung* (CID), kết hợp bằng chứng lưu trữ (Proof-of-Spacetime / Proof-of-Access) để thưởng cho các nút giữ dữ liệu lâu dài.
 2. **Định danh & Tên miền phi tập trung (ENS, DID):** Ánh xạ tên dễ đọc như `alice.eth` thành địa chỉ ví và bản ghi nội dung IPFS, do chính khóa riêng của người dùng kiểm soát thay vì tổ chức DNS tập trung.
@@ -35,7 +35,7 @@ Kiến trúc internet hiện đại (thường gọi là **Web2**) tập trung q
 - **Web2 (2004–nay)**: Bùng nổ mạng xã hội, điện toán đám mây và ứng dụng di động với khả năng tương tác phong phú, nhưng kéo theo sự tập trung hóa dữ liệu và quyền kiểm soát vào các hệ sinh thái khép kín.
 - **Web3 (2014–nay)**: Tìm cách kết hợp tính phi tập trung của Web1 với tính năng phong phú của Web2 thông qua hợp đồng thông minh (Ethereum), lưu trữ phi tập trung (IPFS, Filecoin), tên miền phi tập trung (ENS) và danh tính tự chủ (DID).
 
-Các thành phần cốt lõi trong hạ tầng Web3 bao gồm:
+Các thành phần chính trong hạ tầng Web3 bao gồm:
 - **IPFS (InterPlanetary File System)**: Do **Juan Benet** phát triển năm 2014, sử dụng cơ chế định địa chỉ theo nội dung (content addressing) thay vì theo vị trí máy chủ. Mọi tệp dữ liệu được định danh bằng mã băm mật mã của chính nội dung đó (CID — Content Identifier), giúp hạn chế liên kết hỏng (link rot) và giảm nguy cơ kiểm duyệt.
 - **Filecoin**: Ra mắt năm 2020 như lớp khuyến khích kinh tế cho IPFS. Nhà cung cấp lưu trữ nhận thưởng token FIL khi chứng minh được bằng mật mã rằng họ đang lưu trữ dữ liệu cho khách hàng theo thời gian.
 - **ENS (Ethereum Name Service)**: Ra mắt năm 2017 như giải pháp thay thế phi tập trung cho DNS, ánh xạ tên dễ đọc (như `alice.eth`) tới địa chỉ ví Ethereum, mã băm IPFS hoặc dữ liệu tùy ý, với quyền sở hữu bảo vệ dưới dạng NFT.
@@ -248,7 +248,7 @@ Hãy thử định tuyến bằng tay trên không gian địa chỉ 4-bit siêu
 
 Nút $$A$$ lập tức hỏi nút $$B$$! Vì mỗi bước nhảy khử đi ít nhất 1 bit khác biệt từ trái sang phải, khoảng cách giảm đi ít nhất một nửa sau mỗi bước — nên trong mạng **1.000.000 nút**, bạn luôn tìm thấy đúng máy chủ giữ tệp chỉ sau tối đa $$\log_2(1{,}000{,}000) \approx \mathbf{20\text{ bước nhảy}}$$ mà không cần bất kỳ máy chủ trung tâm nào!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 Ví dụ minh họa cách kết nối IPFS, ENS và Ethereum để triển khai một ứng dụng Web3 hoàn chỉnh:
 

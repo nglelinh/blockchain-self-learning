@@ -13,7 +13,7 @@ categories:
 
 Mỗi blockchain hoạt động như một hòn đảo khép kín hoàn hảo: các nút Ethereum biết chính xác từng wei trên Ethereum, nhưng hoàn toàn mù tịt trước việc một giao dịch có thật sự đã được xác nhận trên Bitcoin hay Solana hay chưa. Bởi giữa hai blockchain độc lập không hề tồn tại máy chủ trung tâm, không có đồng hồ chung và không chia sẻ bộ nhớ!
 
-Làm thế nào để Chuỗi B tin tưởng một sự kiện vừa diễn ra trên Chuỗi A mà **không phải đặt niềm tin mù quáng vào một bên trung gian**? Đó chính là bài toán cốt lõi của **Giao tiếp Xuyên chuỗi (Cross-Chain Communication)** — nền móng kỹ thuật của mọi cầu nối tài sản, trao đổi nguyên tử và kiến trúc đa chuỗi hiện đại.
+Làm thế nào để Chuỗi B tin tưởng một sự kiện vừa diễn ra trên Chuỗi A mà **không phải đặt niềm tin mù quáng vào một bên trung gian**? Đó chính là bài toán phần chính của **Giao tiếp Xuyên chuỗi (Cross-Chain Communication)** — cơ sở kỹ thuật của mọi cầu nối tài sản, trao đổi nguyên tử và kiến trúc đa chuỗi hiện đại.
 
 ---
 
@@ -236,7 +236,7 @@ Giả sử Chuỗi A đóng gói 4 giao dịch $$T_1, T_2, T_3, T_4$$ vào một
 
 **Sức mạnh mở rộng theo logarit:** Nếu một block trên Chuỗi A chứa tới $$N = 4{,}096 = 2^{12}$$ giao dịch, bằng chứng Merkle chỉ cần đúng $$\log_2(4096) = \mathbf{12}$$ mã băm ($$12 \times 32 = 384\text{ byte}$$) — nhẹ hơn hàng nghìn lần so với việc tải toàn bộ block!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 Cài đặt mô phỏng hoán đổi nguyên tử HTLC minh họa quy trình phối hợp trạng thái giữa hai blockchain độc lập:
 
@@ -554,7 +554,7 @@ Alice (Bitcoin)                          Bob (Ethereum)
 
 Giao tiếp xuyên chuỗi là bước tiến quan trọng giúp chuyển đổi hệ sinh thái blockchain từ các mạng lưới cô lập sang môi trường kết nối liền mạch. Các hướng tiếp cận trải rộng từ hoán đổi nguyên tử dùng HTLC (không cần tin cậy nhưng giới hạn tính năng), các giao thức cầu nối đa dạng (mở rộng chức năng nhưng phát sinh giả định tin cậy) đến các nền tảng thiết kế sẵn cho tương tác như Polkadot và Cosmos.
 
-Bài toán cốt lõi nằm ở việc xác minh trạng thái của một blockchain từ một blockchain khác mà không cần chạy nút đầy đủ, với các giải pháp tiêu biểu gồm khách nhẹ, chuỗi chuyển tiếp và mạng lưới oracle. Mỗi lựa chọn đều đánh đổi giữa đảm bảo bảo mật, độ phức tạp kỹ thuật, chi phí gas và giả định tin cậy. Trước thực tế thiệt hại hơn 2 tỷ USD từ các vụ tấn công cầu nối, bảo vệ hạ tầng xuyên chuỗi đòi hỏi phòng thủ nhiều lớp gồm đa dạng hóa trình xác thực, kiểm toán và xác minh hình thức hợp đồng, giám sát bất thường và đảm bảo kinh tế.
+Bài toán chính nằm ở việc xác minh trạng thái của một blockchain từ một blockchain khác mà không cần chạy nút đầy đủ, với các giải pháp tiêu biểu gồm khách nhẹ, chuỗi chuyển tiếp và mạng lưới oracle. Mỗi lựa chọn đều đánh đổi giữa đảm bảo bảo mật, độ phức tạp kỹ thuật, chi phí gas và giả định tin cậy. Trước thực tế thiệt hại hơn 2 tỷ USD từ các vụ tấn công cầu nối, bảo vệ hạ tầng xuyên chuỗi đòi hỏi phòng thủ nhiều lớp gồm đa dạng hóa trình xác thực, kiểm toán và xác minh hình thức hợp đồng, giám sát bất thường và đảm bảo kinh tế.
 
 ---
 

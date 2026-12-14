@@ -17,7 +17,7 @@ Nhưng đằng sau bước nhảy ngoạn mục ấy là hàng loạt câu hỏi
 
 ---
 
-## Kiến thức cần nhớ: Proof-of-Stake đứng trên ba trụ cột toán học – kinh tế nào?
+## Kiến thức cần nhớ: Proof-of-Stake đứng trên ba phần chính toán học – kinh tế nào?
 
 ### 1. Chọn validator có trọng số cổ phần và Ngẫu nhiên phân tán (RANDAO / VRF)
 Trong PoS, xác suất được chọn đề xuất khối tỷ lệ trực tiếp với lượng tài sản khóa đặt cọc $$s_i / S$$. Thách thức mật mã học là phải tạo ra **nguồn ngẫu nhiên công bằng không thể thao túng** (như cơ chế trộn băm **RANDAO** của Ethereum hay hàm ngẫu nhiên kiểm chứng được **VRF** của Algorand/Cardano) để không ai biết trước quá xa hoặc cố tình bỏ lượt nhằm lái kết quả xổ số về phía mình.
@@ -57,7 +57,7 @@ Hãy kiểm tra cơ chế kinh tế của Ethereum PoS bằng những con số s
 
 **Proof-of-Stake (PoS)** là cơ chế đồng thuận thay thế cho Proof-of-Work (PoW), trong đó các validator được chọn để đề xuất khối dựa trên lượng tiền mã hóa mà họ đặt cọc (stake), thay vì dựa trên năng lực tính toán. Cơ chế này khắc phục nhiều hạn chế của PoW trong khi vẫn duy trì các đảm bảo an ninh cho mạng lưới.
 
-**Ý tưởng cốt lõi — Tài sản đặt cọc làm cơ sở bảo mật**:
+**Ý chính — Tài sản đặt cọc làm cơ sở bảo mật**:
 
 Trong PoW, bảo mật dựa trên đầu tư vật lý (phần cứng và điện năng). Trong PoS, bảo mật dựa trên đầu tư kinh tế (lượng tiền mã hóa đặt cọc). Nguyên tắc cơ bản là:
 
@@ -153,7 +153,7 @@ Network active → Earn ~10% of transaction fees + rewards
 Attack network → Stake destroyed (shareholders lose money!)
 ```
 
-**Điểm cốt lõi**: Lợi ích kinh tế của validator gắn liền với sự ổn định của mạng lưới; tấn công mạng lưới đồng nghĩa với việc tự làm thiệt hại tài sản của chính mình.
+**Điểm chính**: Lợi ích kinh tế của validator gắn liền với sự ổn định của mạng lưới; tấn công mạng lưới đồng nghĩa với việc tự làm thiệt hại tài sản của chính mình.
 
 ### 2.2. Lựa chọn validator — Xổ số theo trọng số
 
@@ -765,7 +765,7 @@ $$
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Mô phỏng validator PoS đơn giản
 

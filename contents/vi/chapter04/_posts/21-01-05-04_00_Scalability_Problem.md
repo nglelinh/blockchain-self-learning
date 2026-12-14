@@ -17,7 +17,7 @@ Câu trả lời nằm ở bản chất hoàn toàn khác biệt của **xác mi
 
 ---
 
-## Kiến thức cần nhớ: Bài toán Mở rộng Blockchain đứng trên ba trụ cột phân tích nào?
+## Kiến thức cần nhớ: Bài toán Mở rộng Blockchain đứng trên ba phần chính phân tích nào?
 
 ### 1. Bộ ba bất khả thi (Blockchain Trilemma)
 Do Vitalik Buterin khái quát hóa, Bộ ba bất khả thi chỉ ra sự căng thẳng cố hữu giữa **Phi tập trung** (máy tính phổ thông tại nhà vẫn chạy được full node), **Bảo mật** (chi phí tấn công cực lớn, mọi nút tự xác minh toàn bộ luật chơi), và **Khả năng mở rộng** (thông lượng TPS cao, độ trễ thấp). Nếu tăng thẳng kích thước khối lên 1 GB/giây để đạt 100.000 TPS, chỉ các trung tâm dữ liệu siêu đắt đỏ mới đủ sức chạy nút — hy sinh tính phi tập trung!
@@ -66,7 +66,7 @@ Một nút blockchain luôn bị chặn bởi 4 giới hạn phần cứng thự
 
 ## 1. Tổng quan về khái niệm
 
-**Khả năng mở rộng (Scalability)** là một trong những thách thức lớn nhất của công nghệ blockchain. Trong khi các hệ thống thanh toán truyền thống như Visa xử lý khoảng 24.000 giao dịch mỗi giây (TPS), Bitcoin chỉ đạt khoảng 7 TPS và Ethereum đạt khoảng 15–30 TPS. Khoảng cách chênh lệch theo cấp độ lớn này là nút thắt cốt lõi khi đưa blockchain vào ứng dụng rộng rãi.
+**Khả năng mở rộng (Scalability)** là một trong những thách thức lớn nhất của công nghệ blockchain. Trong khi các hệ thống thanh toán truyền thống như Visa xử lý khoảng 24.000 giao dịch mỗi giây (TPS), Bitcoin chỉ đạt khoảng 7 TPS và Ethereum đạt khoảng 15–30 TPS. Khoảng cách chênh lệch theo cấp độ lớn này là nút thắt chính khi đưa blockchain vào ứng dụng rộng rãi.
 
 **Bộ ba bất khả thi của Blockchain (Blockchain Trilemma)**:
 
@@ -487,7 +487,7 @@ Atomicity: Either all succeed or all fail!
 ### 3.3. Optimistic Rollups
 
 <div class="textbook-statement" markdown="1">
-**Nguyên lý cốt lõi**: Mặc định coi lô giao dịch là hợp lệ và mở khoảng thời gian tranh chấp để phát hiện gian lận.
+**Nguyên lý chính**: Mặc định coi lô giao dịch là hợp lệ và mở khoảng thời gian tranh chấp để phát hiện gian lận.
 </div>
 
 ```python
@@ -800,7 +800,7 @@ StarkNet: $0.05-0.50 per transaction (100× cheaper)
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Cài đặt kênh thanh toán (Payment Channel)
 

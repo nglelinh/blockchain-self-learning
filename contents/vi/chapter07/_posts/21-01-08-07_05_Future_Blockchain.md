@@ -42,7 +42,7 @@ Sự phát triển của blockchain có nhiều nét tương đồng với lịc
 
 ## 3. Nền tảng kỹ thuật
 
-- **Blockchain mô-đun (Modular blockchains)**: Tách rời bốn chức năng cốt lõi gồm lớp thực thi (tính toán), lớp sẵn sàng dữ liệu (lưu trữ), lớp đồng thuận (sắp xếp thứ tự) và lớp thanh toán (hoàn tất trạng thái). Các dự án như **Celestia** cung cấp lớp sẵn sàng dữ liệu độc lập giúp rollup đăng dữ liệu với chi phí thấp hơn nhiều so với đăng trực tiếp qua calldata của Ethereum.
+- **Blockchain mô-đun (Modular blockchains)**: Tách rời bốn chức năng chính gồm lớp thực thi (tính toán), lớp sẵn sàng dữ liệu (lưu trữ), lớp đồng thuận (sắp xếp thứ tự) và lớp thanh toán (hoàn tất trạng thái). Các dự án như **Celestia** cung cấp lớp sẵn sàng dữ liệu độc lập giúp rollup đăng dữ liệu với chi phí thấp hơn nhiều so với đăng trực tiếp qua calldata của Ethereum.
 - **Trừu tượng hóa tài khoản (Account abstraction — ERC-4337)**: Cho phép sử dụng ví hợp đồng thông minh một cách tự nhiên, hỗ trợ khôi phục xã hội (social recovery), tài trợ phí gas (meta-transactions), gộp nhiều thao tác trong một giao dịch và thiết lập chính sách bảo mật tùy biến — giúp ví tự lưu ký có trải nghiệm gần với ứng dụng truyền thống hơn.
 - **zkEVM**: Kết hợp hiệu quả của bằng chứng không tiết lộ thông tin với khả năng tương thích hoàn toàn môi trường EVM. Các dự án như **Polygon zkEVM**, **Scroll** và **zkSync Era** chứng minh tính đúng đắn của toàn bộ quá trình thực thi EVM bằng SNARK, giúp ứng dụng Ethereum chạy trên zkRollup mà hầu như không cần sửa mã.
 
@@ -88,7 +88,7 @@ Làm thế nào một mạng blockchain tương lai có thể đạt **$$100{,}0
        $$
    Nhờ định lý xác suất kết hợp mã hóa xóa này, mạng lưới mở rộng lên 100,000 TPS trong khi mỗi điện thoại chỉ cần tải vài chục KB mỗi block để kiểm chứng độc lập!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 Phát triển ứng dụng blockchain tương lai đặt trọng tâm vào **tính khả hợp (composability)** — khả năng kết hợp liền mạch các khối chức năng từ nhiều giao thức khác nhau. Trong DeFi, một giao dịch đơn lẻ đã có thể tương tác đồng thời với Uniswap, Aave, Curve và Yearn; xu hướng sắp tới mở rộng tính khả hợp xuyên lĩnh vực giữa DeFi, NFT, DAO và danh tính số.
 
@@ -130,7 +130,7 @@ Phát triển ứng dụng blockchain tương lai đặt trọng tâm vào **tí
 
 ## 10. Tóm tắt
 
-Tương lai của blockchain gắn liền với các giải pháp mở rộng mô-đun, chứng minh không tiết lộ thông tin, trừu tượng hóa tài khoản và tương tác xuyên chuỗi, đi kèm sự mở rộng ứng dụng sang khoa học, môi trường, quản trị và mạng xã hội. Dù vẫn đối mặt với rủi ro lượng tử, khung pháp lý chưa đồng nhất và rào cản trải nghiệm người dùng, những giá trị cốt lõi gồm phi tập trung, minh bạch và niềm tin có thể lập trình tiếp tục là động lực phát triển dài hạn của công nghệ này.
+Tương lai của blockchain gắn liền với các giải pháp mở rộng mô-đun, chứng minh không tiết lộ thông tin, trừu tượng hóa tài khoản và tương tác xuyên chuỗi, đi kèm sự mở rộng ứng dụng sang khoa học, môi trường, quản trị và mạng xã hội. Dù vẫn đối mặt với rủi ro lượng tử, khung pháp lý chưa đồng nhất và rào cản trải nghiệm người dùng, những giá trị chính gồm phi tập trung, minh bạch và niềm tin có thể lập trình tiếp tục là động lực phát triển dài hạn của công nghệ này.
 
 ---
 

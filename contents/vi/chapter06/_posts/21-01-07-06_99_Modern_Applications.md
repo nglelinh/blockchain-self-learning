@@ -16,7 +16,7 @@ lesson_type: optional
 
 Sau hàng loạt vụ hack cầu nối chấn động năm 2022, ngành tương tác xuyên chuỗi bước vào giai đoạn trưởng thành vượt bậc trong **2022–2026**. Thay vì một mô hình Multisig đơn điệu, hạ tầng hiện đại đã phân hóa thành bốn trường phái rõ rệt: **IBC** mở rộng ra ngoài Cosmos nhờ bằng chứng ZK, **Chainlink CCIP** bổ sung mạng lưới quản trị rủi ro độc lập, **LayerZero v2** tách rời lớp xác minh thành các DVN mô-đun, và đặc biệt là **cầu nối dựa trên Ý định (Intents)** giúp người dùng chuyển tiền giữa các L2 chỉ trong 2 giây!
 
-Bài cập nhật hiện đại này giúp bạn đặt bốn trụ cột thực chiến ấy vào đúng khung phân tích bảo mật đã học ở Chương 6.
+Bài cập nhật hiện đại này giúp bạn đặt bốn phần chính thực chiến ấy vào đúng khung phân tích bảo mật đã học ở Chương 6.
 
 ---
 
@@ -38,7 +38,7 @@ Trong bối cảnh đó, IBC tiếp tục giữ vị thế chuẩn xác minh gi�
 ![IBC — hai chain, relayer, light client](https://tutorials.cosmos.network/resized-images/600/academy/2-cosmos-concepts/images/ibc.png)
 *Nguồn: [Cosmos Academy — IBC](https://tutorials.cosmos.network/). Đặc tả: [ibc.cosmos.network](https://ibc.cosmos.network/).*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. IBC mở rộng vượt ra ngoài hệ sinh thái Cosmos
 
@@ -84,7 +84,7 @@ Tại sao chuyển $$1{,}000\text{ USDC}$$ từ Arbitrum sang Optimism qua cầu
 
 **Đột phá kiến trúc:** Cầu nối Intent không hề "đi tắt" qua bảo mật của L1 — nó **tách rời tốc độ trải nghiệm người dùng (2 giây)** khỏi **tốc độ thanh toán cuối cùng (vài giờ đến 7 ngày)** bằng cách để Solver chịu rủi ro vốn và thu phí nhỏ!
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Trong một ứng dụng năm 2025, người dùng trên Arbitrum có thể ký lệnh ERC-7683; solver ứng vốn hoàn tất giao dịch trên Optimism; khâu thanh toán bù trừ phía sau sử dụng CCIP *hoặc* bằng chứng L1 bản địa tùy từng tuyến kết nối. Với IBC, cấu trúc gói tin vẫn giữ nguyên bộ ba `(port, channel, sequence)` như bài 06.02, chỉ khác là điểm đầu cuối có thể mở rộng sang các rollup:
 

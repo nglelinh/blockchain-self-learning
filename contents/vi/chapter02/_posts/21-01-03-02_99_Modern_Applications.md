@@ -59,7 +59,7 @@ Sau The Merge, trọng tâm kỹ thuật không còn là câu hỏi PoS có ho�
 
 Xem thêm sơ đồ validator và attestation tại [ethereum.org — Proof of Stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/).
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. The Merge dưới góc độ hệ thống phân tán
 
@@ -86,7 +86,7 @@ Ngoài ra, [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) đưa cơ chế x
 
 Cosmos SDK chuyển sang sử dụng mặc định CometBFT: giữ nguyên chu trình đề xuất cùng hai vòng prevote/precommit 2/3 của Tendermint trong bài 02.01, đồng thời bổ sung ABCI 2.0 (với vote extensions). HotStuff-2 (2023) và các biến thể như Jolteon tiếp tục rút ngắn độ trễ của nhóm giao thức BFT. Trong khi đó, nhóm nghiên cứu Ethereum theo đuổi **hoàn tất trong một slot (Single-Slot Finality — SSF)**: thay vì hoàn tất theo từng epoch 32 slot như FFG hiện tại, SSF hướng tới hoàn tất ngay trong mỗi slot, đánh đổi bằng yêu cầu băng thông lớn hơn. Tính đến năm 2026, SSF chưa được triển khai trên L1 nhưng là hướng đọc tiếp theo phù hợp sau bài 02.00 và 02.01.
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Một validator Ethereum hiện đại thường vận hành cặp client như `geth`/`lighthouse` (hoặc tương đương), kết nối với MEV-Boost relay và sau bản nâng cấp Pectra có thể cấu hình số dư hiệu dụng lớn hơn 32 ETH. Slashing vẫn là điều kiện bảo đảm an toàn trước nothing-at-stake; PBS không thay thế slashing mà chỉ thay đổi chủ thể sắp xếp giao dịch vào khối.
 

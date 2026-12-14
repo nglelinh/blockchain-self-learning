@@ -17,7 +17,7 @@ Ngày nay, ZKP không còn nằm trong các hội nghị mật mã thuần túy:
 
 ---
 
-## Kiến thức cần nhớ: Chứng minh Không Tiết lộ (ZKP) dựa trên những trụ cột nào?
+## Kiến thức cần nhớ: Chứng minh Không Tiết lộ (ZKP) dựa trên những phần chính nào?
 
 1. **Bộ ba tiên đề vàng:** Mọi hệ ZKP phải thỏa đồng thời **Tính đầy đủ** (người trung thực luôn thuyết phục được), **Tính vững chắc / Soundness** (kẻ gian không thể giả mạo bằng chứng trừ xác suất không đáng kể), và **Không tiết lộ / Zero-Knowledge** (người kiểm chứng không học thêm được 1 bit nào ngoài việc phát biểu là đúng).
 2. **Số học hóa (Arithmetization — R1CS, QAP, AIR):** Biến một chương trình máy tính bất kỳ thành hệ phương trình đa thức trên trường hữu hạn $$\mathbb{F}_p$$ để có thể kiểm tra toàn bộ phép tính chỉ tại một điểm ngẫu nhiên (nhờ bổ đề Schwartz–Zippel).
@@ -30,7 +30,7 @@ Ngày nay, ZKP không còn nằm trong các hội nghị mật mã thuần túy:
 
 **Chứng minh không tiết lộ thông tin (Zero-Knowledge Proofs — ZKP)** là một trong những bước tiến quan trọng nhất của mật mã học và công nghệ blockchain. ZKP cho phép một bên (người chứng minh — prover) chứng minh với bên kia (người xác minh — verifier) rằng một mệnh đề là đúng **mà không tiết lộ bất kỳ thông tin nào ngoài tính đúng đắn của chính mệnh đề đó**.
 
-**Ý tưởng cốt lõi của Zero-Knowledge**:
+**Ý chính của Zero-Knowledge**:
 
 Giả sử bạn muốn chứng minh với ai đó rằng bạn biết một mật khẩu nhưng không muốn tiết lộ mật khẩu đó. Với chứng minh không tiết lộ thông tin, điều này hoàn toàn có thể thực hiện được:
 
@@ -757,7 +757,7 @@ Bây giờ chạy 3 bước trao đổi bằng tay:
 
 **Tại sao không lộ $$x$$?** Vì $$s = r + cx \pmod{11}$$ bị che kín bởi số ngẫu nhiên $$r$$ dùng đúng một lần (như mã một lần One-Time Pad): nhìn vào $$s = 4$$, mọi giá trị $$x$$ đều khớp với một giá trị $$r$$ tương ứng. (Và hãy lưu ý bài học bảo mật: nếu Prover *tái sử dụng* cùng một $$r$$ cho hai thử thách $$c_1 \neq c_2$$, kẻ tấn công lấy hiệu $$s_1 - s_2 \equiv (c_1 - c_2)x \pmod{11}$$ sẽ khôi phục ngay khóa bí mật $$x$$!)
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Cài đặt giao thức Schnorr ZKP đơn giản
 

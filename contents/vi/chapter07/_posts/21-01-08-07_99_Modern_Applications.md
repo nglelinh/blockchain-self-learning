@@ -14,13 +14,13 @@ lesson_type: optional
 
 > Bài giảng này mang tính **tùy chọn**. Nội dung **không** lặp lại hợp đồng Governor/DAO, chuẩn ERC-721, IPFS, định nghĩa MEV hay toán học mạng lưới, mà điểm qua các *ứng dụng và đề xuất EIP* nổi bật đã định hình các chủ đề nâng cao sau năm 2022.
 
-Chỉ trong giai đoạn **2022–2026**, một tầng sản phẩm hoàn toàn mới đã mọc lên trực tiếp trên nền móng quản trị, NFT, hạ tầng và MEV của Chương 7: **Restaking** (EigenLayer, Symbiotic) cho phép dùng chính ETH đã stake để bảo vệ hàng chục dịch vụ mạng lưới bên ngoài; **Account Abstraction (ERC-4337 & EIP-7702)** thay thế cụm 12 từ khóa rườm rà bằng ví thông minh có Passkey và khôi phục xã hội; còn **Token hóa Tài sản Thực (RWA)** đã đưa hàng tỷ đô la trái phiếu chính phủ Mỹ lên chuỗi với thanh khoản 24/7!
+Chỉ trong giai đoạn **2022–2026**, một tầng sản phẩm hoàn toàn mới đã mọc lên trực tiếp trên cơ sở quản trị, NFT, hạ tầng và MEV của Chương 7: **Restaking** (EigenLayer, Symbiotic) cho phép dùng chính ETH đã stake để bảo vệ hàng chục dịch vụ mạng lưới bên ngoài; **Account Abstraction (ERC-4337 & EIP-7702)** thay thế cụm 12 từ khóa rườm rà bằng ví thông minh có Passkey và khôi phục xã hội; còn **Token hóa Tài sản Thực (RWA)** đã đưa hàng tỷ đô la trái phiếu chính phủ Mỹ lên chuỗi với thanh khoản 24/7!
 
 Bài cập nhật cuối cùng của khóa học giúp bạn nhìn xuyên qua lớp tiếp thị để nắm rõ cơ chế kỹ thuật, lợi ích hiệu quả vốn và những rủi ro hệ thống mới của thế hệ ứng dụng Web3 2022–2026.
 
 ---
 
-## Kiến thức cần nhớ: Lớp Sản phẩm Web3 2022–2026 đứng trên bốn trụ cột nào?
+## Kiến thức cần nhớ: Lớp Sản phẩm Web3 2022–2026 đứng trên bốn phần chính nào?
 
 1. **Restaking & Dịch vụ Xác thực Chủ động (AVS — EigenLayer):** Tái sử dụng bảo mật kinh tế của ETH đã stake cho các Oracle, cầu nối và lớp DA mới — tăng hiệu quả sử dụng vốn nhưng làm tăng rủi ro phạt cắt (slashing) dây chuyền.
 2. **Trừu tượng hóa Tài khoản (ERC-4337 & EIP-7702):** Tách biệt khái niệm "người ký" và "tài khoản giữ tiền", mở khóa giao dịch gộp nhiều bước, trả gas bằng stablecoin qua Paymaster và nâng cấp trực tiếp ví EOA truyền thống.
@@ -36,7 +36,7 @@ Chương 07 bao phủ DAO, NFT, hạ tầng Web3, MEV, kháng lượng tử và 
 ![Chuỗi khối — thứ tự giao dịch trong block là sân khấu MEV / PBS](https://upload.wikimedia.org/wikipedia/commons/9/98/Blockchain.svg)
 *Nguồn: [Wikimedia Commons — Blockchain](https://commons.wikimedia.org/wiki/File:Blockchain.svg). Lộ trình PBS: [ethereum.org/roadmap/pbs](https://ethereum.org/roadmap/pbs/).*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. Restaking: Bảo mật như một dịch vụ
 
@@ -86,7 +86,7 @@ Giả sử một Validator đang stake **$$100\text{ ETH}$$** trên Ethereum L1 
 **Bài học hệ thống:** Trong kinh tế học mật mã không bao giờ có lợi suất miễn phí — Restaking mở rộng *bảo mật dùng chung*, đồng thời ghép thêm *rủi ro tương quan* mà mỗi operator phải định giá cẩn thận trước khi tham gia.
 </div>
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Một kịch bản thực tế có thể kết nối trực tiếp nhiều bài học trong chương: một NFT theo chuẩn ERC-6551 nắm giữ USDC cùng khóa phiên (session key) theo ERC-4337; một dịch vụ AVS được bảo đảm bằng restaking cung cấp nguồn giá oracle; và giao dịch hoán đổi trong khối được các builder sắp xếp trước khi đấu giá cho proposer. Ở tầng quản trị, Optimism Collective (DAO quản trị Superchain) bỏ phiếu cho các nâng cấp bằng chứng lỗi (bài 04.99), cho thấy DAO đã mở rộng sang điều hành hạ tầng kỹ thuật chứ không chỉ quản lý ngân quỹ:
 
@@ -102,7 +102,7 @@ Restaking làm tăng rủi ro hệ thống do các tầng cắt phạt chồng c
 
 ## 5. Phạm vi bổ sung của bài giảng
 
-Người học vẫn cần nắm vững các bài 07.00–07.05 về DAO, chuẩn NFT, hạ tầng Web3, cơ chế MEV, lý thuyết PQC và định hướng tương lai. Bài tùy chọn này bổ sung góc nhìn cập nhật gắn với EigenLayer, ERC-6551, inclusion lists/ePBS, chuẩn FIPS 203 và quản trị Superchain.
+Người học vẫn cần nắm vững các bài 07.00–07.05 về DAO, chuẩn NFT, hạ tầng Web3, cơ chế MEV, lý thuyết PQC và định hướng tương lai. Bài tùy chọn này bổ sung cách nhìn cập nhật gắn với EigenLayer, ERC-6551, inclusion lists/ePBS, chuẩn FIPS 203 và quản trị Superchain.
 
 ## 6. Tài liệu gốc (2022–2026)
 

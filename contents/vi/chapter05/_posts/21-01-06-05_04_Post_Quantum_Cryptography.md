@@ -17,7 +17,7 @@ Mật mã hậu lượng tử (PQC) không phải khoa học viễn tưởng xa 
 
 ---
 
-## Kiến thức cần nhớ: Mật mã Hậu lượng tử cho Blockchain đứng trên bốn trụ cột nào?
+## Kiến thức cần nhớ: Mật mã Hậu lượng tử cho Blockchain đứng trên bốn phần chính nào?
 
 1. **Bản đồ đe dọa lượng tử (Shor vs. Grover):** Thuật toán **Shor** phá hoàn toàn chữ ký khóa công khai (ECDSA, Ed25519, RSA, BLS) trong thời gian đa thức; ngược lại, thuật toán **Grover** chỉ tăng tốc bậc hai với hàm băm SHA-256 (kéo mức an toàn 256-bit xuống 128-bit — vẫn rất an toàn, không cần bỏ SHA-256!).
 2. **Các họ chữ ký PQC chính:** Mật mã dựa trên **Lưới** (ML-DSA / Dilithium, Falcon — cân bằng tốt giữa tốc độ và kích thước) và mật mã dựa trên **Hàm băm** (SLH-DSA / SPHINCS+, XMSS — bảo thủ nhất về giả định an toàn nhưng chữ ký lớn).
@@ -30,7 +30,7 @@ Mật mã hậu lượng tử (PQC) không phải khoa học viễn tưởng xa 
 
 Máy tính lượng tử đặt ra một mối đe dọa trực tiếp đối với nền tảng mật mã học hiện tại của công nghệ blockchain. Trong khi máy tính cổ điển xử lý các bit nhị phân (0 hoặc 1), máy tính lượng tử khai thác các hiện tượng cơ học lượng tử như **chồng chập (superposition)** và **vướng víu (entanglement)** để xử lý các bit lượng tử (qubit) có thể tồn tại đồng thời ở nhiều trạng thái. Nhờ đó, một số thuật toán lượng tử có thể giải quyết các bài toán toán học nhanh hơn theo cấp số mũ so với thuật toán cổ điển tốt nhất, đe dọa trực tiếp các lược đồ mật mã đang bảo vệ hàng tỷ USD tài sản trên các hệ sinh thái blockchain.
 
-Mối đe dọa này xuất phát từ những thuật toán lượng tử cụ thể làm lung lay các giả định bảo mật cốt lõi. **Thuật toán Shor**, do Peter Shor đề xuất năm 1994, giải được bài toán phân tích thừa số nguyên tố và bài toán logarit rời rạc trong thời gian đa thức trên máy tính lượng tử. Đây chính là hai bài toán nền tảng cho RSA (phân tích thừa số) và ECDSA (logarit rời rạc) — các lược đồ chữ ký số đang bảo vệ hầu hết các blockchain hiện nay như Bitcoin và Ethereum. Một máy tính lượng tử đủ mạnh có thể suy ra khóa bí mật từ khóa công khai, cho phép kẻ tấn công chiếm đoạt tài sản từ bất kỳ địa chỉ nào đã từng để lộ khóa công khai.
+Mối đe dọa này xuất phát từ những thuật toán lượng tử cụ thể làm lung lay các giả định bảo mật chính. **Thuật toán Shor**, do Peter Shor đề xuất năm 1994, giải được bài toán phân tích thừa số nguyên tố và bài toán logarit rời rạc trong thời gian đa thức trên máy tính lượng tử. Đây chính là hai bài toán nền tảng cho RSA (phân tích thừa số) và ECDSA (logarit rời rạc) — các lược đồ chữ ký số đang bảo vệ hầu hết các blockchain hiện nay như Bitcoin và Ethereum. Một máy tính lượng tử đủ mạnh có thể suy ra khóa bí mật từ khóa công khai, cho phép kẻ tấn công chiếm đoạt tài sản từ bất kỳ địa chỉ nào đã từng để lộ khóa công khai.
 
 Các ước tính về thời điểm máy tính lượng tử đủ mạnh để phá vỡ ECDSA 256-bit vẫn còn nhiều khác biệt: ước tính thận trọng cho rằng cần khoảng 10–15 năm, trong khi ước tính lạc quan hơn về phía bảo mật kéo dài từ 20–30 năm. Tuy nhiên, tiến độ phần cứng trong những năm gần đây khiến cộng đồng phải chú ý nhiều hơn: Google công bố mốc "ưu thế lượng tử" năm 2019 với bộ xử lý Sycamore 53 qubit; IBM giới thiệu chip Osprey 433 qubit năm 2022; và Atom Computing trình diễn hệ thống 1.225 qubit năm 2023. Dù các hệ thống này còn xa ngưỡng cần thiết về mặt mật mã học (ước tính khoảng 4.000 qubit logic đã sửa lỗi để phá ECDSA), tốc độ phát triển cho thấy việc chuẩn bị sớm là cần thiết.
 
@@ -192,7 +192,7 @@ Tại sao Bitcoin và Ethereum không thể đơn giản "đổi hàm `ecdsa_ver
 
 **Lối thoát kỹ thuật:** Phép tính tay ở trên cho thấy rõ vì sao nghiên cứu blockchain hậu lượng tử tập trung vào **Falcon** (chữ ký nhỏ hơn, ~666 byte) và đặc biệt là **tổng hợp chữ ký bằng ZK-STARK** — gom 4.000 chữ ký PQC ngoài chuỗi thành một bằng chứng STARK duy nhất vài chục KB đưa lên block!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ```python
 # Post-quantum migration strategy simulation
@@ -243,7 +243,7 @@ class QuantumResistantBlockchain:
 
 ## 6. Thách thức, tấn công và sự đánh đổi
 
-- **Chọn thời điểm chuyển đổi**: Chuyển đổi quá sớm làm lãng phí tài nguyên do chữ ký lớn và xác minh chậm hơn; chuyển đổi quá muộn lại tạo rủi ro máy tính lượng tử phá vỡ mật mã hiện hành trước khi mạng lưới hoàn tất nâng cấp. Việc theo dõi sát tiến bộ phần cứng lượng tử là cần thiết, dù các bước đột phá rất khó dự báo chính xác.
+- **Chọn thời điểm chuyển đổi**: Chuyển đổi quá sớm làm lãng phí tài nguyên do chữ ký lớn và xác minh chậm hơn; chuyển đổi quá muộn lại tạo rủi ro máy tính lượng tử phá vỡ mật mã hiện hành trước khi mạng lưới hoàn tất nâng cấp. Việc theo dõi sát tiến bộ phần cứng lượng tử là cần thiết, dù các bước tiến lớn rất khó dự báo chính xác.
 - **Phình to kích thước chữ ký**: Chữ ký hậu lượng tử lớn hơn ECDSA từ 10 đến 100 lần. Với giới hạn kích thước khối cố định, số giao dịch mỗi khối sẽ giảm mạnh. Các phương án như tăng kích thước khối (gây lo ngại về tập trung hóa), nén chữ ký một phần hoặc chấp nhận thông lượng thấp hơn đều buộc mạng lưới phải đánh đổi giữa bảo mật hậu lượng tử và hiệu năng.
 
 ---
@@ -295,7 +295,7 @@ Timeline: 10-30 years (uncertain!)
 
 ## 10. Tóm tắt
 
-Mật mã học hậu lượng tử giữ vai trò then chốt đối với an toàn dài hạn của blockchain trước sự phát triển của máy tính lượng tử. Thuật toán Shor đe dọa trực tiếp chữ ký ECDSA hiện hành, buộc hệ sinh thái phải chuẩn bị lộ trình chuyển sang các lược đồ kháng lượng tử dựa trên mạng lưới, hàm băm hoặc mã sửa lỗi. Dù thời điểm xuất hiện máy tính lượng tử đủ mạnh còn cách khoảng 10–30 năm, mức độ phức tạp của quá trình chuyển đổi đòi hỏi phải chuẩn bị từ sớm.
+Mật mã học hậu lượng tử giữ vai trò quan trọng đối với an toàn dài hạn của blockchain trước sự phát triển của máy tính lượng tử. Thuật toán Shor đe dọa trực tiếp chữ ký ECDSA hiện hành, buộc hệ sinh thái phải chuẩn bị lộ trình chuyển sang các lược đồ kháng lượng tử dựa trên mạng lưới, hàm băm hoặc mã sửa lỗi. Dù thời điểm xuất hiện máy tính lượng tử đủ mạnh còn cách khoảng 10–30 năm, mức độ phức tạp của quá trình chuyển đổi đòi hỏi phải chuẩn bị từ sớm.
 
 Quá trình chuẩn hóa của NIST đã cung cấp các thuật toán sẵn sàng để nghiên cứu và triển khai. Thách thức trọng tâm nằm ở việc cân bằng giữa kích thước chữ ký lớn, tốc độ xác minh chậm hơn và yêu cầu băng thông cao hơn, đồng thời đảm bảo quá trình chuyển đổi diễn ra suôn sẻ mà không làm gián đoạn hệ sinh thái hiện có.
 

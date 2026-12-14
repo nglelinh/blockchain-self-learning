@@ -15,7 +15,7 @@ Trong lập trình web truyền thống, nếu bạn viết nhầm một dòng c
 
 ---
 
-## Kiến thức cần nhớ: Lập trình Solidity an toàn và tối ưu đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Lập trình Solidity an toàn và tối ưu đứng trên ba phần chính nào?
 
 ### 1. Hệ kiểu tĩnh, Giao diện ABI và Bố cục Ô nhớ (Storage Layout)
 Solidity biên dịch thành bytecode EVM và giao tiếp với thế giới bên ngoài qua chuẩn **ABI (Application Binary Interface)**: mỗi hàm được nhận diện bằng **4 byte đầu của mã băm Keccak-256** của chữ ký hàm (ví dụ `transfer(address,uint256)` có selector `0xa9059cbb`). Bên trong hợp đồng, các biến trạng thái được xếp tuần tự vào các **ô nhớ 32 byte (storage slots)** — cách bạn sắp xếp thứ tự khai báo biến quyết định trực tiếp chi phí gas!
@@ -692,7 +692,7 @@ Trong thực tế, giới hạn an toàn cho vòng lặp trên chuỗi thấp h�
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Hợp đồng token chuẩn ERC-20 hoàn chỉnh
 

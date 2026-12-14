@@ -13,7 +13,7 @@ categories:
 
 Một trong những hiểu lầm lớn nhất của người mới bước vào thế giới crypto là tin rằng Bitcoin hay Ethereum có tính "ẩn danh". Trên thực tế, blockchain công khai giống như một **cuốn sổ kế toán bằng kính trong suốt** đặt giữa quảng trường: mọi số dư, mọi giao dịch từng xảy ra từ ngày đầu tiên đều được phơi bày vĩnh viễn. Chỉ cần một lần bạn rút tiền từ sàn giao dịch có xác minh danh tính (KYC) về ví cá nhân, các công ty phân tích chuỗi có thể lần ngược và liên kết toàn bộ mạng lưới địa chỉ của bạn chỉ trong vài giây!
 
-Bài học mở đầu Chương 5 bóc tách ranh giới giữa **ẩn danh giả (pseudonymity)** và **quyền riêng tư thật sự**, giải thích những thuật toán truy vết đồ thị giao dịch mà giới phân tích chuỗi đang dùng, và đặt nền móng toán học để đo lường mức độ riêng tư bằng **tập ẩn danh** và **entropy thông tin**.
+Bài học mở đầu Chương 5 bóc tách ranh giới giữa **ẩn danh giả (pseudonymity)** và **quyền riêng tư thật sự**, giải thích những thuật toán truy vết đồ thị giao dịch mà giới phân tích chuỗi đang dùng, và xây dựng cơ sở toán học để đo lường mức độ riêng tư bằng **tập ẩn danh** và **entropy thông tin**.
 
 ---
 
@@ -53,7 +53,7 @@ Anonymous (Ideal):
 
 **Bài toán quyền riêng tư**:
 
-Tính minh bạch — một trong những đặc tính cốt lõi của blockchain — đồng thời cũng là thách thức lớn nhất đối với quyền riêng tư.
+Tính minh bạch — một trong những đặc tính phần chính của blockchain — đồng thời cũng là thách thức lớn nhất đối với quyền riêng tư.
 
 **Lợi ích của tính minh bạch**:
 - Bất kỳ ai cũng có thể xác minh giao dịch.
@@ -832,7 +832,7 @@ Tại sao trong một giao dịch trộn **CoinJoin**, mọi người tham gia l
 
 **Kết luận:** Quyền riêng tư trên blockchain là một *tài sản tập thể* — một đầu mối rò rỉ siêu dữ liệu (số tiền lẻ, thời gian trùng khớp, địa chỉ IP) có thể làm sụp đổ entropy của cả nhóm.
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Tornado Cash (Công cụ trộn giao dịch trên Ethereum)
 

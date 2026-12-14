@@ -19,7 +19,7 @@ Nhà khoa học máy tính huyền thoại Edsger Dijkstra từng nói một câ
 
 ## Kiến thức cần nhớ: Xác minh Hình thức dựa trên những nhánh toán học nào?
 
-1. **Logic Hoare ($$\{P\}\, C\, \{Q\}$$) & Bất biến hệ thống:** Đặc tả toán học nói rằng nếu tiền điều kiện $$P$$ đúng trước khi chạy lệnh $$C$$, thì hậu điều kiện $$Q$$ chắc chắn đúng sau khi $$C$$ kết thúc. Trong DeFi, bất biến cốt lõi thường là *"tổng số dư mọi tài khoản luôn bằng tổng cung token"*.
+1. **Logic Hoare ($$\{P\}\, C\, \{Q\}$$) & Bất biến hệ thống:** Đặc tả toán học nói rằng nếu tiền điều kiện $$P$$ đúng trước khi chạy lệnh $$C$$, thì hậu điều kiện $$Q$$ chắc chắn đúng sau khi $$C$$ kết thúc. Trong DeFi, bất biến chính thường là *"tổng số dư mọi tài khoản luôn bằng tổng cung token"*.
 2. **Thực thi tượng trưng & Bộ giải SMT (Symbolic Execution — Z3):** Thay biến đầu vào bằng ký hiệu đại số $$x, y$$ rồi đưa mọi nhánh điều kiện vào bộ giải thỏa mãn công thức (SMT Solver). Nếu tồn tại dù chỉ 1 đầu vào phá vỡ bất biến, bộ giải sẽ tự động in ra đúng **phản ví dụ tấn công**!
 3. **Kiểm tra mô hình (Model Checking):** Duyệt có hệ thống toàn bộ đồ thị trạng thái hữu hạn của giao thức (đặc biệt hữu ích cho cơ chế đồng thuận và giao thức nhiều bên).
 4. **Trợ lý chứng minh định lý (Interactive Theorem Provers — Coq, Lean, Isabelle):** Chứng minh bằng máy hoàn chỉnh từng bước logic cho các hệ thống siêu trọng yếu (như lõi compiler, mạch ZK và hợp đồng cầu nối).
@@ -236,7 +236,7 @@ Ta muốn chứng minh bất biến bảo toàn tổng cung $$I:\ \sum_i \text{b
 
 Chỉ một điều kiện nhỏ `from != to` mà unit test thông thường rất dễ quên, nhưng khi viết bộ ba Hoare $$\{P\}\,C\,\{Q\}$$ cho bộ giải SMT, máy tính lập tức chỉ ra phản ví dụ `from = to = Alice, amt = 100` trong chưa tới 1 mili-giây!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ```python
 from z3 import *
@@ -312,7 +312,7 @@ rule transferPreservesTotal(address from, address to, uint amount) {
 
 ## 6. Thách thức, tấn công và sự đánh đổi
 
-- **Thách thức đặc tả (Specification challenge)**: Các thuộc tính cần kiểm chứng phải được phát biểu đúng và đầy đủ. Một đặc tả thiếu sót có thể tạo ra cảm giác an toàn giả tạo — hợp đồng được chứng minh đúng nhưng chỉ trên một tập thuộc tính chưa hoàn chỉnh. Chẳng hạn, hợp đồng The DAO vẫn có thể vượt qua xác minh nếu đặc tả bỏ sót ràng buộc về tái nhập. Việc xác định đúng các thuộc tính cốt lõi đòi hỏi trình độ chuyên môn cao.
+- **Thách thức đặc tả (Specification challenge)**: Các thuộc tính cần kiểm chứng phải được phát biểu đúng và đầy đủ. Một đặc tả thiếu sót có thể tạo ra cảm giác an toàn giả tạo — hợp đồng được chứng minh đúng nhưng chỉ trên một tập thuộc tính chưa hoàn chỉnh. Chẳng hạn, hợp đồng The DAO vẫn có thể vượt qua xác minh nếu đặc tả bỏ sót ràng buộc về tái nhập. Việc xác định đúng các thuộc tính chính đòi hỏi trình độ chuyên môn cao.
 - **Bùng nổ trạng thái (State explosion)**: Hạn chế phạm vi áp dụng của kiểm tra mô hình. Một hợp đồng có $$n$$ biến logic đã có $$2^n$$ trạng thái; khi có thêm các biến số nguyên 256-bit, không gian trạng thái trở nên khổng lồ. Các kỹ thuật trừu tượng hóa giúp giảm tải nhưng có thể gây sai lệch tinh vi giữa mô hình trừu tượng và mã triển khai thực tế.
 - **Bài toán chi phí — lợi ích**: Xác minh hình thức đòi hỏi nhiều tuần đến nhiều tháng làm việc của chuyên gia cùng công cụ và tài nguyên tính toán chuyên dụng, trong khi hiệu quả phòng ngừa khó thấy rõ cho đến khi sự cố xảy ra. Với hợp đồng nhỏ, chi phí có thể vượt quá mức rủi ro; với các giao thức quản lý hàng tỷ USD, khoản đầu tư này là hợp lý, còn ở nhóm dự án tầm trung, ngưỡng quyết định vẫn chưa rõ ràng.
 
@@ -366,7 +366,7 @@ Smart Contract
 
 ## 10. Tóm tắt
 
-Xác minh hình thức mang lại các đảm bảo toán học về tính đúng đắn của hợp đồng thông minh mà kiểm thử truyền thống không thể cung cấp. Nhờ các kỹ thuật như logic Hoare, thực thi ký hiệu, kiểm tra mô hình và chứng minh định lý, nhóm phát triển có thể chứng minh hợp đồng thỏa mãn những thuộc tính cốt lõi trên toàn bộ không gian đầu vào và trạng thái. Dù còn đối mặt với khó khăn về viết đặc tả, bùng nổ trạng thái và yêu cầu nhân lực chuyên sâu, phương pháp này ngày càng trở thành thành phần thiết yếu cho các giao thức giá trị lớn do tính bất biến của mã hợp đồng trên chuỗi.
+Xác minh hình thức mang lại các đảm bảo toán học về tính đúng đắn của hợp đồng thông minh mà kiểm thử truyền thống không thể cung cấp. Nhờ các kỹ thuật như logic Hoare, thực thi ký hiệu, kiểm tra mô hình và chứng minh định lý, nhóm phát triển có thể chứng minh hợp đồng thỏa mãn những thuộc tính chính trên toàn bộ không gian đầu vào và trạng thái. Dù còn đối mặt với khó khăn về viết đặc tả, bùng nổ trạng thái và yêu cầu nhân lực chuyên sâu, phương pháp này ngày càng trở thành thành phần thiết yếu cho các giao thức giá trị lớn do tính bất biến của mã hợp đồng trên chuỗi.
 
 Các công cụ như Certora Prover, K Framework và Z3 giúp quá trình xác minh tiếp cận gần hơn với thực tế sản xuất. Nắm vững nền tảng xác minh hình thức giúp kỹ sư vừa đánh giá tốt hơn độ an toàn của các hợp đồng hiện có, vừa thiết kế được những giao thức mới có cơ sở chứng minh chặt chẽ.
 

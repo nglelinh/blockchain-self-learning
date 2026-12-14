@@ -17,7 +17,7 @@ Câu trả lời táo bạo của Satoshi Nakamoto là biến **điện năng v�
 
 ---
 
-## Kiến thức cần nhớ: Toán học và Kinh tế học của Proof-of-Work đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Toán học và Kinh tế học của Proof-of-Work đứng trên ba phần chính nào?
 
 Nếu bạn đã học xác suất thống kê ở đại học (phân phối hình học, phân phối mũ, quá trình Poisson và bước đi ngẫu nhiên), bạn đã nắm gần như trọn bộ công cụ phân tích PoW:
 
@@ -60,7 +60,7 @@ Hãy kiểm tra trực tiếp hai phép tính kinh điển của Bitcoin bằng 
 
 ## 1. Tổng quan về khái niệm
 
-**Proof-of-Work (PoW)** là cơ chế đồng thuận cốt lõi của Bitcoin, cho phép hàng nghìn nút độc lập thống nhất về thứ tự giao dịch mà không cần tin cậy lẫn nhau. Ý tưởng nền tảng của PoW đã xuất hiện trước Bitcoin nhưng được Satoshi Nakamoto tích hợp theo một cách mới vào bài toán đồng thuận phân tán.
+**Proof-of-Work (PoW)** là cơ chế đồng thuận phần chính của Bitcoin, cho phép hàng nghìn nút độc lập thống nhất về thứ tự giao dịch mà không cần tin cậy lẫn nhau. Ý tưởng nền tảng của PoW đã xuất hiện trước Bitcoin nhưng được Satoshi Nakamoto tích hợp theo một cách mới vào bài toán đồng thuận phân tán.
 
 **Bối cảnh lịch sử**:
 
@@ -73,7 +73,7 @@ Satoshi Nakamoto điều chỉnh cơ chế này cho bài toán đồng thuận p
 4. **Tạo rào cản chi phí kinh tế**: Muốn tấn công mạng lưới, kẻ tấn công phải chi trả tài nguyên thực tương đương hoặc lớn hơn mạng trung thực.
 
 <div class="textbook-statement" markdown="1">
-**Nguyên lý cốt lõi**:
+**Nguyên lý chính**:
 
 Các thợ đào (miners) cạnh tranh tìm một số gọi là **nonce** sao cho giá trị băm kép của phần đầu khối nhỏ hơn một ngưỡng mục tiêu (`Target`) cho trước:
 
@@ -1111,7 +1111,7 @@ Thực tế cho thấy tính kháng ASIC tuyệt đối rất khó duy trì dài
 
 ## 10. Tóm tắt và điểm chính
 
-**Khái niệm cốt lõi**:
+**Khái niệm chính**:
 1. PoW là cơ chế đồng thuận kiểu xổ số: sức mạnh băm càng lớn, xác suất thắng càng cao.
 2. Sử dụng băm kép SHA-256 so sánh với ngưỡng `Target` điều chỉnh động.
 3. Độ khó tự cập nhật sau mỗi 2.016 block để giữ nhịp độ trung bình 10 phút/block.

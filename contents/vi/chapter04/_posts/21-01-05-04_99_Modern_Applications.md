@@ -20,7 +20,7 @@ Bài cập nhật hiện đại này nối trực tiếp kiến thức mở rộ
 
 ---
 
-## Kiến thức cần nhớ: Lộ trình mở rộng 2022–2026 đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Lộ trình mở rộng 2022–2026 đứng trên ba phần chính nào?
 
 1. **Dữ liệu Blob & Cam kết đa thức KZG (EIP-4844 / Proto-Danksharding):** Tách dữ liệu tạm của Rollup khỏi calldata vĩnh viễn của EVM thành các gói **Blob 128 KB** tự xóa sau ~18 ngày, kèm cam kết mật mã KZG giúp L1 xác minh mà không cần lưu mãi mãi.
 2. **Bằng chứng lỗi tương tác (Permissionless Fault Proofs / Bisection Game):** Cơ chế cho phép bất kỳ ai thách thức một gốc trạng thái sai của Optimistic Rollup và phân xử công bằng trên L1 chỉ trong vài chục bước.
@@ -41,7 +41,7 @@ Bên cạnh đó, các hệ thống zkEVM (zkSync Era, Scroll, Linea, Polygon zk
 ![Chuỗi khối L1 — rollup neo khả dụng dữ liệu và quyết toán vào L1; từ năm 2024 sử dụng blob thay cho calldata](https://upload.wikimedia.org/wikipedia/commons/9/98/Blockchain.svg)
 *Nguồn: [Wikimedia Commons — Blockchain](https://commons.wikimedia.org/wiki/File:Blockchain.svg). Phân loại L2: [ethereum.org/layer-2](https://ethereum.org/layer-2/) và [L2BEAT](https://l2beat.com/scaling/summary).*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. EIP-4844 và thị trường phí blob
 
@@ -83,7 +83,7 @@ Câu trả lời là **tìm kiếm nhị phân tương tác (Bisection Game)** g
 
 Còn với **EIP-4844**, 1 Blob chứa $$4{,}096$$ phần tử trường $$\times 32\text{ byte} = 131{,}072\text{ byte}$$ (128 KB) có thị trường phí riêng độc lập với gas thực thi EVM — đó là lý do phí L2 giảm hàng chục lần dù L1 vẫn đang tắc nghẽn.
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Trong OP Stack sau Dencun, thành phần `op-batcher` tự động chọn gửi dữ liệu qua blob thay vì calldata khi `blob_base_fee` thấp hơn. Với hệ thống fault proof, `op-challenger` theo dõi `DisputeGameFactory` và thực hiện chia đôi vết thực thi cho tới một lệnh MIPS đơn lẻ. Điểm cần nắm ở đây là vai trò cụ thể của từng thành phần vận hành (`batcher`, `proposer`, `challenger`, `guardian`).
 

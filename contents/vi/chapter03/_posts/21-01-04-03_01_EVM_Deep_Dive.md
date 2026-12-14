@@ -17,7 +17,7 @@ Câu trả lời nằm ở **Máy ảo Ethereum (EVM)** — một chiếc máy t
 
 ---
 
-## Kiến thức cần nhớ: Máy ảo Ethereum (EVM) đứng trên ba trụ cột khoa học máy tính nào?
+## Kiến thức cần nhớ: Máy ảo Ethereum (EVM) đứng trên ba phần chính khoa học máy tính nào?
 
 ### 1. Kiến trúc Máy ảo Ngăn xếp 256-bit (Stack-based VM)
 Khác với CPU x86/ARM dùng thanh ghi (registers), EVM là máy ảo dùng **ngăn xếp (stack)** với kích thước mỗi từ (word) đúng **256 bit (32 byte)** — kích thước được chọn có chủ đích để khớp hoàn hảo với mã băm Keccak-256 và tọa độ chữ ký đường cong elliptic `secp256k1`! Ngăn xếp có độ sâu tối đa 1.024 phần tử, và các lệnh chỉ thao tác trên tối đa 16 phần tử trên cùng (`DUP1`–`DUP16`, `SWAP1`–`SWAP16` — nguồn gốc của lỗi biên dịch nổi tiếng *"Stack too deep"*).
@@ -913,7 +913,7 @@ Vì bị chặn trên hữu hạn, chương trình trên EVM luôn dừng.
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Cài đặt mô phỏng EVM đơn giản
 

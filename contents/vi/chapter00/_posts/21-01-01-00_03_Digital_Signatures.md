@@ -17,9 +17,9 @@ Lời giải thiên tài của mật mã học hiện đại (Diffie–Hellman 1
 
 ---
 
-## Kiến thức cần nhớ: Mật mã khóa công khai và Chữ ký số đứng trên ba trụ cột toán học nào?
+## Kiến thức cần nhớ: Mật mã khóa công khai và Chữ ký số đứng trên ba phần chính toán học nào?
 
-Với nền tảng số học đồng dư và đại số trừu tượng bậc đại học, bạn có thể nhìn thấu cơ chế của chữ ký số qua ba trụ cột:
+Với nền tảng số học đồng dư và đại số trừu tượng bậc đại học, bạn có thể nhìn thấu cơ chế của chữ ký số qua ba phần chính:
 
 ### 1. Lý thuyết số đồng dư và Hàm cửa sập (RSA)
 Phép nhân hai số nguyên tố lớn $$p \times q = n$$ chỉ mất vài micro giây, nhưng bài toán ngược lại — phân tích $$n$$ (cỡ 2048 bit) ra thừa số nguyên tố $$p, q$$ — hiện chưa có thuật toán cổ điển nào giải nhanh. Nhờ định lý Euler $$a^{\varphi(n)} \equiv 1 \pmod n$$, người biết $$p, q$$ dễ dàng tính khóa nghịch đảo $$d \equiv e^{-1} \pmod{\varphi(n)}$$ để ký, trong khi cả thế giới chỉ cần biết $$(e, n)$$ để kiểm tra.
@@ -256,7 +256,7 @@ Order (number of points):
       BAAEDCE6 AF48A03B BFD25E8C D0364141
 ```
 
-**Phép cộng điểm (góc nhìn hình học)**:
+**Phép cộng điểm (cách nhìn hình học)**:
 - Cho hai điểm $$ P $$ và $$ Q $$ trên đường cong.
 - Vẽ đường thẳng đi qua $$ P $$ và $$ Q $$, cắt đường cong tại điểm thứ ba $$ R' $$.
 - Lấy đối xứng $$ R' $$ qua trục hoành $$ x $$ để thu được điểm tổng $$ R = P + Q $$.
@@ -976,8 +976,8 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 | **"New Directions in Cryptography"** | 1976 | Diffie, Hellman | Khởi xướng khái niệm mật mã khóa công khai |
 | **"A Method for Obtaining Digital Signatures"** | 1978 | Rivest, Shamir, Adleman | Thuật toán RSA — hệ mật khóa công khai thực tiễn đầu tiên |
 | **"A Digital Signature Based on a Conventional Encryption Function"** | 1987 | Ralph Merkle | Lược đồ chữ ký Merkle |
-| **"Elliptic Curve Cryptosystems"** | 1985 | Neal Koblitz | Đặt nền móng cho mật mã đường cong elliptic (ECC) |
-| **"Elliptic Curve Discrete Logarithm Problem"** | 1985 | Victor Miller | Đặt nền móng cho mật mã đường cong elliptic (ECC) |
+| **"Elliptic Curve Cryptosystems"** | 1985 | Neal Koblitz | Làm cơ sở cho mật mã đường cong elliptic (ECC) |
+| **"Elliptic Curve Discrete Logarithm Problem"** | 1985 | Victor Miller | Làm cơ sở cho mật mã đường cong elliptic (ECC) |
 | **"Digital Signature Standard (DSS)"** | 1994 | NIST FIPS 186 | Chuẩn hóa thuật toán DSA và ECDSA |
 | **"SEC 2: Recommended Elliptic Curve Domain Parameters"** | 2010 | SECG | Đặc tả tham số đường cong `secp256k1` dùng trong Bitcoin |
 | **"Deterministic Usage of DSA and ECDSA"** | 2013 | RFC 6979 | Chuẩn sinh `nonce` tất định an toàn |
@@ -1011,7 +1011,7 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 
 ## 10. Tóm tắt và điểm chính
 
-**Khái niệm cốt lõi**:
+**Khái niệm chính**:
 1. Chữ ký số đảm bảo tính xác thực, không thể chối bỏ và toàn vẹn dữ liệu.
 2. Hoạt động dựa trên mật mã khóa công khai với cặp `(khóa công khai, khóa bí mật)`.
 3. Bitcoin sử dụng ECDSA trên đường cong `secp256k1` (và mở rộng sang Schnorr từ Taproot).
@@ -1041,7 +1041,7 @@ Kỹ thuật này từng được ứng dụng trong các hệ thống tiền đ
 - Chữ ký ngưỡng: triển khai mô hình $$ m $$-trên-$$ n $$ mà không lộ cấu trúc đa chữ ký.
 - Chữ ký BLS (Ethereum 2.0): cho phép gộp nhiều chữ ký thành một.
 
-**Điểm chốt**: Chữ ký số là thành phần mật mã cốt lõi tạo nên quyền sở hữu phi tập trung trong blockchain, chuyển đổi việc nắm giữ khóa bí mật thành quyền kiểm soát tài sản số thông qua chứng minh toán học.
+**Điểm chốt**: Chữ ký số là thành phần mật mã chính tạo nên quyền sở hữu phi tập trung trong blockchain, chuyển đổi việc nắm giữ khóa bí mật thành quyền kiểm soát tài sản số thông qua chứng minh toán học.
 
 ---
 

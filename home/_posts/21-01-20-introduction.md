@@ -9,7 +9,7 @@ chapter: home
 
 Làm thế nào hàng nghìn máy tính xa lạ trên Internet — không có ngân hàng trung ương hay máy chủ điều phối, thậm chí có một bộ phận nút mạng cố tình gian lận — vẫn thống nhất được một cuốn sổ cái công khai duy nhất không thể giả mạo?
 
-**Blockchain** không phải phép màu tài chính, mà là giao điểm chặt chẽ của ba trụ cột khoa học máy tính: **Mật mã học** (hàm băm, chữ ký số, cây Merkle, chứng minh không tiết lộ thông tin ZKP), **Hệ thống phân tán** (định lý bất khả FLP, dung sai lỗi Byzantine PBFT/HotStuff) và **Lý thuyết trò chơi** (Proof-of-Work, Proof-of-Stake, cơ chế thưởng–phạt kinh tế).
+**Blockchain** không phải phép màu tài chính, mà là giao điểm chặt chẽ của ba phần chính khoa học máy tính: **Mật mã học** (hàm băm, chữ ký số, cây Merkle, chứng minh không tiết lộ thông tin ZKP), **Hệ thống phân tán** (định lý bất khả FLP, dung sai lỗi Byzantine PBFT/HotStuff) và **Lý thuyết trò chơi** (Proof-of-Work, Proof-of-Stake, cơ chế thưởng–phạt kinh tế).
 
 <div class="content-box insight-box textbook-block" markdown="1">
 

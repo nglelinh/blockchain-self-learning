@@ -17,12 +17,12 @@ Thú vị thay, cùng xuất phát từ một tầm nhìn "Internet của các B
 
 ---
 
-## Kiến thức cần nhớ: Hai triết lý Đa chuỗi — Polkadot vs. Cosmos khác nhau ở bốn trụ cột nào?
+## Kiến thức cần nhớ: Hai triết lý Đa chuỗi — Polkadot vs. Cosmos khác nhau ở bốn phần chính nào?
 
 1. **Mô hình Bảo mật (Shared Security vs. Sovereign Security):** Polkadot gom toàn bộ validator vào một **Relay Chain** trung tâm để bảo vệ chung cho tất cả các Parachain; Cosmos để mỗi App-chain tự vận hành bộ validator và token riêng (tối đa hóa chủ quyền), chỉ chia sẻ bảo mật khi tự nguyện bật *Interchain Security*.
 2. **Giao thức truyền tin chuẩn hóa (XCM vs. IBC):** Polkadot dùng **XCM** truyền tin nhắn trực tiếp dưới chung một ô bảo mật; Cosmos dùng **IBC** (chuẩn giao tiếp dựa trên Light Client giữa hai chuỗi độc lập, tương tự TCP/IP cho blockchain).
 3. **Đồng thuận & Hoàn tất:** Polkadot tách sản xuất block (BABE) khỏi hoàn tất (GRANDPA); Cosmos dùng động cơ BFT **CometBFT (Tendermint)** hoàn tất tức thì trong 1 block.
-4. **Đánh đổi cốt lõi:** Bảo mật tức thì và đồng nhất cho chuỗi nhỏ (Polkadot) đối đầu với quyền tự do nâng cấp, thu phí và chủ quyền kinh tế tuyệt đối (Cosmos).
+4. **Đánh đổi chính:** Bảo mật tức thì và đồng nhất cho chuỗi nhỏ (Polkadot) đối đầu với quyền tự do nâng cấp, thu phí và chủ quyền kinh tế tuyệt đối (Cosmos).
 
 ---
 
@@ -36,7 +36,7 @@ Trên Polkadot, relay chain đóng vai trò điều phối và bảo chứng an 
 
 **Cosmos**, do **Jae Kwon** và **Ethan Buchman** phát triển, đi theo hướng đề cao tính tự chủ. Các blockchain độc lập (**zones**) giao tiếp với nhau qua giao thức chuẩn **IBC (Inter-Blockchain Communication)** trong khi vẫn giữ trọn quyền kiểm soát về quản trị, cơ chế đồng thuận và kinh tế token. Khác với Polkadot, mỗi zone trong Cosmos tự chịu trách nhiệm bảo mật cho chính mình; **Cosmos Hub** là chuỗi đầu tiên hỗ trợ IBC và đóng vai trò điểm kết nối nhưng không áp đặt lớp bảo mật lên các zone khác.
 
-Sự khác biệt về triết lý này phản ánh sự đánh đổi cốt lõi trong thiết kế hệ thống: Polkadot ưu tiên khởi tạo bảo mật đồng đều và phối hợp chặt chẽ, chấp nhận giảm một phần chủ quyền của từng chuỗi; Cosmos ưu tiên chủ quyền và tính linh hoạt tối đa, chấp nhận mức độ bảo mật không đồng đều giữa các zone.
+Sự khác biệt về triết lý này phản ánh sự đánh đổi chính trong thiết kế hệ thống: Polkadot ưu tiên khởi tạo bảo mật đồng đều và phối hợp chặt chẽ, chấp nhận giảm một phần chủ quyền của từng chuỗi; Cosmos ưu tiên chủ quyền và tính linh hoạt tối đa, chấp nhận mức độ bảo mật không đồng đều giữa các zone.
 
 Về mốc phát triển, Polkadot ra mắt mạng chính vào tháng 5/2020 và bắt đầu đấu giá vị trí parachain từ tháng 12/2021 (với các dự án như Moonbeam, Astar, Acala). Cosmos Hub ra mắt tháng 3/2019 và kích hoạt IBC vào tháng 2/2021 (hình thành mạng lưới các zone như Osmosis, Juno, Secret Network). Cả hai hệ sinh thái đều chứng minh khả năng vận hành thực tế ở quy mô hàng chục tỷ USD tổng giá trị khóa.
 
@@ -266,7 +266,7 @@ Giả sử có một hệ sinh thái gồm **10 chuỗi ứng dụng**: 1 chuỗ
      $$
    **Sức đề kháng của chuỗi nhỏ tăng hơn 42 lần** ngay từ ngày đầu ra mắt — nhưng cái giá phải trả là chuỗi nhỏ phải chi phí thuê không gian khối (coretime) và tuân theo khung kỹ thuật của Relay Chain!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ```python
 class PolkadotRelayChain:
@@ -369,7 +369,7 @@ class PolkadotRelayChain:
 |----------|-----|---------|----------------|
 | **"Polkadot: Vision for Heterogeneous Multi-Chain Framework"** | 2016 | Gavin Wood | Kiến trúc relay chain và parachain |
 | **"Cosmos: A Network of Distributed Ledgers"** | 2016 | Jae Kwon, Ethan Buchman | Nền tảng Cosmos Hub và giao thức IBC |
-| **"IBC Protocol Specification v1"** | 2020 | Nhóm cốt lõi Cosmos | Đặc tả kỹ thuật đầy đủ cho IBC |
+| **"IBC Protocol Specification v1"** | 2020 | Nhóm chính Cosmos | Đặc tả kỹ thuật đầy đủ cho IBC |
 | **"Polkadot Runtime Specification"** | 2020 | Web3 Foundation | Cơ chế chi tiết của relay chain |
 | **"XCMP Design Documentation"** | 2021 | Parity Technologies | Giao thức truyền thông điệp xuyên parachain |
 

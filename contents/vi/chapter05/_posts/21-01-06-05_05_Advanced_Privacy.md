@@ -17,7 +17,7 @@ Kỳ tích mật mã đó chính là **Giao dịch Bảo mật (Confidential Tra
 
 ---
 
-## Kiến thức cần nhớ: Kỹ thuật Bảo vệ Quyền riêng tư Nâng cao dựa trên bốn trụ cột nào?
+## Kiến thức cần nhớ: Kỹ thuật Bảo vệ Quyền riêng tư Nâng cao dựa trên bốn phần chính nào?
 
 1. **Cam kết Pedersen đồng cấu cộng ($$C(v, r) = vG + rH$$):** Niêm phong số tiền $$v$$ bằng yếu tố làm mù ngẫu nhiên $$r$$ sao cho không ai đọc được $$v$$, nhưng cộng hai cam kết lại vẫn ra cam kết của tổng hai số tiền!
 2. **Bằng chứng khoảng (Range Proofs — Bulletproofs):** Chứng minh ngắn gọn (kích thước chỉ tăng theo $$\log_2(\text{số bit})$$) rằng số tiền bị che giấu thực sự nằm trong khoảng $$[0,\, 2^{64}-1]$$, chặn đứng trò gian lận dùng số âm để in tiền.
@@ -28,7 +28,7 @@ Kỳ tích mật mã đó chính là **Giao dịch Bảo mật (Confidential Tra
 
 ## 1. Tổng quan về khái niệm
 
-Các kỹ thuật bảo vệ quyền riêng tư nâng cao vượt xa cơ chế trộn giao dịch cơ bản và tính ẩn danh giả, triển khai các giao thức mật mã cho phép ẩn hoàn toàn số tiền, loại tài sản và danh tính các bên tham gia, trong khi vẫn giữ nguyên khả năng kiểm chứng các thuộc tính cốt lõi của blockchain như chống chi tiêu lặp và kiểm toán tổng cung. Những kỹ thuật này cũng hướng tới việc cân bằng giữa quyền riêng tư cá nhân và yêu cầu tuân thủ pháp lý thông qua cơ chế tiết lộ có chọn lọc (selective disclosure).
+Các kỹ thuật bảo vệ quyền riêng tư nâng cao vượt xa cơ chế trộn giao dịch cơ bản và tính ẩn danh giả, triển khai các giao thức mật mã cho phép ẩn hoàn toàn số tiền, loại tài sản và danh tính các bên tham gia, trong khi vẫn giữ nguyên khả năng kiểm chứng các thuộc tính phần chính của blockchain như chống chi tiêu lặp và kiểm toán tổng cung. Những kỹ thuật này cũng hướng tới việc cân bằng giữa quyền riêng tư cá nhân và yêu cầu tuân thủ pháp lý thông qua cơ chế tiết lộ có chọn lọc (selective disclosure).
 
 **Giao dịch bảo mật (Confidential Transactions)**, do **Adam Back** đề xuất và được triển khai trên **Monero** cũng như **Elements** (một sidechain của Bitcoin), ẩn giá trị giao dịch bằng **cam kết Pedersen (Pedersen commitments)**. Người quan sát chỉ thấy các giá trị đã được cam kết, trong khi bằng chứng mật mã đảm bảo tổng đầu vào bằng tổng đầu ra (không phát sinh lạm phát) mà không tiết lộ con số thực. Điều này khắc phục một điểm yếu lớn: ngay cả khi địa chỉ không thể liên kết với nhau, số tiền giao dịch vẫn có thể làm lộ thông tin về hoạt động kinh doanh, mức tài sản và thói quen chi tiêu.
 
@@ -101,7 +101,7 @@ Giả sử Alice đang nắm một đầu vào **10 đồng** (đã được ni�
 
 1. **Bước 1 — Niêm phong hai đầu ra:**
    - Cho Bob ($$v_1 = 7$$): Alice chọn ngẫu nhiên $$r_1 = 2$$ và tính $$C_1 = 7G + 2H$$.
-   - Tiền thối ($$v_2 = 3$$): Alice chọn đúng $$r_2 = r_{\text{in}} - r_1 = 5 - 2 = 3$$ và tính $$C_2 = 3G + 3H$$.
+   - Tiền thối ($$v_2 = 3$$): Alice chọn hợp lý $$r_2 = r_{\text{in}} - r_1 = 5 - 2 = 3$$ và tính $$C_2 = 3G + 3H$$.
    - Alice chỉ đăng 3 điểm đường cong $$(C_{\text{in}}, C_1, C_2)$$ lên blockchain — **không hề công bố các con số $$10, 7, 3$$!**
 
 2. **Bước 2 — Nút mạng kiểm tra cân bằng kế toán mà không biết số tiền:**
@@ -114,7 +114,7 @@ Giả sử Alice đang nắm một đầu vào **10 đồng** (đã được ni�
 3. **Tại sao bắt buộc phải kèm Range Proof (Bulletproofs)?**
    Vì trên trường hữu hạn modulo $$q$$, số $$-90 \equiv q - 90$$ hoàn toàn hợp lệ! Nếu không có bằng chứng khoảng, Alice có thể đặt $$v_1 = 100$$ và $$v_2 = -90$$ (vẫn thỏa $$100 + (-90) = 10 \Rightarrow C_1 + C_2 = C_{\text{in}}$$) để in ra 90 đồng từ hư không! Bằng chứng khoảng Bulletproofs khóa chặt $$0 \le v_1, v_2 < 2^{64}$$, bịt kín hoàn toàn kẽ hở này.
 
-## 4. Góc nhìn triển khai
+## 4. Cách nhìn triển khai
 
 ```python
 class PedersenCommitment:

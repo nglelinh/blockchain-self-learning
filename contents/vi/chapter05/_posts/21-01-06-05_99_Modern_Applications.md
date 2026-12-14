@@ -20,7 +20,7 @@ Bài cập nhật hiện đại này tổng hợp bước nhảy vọt lớn nh�
 
 ---
 
-## Kiến thức cần nhớ: Làn sóng ZK 2022–2026 đột phá trên bốn trụ cột nào?
+## Kiến thức cần nhớ: Làn sóng ZK 2022–2026 đột phá trên bốn phần chính nào?
 
 1. **Lược đồ Gấp (Folding Schemes — Nova, Sangria, HyperNova):** Thay vì tạo và xác minh đệ quy hàng triệu bằng chứng SNARK nặng nề, ta "gấp" từng bước tính toán thành một thể hiện duy nhất bằng tổ hợp tuyến tính ngẫu nhiên — giảm chi phí Prover xuống hàng chục lần.
 2. **zkVM đa dụng (RISC Zero, SP1):** Chứng minh trực tiếp việc thực thi của bộ lệnh chuẩn RISC-V; lập trình viên viết Rust/C++ thông thường, không cần thiết kế mạch thủ công.
@@ -38,7 +38,7 @@ Bài 05.01 giới thiệu SNARK và STARK ở cấp độ nguyên thủy mật m
 ![Cây hash — commitment mà SNARK/STARK/zkVM vẫn dựa trên](https://upload.wikimedia.org/wikipedia/commons/9/95/Hash_Tree.svg)
 *Nguồn: [Wikimedia Commons — Hash Tree](https://commons.wikimedia.org/wiki/File:Hash_Tree.svg). Tổng quan ZKP: [Wikipedia](https://en.wikipedia.org/wiki/Zero-knowledge_proof).*
 
-## 2. Các bước tiến then chốt
+## 2. Các bước tiến quan trọng
 
 ### 2.1. Kỹ thuật gập (Folding): Nova và các biến thể
 
@@ -67,7 +67,7 @@ Ngày 13/8/2024, NIST chính thức ban hành ba tiêu chuẩn hậu lượng t�
 
 ### Giải thích: tự tay kiểm tra cơ chế Gấp (Folding) hai bài toán thành một trong Nova
 
-Tại sao **Folding** lại cách mạng hóa tính toán kiểm chứng tăng dần (IVC — *Incrementally Verifiable Computation*)? Hãy thử trực tiếp trên hai hệ phương trình tuyến tính siêu nhỏ (mô hình thu gọn của R1CS):
+Tại sao **Folding** lại thay đổi lớn tính toán kiểm chứng tăng dần (IVC — *Incrementally Verifiable Computation*)? Hãy thử trực tiếp trên hai hệ phương trình tuyến tính siêu nhỏ (mô hình thu gọn của R1CS):
 
 - **Bước 1 hợp lệ:** $$A x_1 = b_1$$ với $$A = \begin{pmatrix}2 & 1\end{pmatrix}$$, nghiệm $$x_1 = \begin{pmatrix}3\\ 1\end{pmatrix} \;\Longrightarrow\; b_1 = 2(3) + 1(1) = 7$$.
 - **Bước 2 hợp lệ:** $$A x_2 = b_2$$ với cùng ma trận $$A$$, nghiệm $$x_2 = \begin{pmatrix}4\\ 2\end{pmatrix} \;\Longrightarrow\; b_2 = 2(4) + 1(2) = 10$$.
@@ -84,7 +84,7 @@ $$
 - **Nếu Prover gian lận ở bước 2** (ví dụ bịa $$b_2 = 11 \neq 10$$), thì vế phải thành $$7 + 5(11) = 62 \neq 57$$ — chỉ trừ trường hợp cực hiếm $$r$$ rơi đúng nghiệm của một phương trình bậc 1 trên trường $$\mathbb{F}_p$$ (xác suất $$1/p \approx 2^{-256}$$)!
 - Nhờ cơ chế gấp siêu rẻ này (chỉ cần phép cộng vector và cam kết đường cong), ta có thể gấp **1 triệu bước thực thi liên tiếp** rồi chỉ chạy bộ tạo bằng chứng SNARK nặng nề **đúng 1 lần duy nhất ở bước cuối cùng**!
 
-## 3. Góc nhìn triển khai
+## 3. Cách nhìn triển khai
 
 Trong một cầu nối hiện đại, chương trình khách bằng Rust chạy trên SP1 có thể chứng minh rằng nó đã xác minh đúng đường dẫn Merkle và chữ ký BLS; sau đó lớp bọc Groth16 được xác minh trên L1 nhờ các hợp đồng biên dịch sẵn (precompile) cho phép pairing (EIP-2537 sau bản nâng cấp Pectra hỗ trợ thêm đường cong BLS). Khi cần chứng minh chuỗi *nhiều khối* L2 liên tiếp, kỹ thuật folding được dùng để gập từng khối lại trước khi nén thành một bằng chứng SNARK duy nhất:
 

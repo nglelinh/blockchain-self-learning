@@ -460,7 +460,7 @@ def check_producer_performance(producer_id, recent_blocks):
 
 ### 3.2. Proof-of-Space (PoSpace)
 
-**Khái niệm cốt lõi**: Chứng minh quyền sở hữu không gian lưu trữ đã được phân bổ.
+**Khái niệm chính**: Chứng minh quyền sở hữu không gian lưu trữ đã được phân bổ.
 
 **Giao thức hai pha**:
 
@@ -792,7 +792,7 @@ Throughput: Very high
 
 ### 3.5. Proof-of-History (Solana)
 
-**Ý tưởng cốt lõi**: Tạo bằng chứng mật mã chứng minh khoảng thời gian đã trôi qua.
+**Ý chính**: Tạo bằng chứng mật mã chứng minh khoảng thời gian đã trôi qua.
 
 **Vấn đề**: Trong hệ thống phân tán, các nút khó thống nhất về thứ tự thời gian của các sự kiện.
 
@@ -1060,7 +1060,7 @@ Nhờ yêu cầu vượt qua cả hai lớp, tổng chi phí tấn công tăng l
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Cài đặt mô phỏng DPoS đơn giản
 

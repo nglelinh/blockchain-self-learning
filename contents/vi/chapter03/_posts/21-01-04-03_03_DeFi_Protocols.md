@@ -13,11 +13,11 @@ categories:
 
 Trên một sàn chứng khoán truyền thống như NYSE hay Nasdaq, muốn giao dịch khớp lệnh bạn cần một cuốn **sổ lệnh (order book)** khổng lồ với các nhà tạo lập thị trường chuyên nghiệp liên tục cập nhật hàng nghìn lệnh mua–bán mỗi giây. Khi các lập trình viên đầu tiên thử mang sổ lệnh đó lên Ethereum, họ lập tức đụng tường: mỗi lần đặt hay hủy lệnh đều tốn gas và chờ 12 giây!
 
-Đột phá làm bùng nổ cả kỷ nguyên **Tài chính Phi tập trung (DeFi)** năm 2018–2020 đến từ một phương trình đại số vỏn vẹn ba ký tự của Uniswap: **$$x \cdot y = k$$**. Thay vì ghép cặp từng người mua với người bán, bất kỳ ai cũng có thể gửi hai loại tài sản vào một **bể thanh khoản (liquidity pool)** và để một công thức toán học tự động báo giá 24/7 không cần trung gian. Từ viên gạch nền AMM đó, cả một hệ sinh thái tài chính lắp ghép (**Money Legos**) gồm cho vay thế chấp vượt mức (Aave/Compound), stablecoin thuật toán/thế chấp (MakerDAO/DAI) và khoản vay không cần tài sản đảm bảo trong 1 giao dịch (**Flash Loans**) đã hình thành.
+Đột phá làm bùng nổ cả kỷ nguyên **Tài chính Phi tập trung (DeFi)** năm 2018–2020 đến từ một phương trình đại số vỏn vẹn ba ký tự của Uniswap: **$$x \cdot y = k$$**. Thay vì ghép cặp từng người mua với người bán, bất kỳ ai cũng có thể gửi hai loại tài sản vào một **bể thanh khoản (liquidity pool)** và để một công thức toán học tự động báo giá 24/7 không cần trung gian. Từ thành phần cơ bản AMM đó, cả một hệ sinh thái tài chính lắp ghép (**Money Legos**) gồm cho vay thế chấp vượt mức (Aave/Compound), stablecoin thuật toán/thế chấp (MakerDAO/DAI) và khoản vay không cần tài sản đảm bảo trong 1 giao dịch (**Flash Loans**) đã hình thành.
 
 ---
 
-## Kiến thức cần nhớ: Toán học và Kinh tế học của DeFi đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Toán học và Kinh tế học của DeFi đứng trên ba phần chính nào?
 
 ### 1. Nhà tạo lập thị trường tự động (AMM) và Đường cong bất biến $$x \cdot y = k$$
 Với hai tài sản có lượng dự trữ $$x$$ và $$y$$ trong bể, quy tắc **tích hằng số** yêu cầu sau mọi giao dịch (chưa tính phí), điểm $$(x', y')$$ mới vẫn phải nằm trên đường hyperbol $$x' \cdot y' = k$$. Giá tức thời là độ dốc $$P = y/x$$; lệnh giao dịch càng lớn so với độ sâu bể thì điểm $$(x', y')$$ trượt càng xa trên đường cong — sinh ra **độ trượt giá (slippage)** và **tổn thất tạm thời (Impermanent Loss)** cho người cung cấp thanh khoản khi giá thị trường biến động.
@@ -68,7 +68,7 @@ DeFi là tập hợp các **giao thức tài chính triển khai trên blockchai
 - **Bảo hiểm (Insurance)**: Cơ chế phân tán rủi ro trên chuỗi.
 - **Quản lý tài sản (Asset Management)**: Tự động hóa danh mục đầu tư qua hợp đồng thông minh.
 
-**Đổi mới cốt lõi — Tính kết hợp (Composability)**:
+**Đổi mới chính — Tính kết hợp (Composability)**:
 
 Các giao thức DeFi thường được ví như những mảnh ghép tài chính ("Money Legos") vì có thể kết nối trực tiếp với nhau:
 
@@ -312,7 +312,7 @@ Risk-free arbitrage!
 
 ### 3.1. Uniswap V2 — AMM hằng số tích
 
-**Công thức cốt lõi**:
+**Công thức chính**:
 
 $$
 x \times y = k
@@ -472,7 +472,7 @@ contract UniswapV2Pair {
 
 ### 3.2. Aave — Giao thức cho vay
 
-**Cơ chế cốt lõi**:
+**Cơ chế chính**:
 
 ```solidity
 /**
@@ -898,7 +898,7 @@ ROI: $1,200 / $0 = ∞ (no capital needed!)
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Ví dụ tương tác kết hợp đa giao thức DeFi
 

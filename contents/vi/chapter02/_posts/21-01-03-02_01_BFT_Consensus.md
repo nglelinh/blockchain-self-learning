@@ -17,7 +17,7 @@ Sức hấp dẫn của BFT nằm ở **tính chốt khối tất định (deter
 
 ---
 
-## Kiến thức cần nhớ: Giao thức đồng thuận BFT đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Giao thức đồng thuận BFT đứng trên ba phần chính nào?
 
 ### 1. Tập đại biểu (Quorum) $$2f + 1$$ và Khóa an toàn hai vòng (Two-Phase Locking)
 Tại sao các giao thức BFT như PBFT và Tendermint không chỉ bỏ phiếu 1 vòng mà bắt buộc phải bỏ phiếu **2 vòng liên tiếp** (Prepare/Prevote rồi Commit/Precommit)? Vòng 1 bảo đảm mọi nút biết rằng một khối cụ thể đã đạt quá $$2/3$$ ủng hộ ở vòng hiện tại; vòng 2 bảo đảm rằng **đa số các nút trung thực đều biết rằng các nút khác cũng đã biết điều đó** — tạo thành "khóa" (lock) ngăn không cho vòng sau (View Change) vô tình đề xuất một khối mâu thuẫn!
@@ -205,7 +205,7 @@ Why second round? Ensure everyone knows everyone else knows
 
 Nhờ hai vòng xác nhận này, khách hàng vẫn nhận đúng món ngay cả khi có một số nhân viên gian dối.
 
-### 2.3. Chuyển đổi góc nhìn (View Change) — Luân chuyển nút chính
+### 2.3. Chuyển đổi cách nhìn (View Change) — Luân chuyển nút chính
 
 **Vấn đề**: Điều gì xảy ra nếu nút chính (primary) gặp sự cố hoặc hành động gian lận?
 
@@ -233,12 +233,12 @@ New primary = Node 1 (round-robin)
 
 **Liên hệ thực tế**: Tương tự một cuộc họp khi chủ tọa vắng mặt, phó chủ tọa sẽ tiếp quản để cuộc họp tiếp tục mà không có điểm lỗi đơn lẻ.
 
-### 2.4. Giao nhau của các tập quorum — Nguyên lý cốt lõi
+### 2.4. Giao nhau của các tập quorum — Nguyên lý chính
 
 **Vì sao cần $$ 2f + 1 $$ phiếu thay vì đa số quá bán thông thường?**
 
 <div class="textbook-statement" markdown="1">
-**Tính chất cốt lõi**: Hai tập quorum bất kỳ luôn giao nhau tại ít nhất $$ f + 1 $$ nút.
+**Tính chất chính**: Hai tập quorum bất kỳ luôn giao nhau tại ít nhất $$ f + 1 $$ nút.
 </div>
 
 ```
@@ -542,7 +542,7 @@ Tendermint hỗ trợ truy vết phân nhánh (fork accountability): nếu từ 
 
 **HotStuff** (2018, VMware Research) đơn giản hóa BFT và giảm độ phức tạp thông điệp xuống tuyến tính $$ O(n) $$ thay vì $$ O(n^2) $$.
 
-**Điểm cốt lõi — Quy tắc cam kết chuỗi 3 khối (Three-Chain Commit Rule)**:
+**Điểm chính — Quy tắc cam kết chuỗi 3 khối (Three-Chain Commit Rule)**:
 
 ```
 Block chain:
@@ -868,7 +868,7 @@ Với $$ n = 100 $$, lượng thông điệp giảm khoảng 33 lần.
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Cài đặt mô phỏng PBFT
 

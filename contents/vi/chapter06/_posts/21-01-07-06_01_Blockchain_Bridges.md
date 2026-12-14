@@ -17,7 +17,7 @@ Lý do rất sắc gọn: một chiếc cầu nối tập trung hàng trăm tri�
 
 ---
 
-## Kiến thức cần nhớ: Kiến trúc Cầu nối Blockchain và Phổ Bảo mật gồm những trụ cột nào?
+## Kiến thức cần nhớ: Kiến trúc Cầu nối Blockchain và Phổ Bảo mật gồm những phần chính nào?
 
 1. **Ba cơ chế luân chuyển tài sản:** *Lock-and-Mint* (khóa tài sản gốc ở Chuỗi A, đúc tài sản bọc Wrapped ở Chuỗi B), *Burn-and-Mint* (đốt trực tiếp và đúc mới cho stablecoin chuẩn như USDC CCTP), và *Liquidity Networks* (đổi ngang qua các bể thanh khoản sẵn có hai đầu).
 2. **Ba mô hình xác minh (Verification):** *Externally Verified* (tin vào ủy ban Multisig/MPC bên ngoài), *Optimistically Verified* (giả định đúng, có cửa sổ tranh chấp để Watcher hủy gian lận), và *Natively / ZK Verified* (chạy Light Client hoặc xác minh bằng chứng ZK trực tiếp trên chuỗi đích).
@@ -58,7 +58,7 @@ Cầu nối blockchain có thể hình dung giống như những cây cầu vậ
 
 ## 3. Nền tảng kỹ thuật
 
-Dù kiến trúc đa dạng, mọi cầu nối đều phải giải quyết các bài toán cốt lõi: xác minh sự kiện ở chuỗi nguồn, biểu diễn tài sản ở chuỗi đích, xử lý lỗi an toàn, ngăn chi tiêu lặp và duy trì mức độ bảo mật kinh tế đủ mạnh.
+Dù kiến trúc đa dạng, mọi cầu nối đều phải giải quyết các bài toán chính: xác minh sự kiện ở chuỗi nguồn, biểu diễn tài sản ở chuỗi đích, xử lý lỗi an toàn, ngăn chi tiêu lặp và duy trì mức độ bảo mật kinh tế đủ mạnh.
 
 **Kiến trúc cầu nối lưu ký** đơn giản nhất về mặt khái niệm, gồm lớp lưu ký (giữ tài sản khóa), lớp đúc/đốt token bọc và lớp quản trị:
 
@@ -362,7 +362,7 @@ $$
 3. **So sánh với Cầu nối xác minh bằng ZK Light Client:**
    Trong ZK Bridge, Relayer *không có quyền* ký duyệt rút tiền. Hợp đồng Chuỗi B chỉ mở khóa khi nhận được bằng chứng ZK xác nhận rằng **hơn 2/3 tổng lượng stake của toàn bộ Chuỗi A** (hàng chục tỷ USD) đã ký vào block đó. Khi ấy $$C_{\text{tấn công}} \gg \text{TVL}$$, triệt tiêu hoàn toàn điểm yếu ủy ban nhỏ!
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 Ví dụ dưới đây minh họa một hợp đồng cầu nối đa trình xác thực kết hợp đặt cọc và thời gian thử thách:
 

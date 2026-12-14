@@ -99,7 +99,7 @@ Giả sử năm 2035 xuất hiện máy tính lượng tử chạy được thu�
   2. **Pha 2 — Mở khóa (Block $$t + 6$$, sau khi $$C$$ đã được xác nhận vĩnh viễn):** Bob mới công bố `PK`, `Addr_PQ`, `nonce` cùng chữ ký (hoặc bằng chứng STARK).
      - Dù máy lượng tử lúc này có bẻ được `sk` từ `PK` và cố ký giao dịch cướp tiền về `Addr_Hacker`, nút mạng kiểm tra thấy không tồn tại cam kết hợp lệ `SHA256(PK || Addr_Hacker || nonce)` nào đã được chốt từ block $$t$$ → **giao dịch của hacker bị loại bỏ ngay lập tức!**
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 Một phương án ứng phó khẩn cấp thường được thảo luận cho Bitcoin là thực hiện **soft fork** đóng băng các đầu ra gắn với khóa công khai đã từng bị lộ (từ các địa chỉ đã từng chi tiêu) và yêu cầu cơ chế chi tiêu kháng lượng tử, đồng thời bảo vệ phần lớn các đầu ra chưa chi tiêu vốn chỉ mới công khai mã băm địa chỉ chứ chưa lộ khóa công khai.
 

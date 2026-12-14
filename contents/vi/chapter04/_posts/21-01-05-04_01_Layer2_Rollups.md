@@ -17,7 +17,7 @@ Sau khi thấy bài toán 315 TB/năm ở bài trước, một ý tưởng thiê
 
 ---
 
-## Kiến thức cần nhớ: Công nghệ Layer 2 Rollups đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Công nghệ Layer 2 Rollups đứng trên ba phần chính nào?
 
 ### 1. Kiến trúc Mô-đun: Tách rời Thực thi khỏi Tính sẵn có Dữ liệu (DA)
 Mọi blockchain làm 3 việc: *Thực thi (Execution)*, *Đồng thuận/Thanh toán (Settlement)*, và *Tính sẵn có Dữ liệu (Data Availability — DA)*. Rollup chỉ giữ phần **Thực thi** ở ngoài chuỗi (off-chain), còn thuê nguyên lớp **Settlement + DA** của Ethereum L1 — biến Ethereum từ "máy tính xử lý từng giao dịch lẻ" thành "tòa án tối cao và kho lưu trữ dữ liệu bảo mật" cho hàng chục mạng L2!
@@ -54,7 +54,7 @@ Tại sao cùng kế thừa bảo mật của Ethereum mà giao dịch trên Lay
 **Rollups** đã trở thành **giải pháp mở rộng chủ đạo** của Ethereum trong lộ trình lấy rollup làm trung tâm (rollup-centric roadmap) do Vitalik Buterin đề xuất. Rollup thực thi giao dịch ngoài chuỗi (off-chain) nhưng đăng dữ liệu giao dịch lên Layer 1, qua đó kế thừa tính bảo mật của Ethereum trong khi tăng thông lượng lên khoảng 10–100 lần.
 
 <div class="textbook-statement" markdown="1">
-**Nguyên lý cốt lõi**:
+**Nguyên lý chính**:
 
 Thay vì thực thi từng giao dịch trực tiếp trên mạng chính Ethereum với chi phí cao và tốc độ chậm, rollup thực hiện bốn bước:
 </div>
@@ -750,7 +750,7 @@ Compression: 110 / 8 = 13.75× smaller!
 
 ---
 
-## 5. Góc nhìn triển khai
+## 5. Cách nhìn triển khai
 
 ### 5.1. Mô phỏng Optimistic Rollup hoàn chỉnh
 

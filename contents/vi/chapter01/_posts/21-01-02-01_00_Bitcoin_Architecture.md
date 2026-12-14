@@ -17,9 +17,9 @@ Ngày 3 tháng 1 năm 2009, khối đầu tiên của mạng Bitcoin (Genesis Bl
 
 ---
 
-## Kiến thức cần nhớ: Kiến trúc Bitcoin đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Kiến trúc Bitcoin đứng trên ba phần chính nào?
 
-Để đọc hiểu Bitcoin như một kỹ sư hệ thống tốt nghiệp đại học, hãy nắm rõ ba trụ cột kỹ thuật cốt lõi:
+Để đọc hiểu Bitcoin như một kỹ sư hệ thống tốt nghiệp đại học, hãy nắm rõ ba phần chính kỹ thuật chính:
 
 ### 1. Mô hình UTXO (Unspent Transaction Output) — Sổ cái dạng đồ thị DAG
 Ngân hàng lưu số dư dạng bảng: `Alice: 100 USD`. Bitcoin **không có khái niệm "số dư tài khoản"** ở tầng giao thức! Thay vào đó, mỗi giao dịch tiêu hủy một hoặc nhiều "đồng xu chưa tiêu" (UTXO) cũ ở đầu vào và đúc ra các UTXO mới ở đầu ra. Toàn bộ lịch sử Bitcoin thực chất là một **đồ thị có hướng không chu trình (DAG)** các giao dịch; số dư hiển thị trên ví của bạn chỉ là tổng tất cả các UTXO hiện chưa bị tiêu mà khóa bí mật của bạn có thể mở khóa! Mô hình này giúp xác minh giao dịch song song cực dễ và kiểm tra chống chi tiêu gấp đôi cực gọn.
@@ -58,7 +58,7 @@ Chỉ trong 6 bước ngăn xếp hoàn toàn tất định, mọi nút trên to
 
 ## 1. Tổng quan về khái niệm
 
-Ngày 31 tháng 10 năm 2008, giữa bối cảnh khủng hoảng tài chính toàn cầu, một cá nhân hoặc nhóm tác giả ẩn danh lấy bút danh **Satoshi Nakamoto** đã công bố whitepaper *"Bitcoin: A Peer-to-Peer Electronic Cash System"* trên một diễn đàn thư điện tử về mật mã học. Tài liệu dài 9 trang này đặt nền móng cho sự ra đời của hệ thống tiền điện tử phi tập trung đầu tiên vận hành ổn định trong thực tế.
+Ngày 31 tháng 10 năm 2008, giữa bối cảnh khủng hoảng tài chính toàn cầu, một cá nhân hoặc nhóm tác giả ẩn danh lấy bút danh **Satoshi Nakamoto** đã công bố whitepaper *"Bitcoin: A Peer-to-Peer Electronic Cash System"* trên một diễn đàn thư điện tử về mật mã học. Tài liệu dài 9 trang này làm cơ sở cho sự ra đời của hệ thống tiền điện tử phi tập trung đầu tiên vận hành ổn định trong thực tế.
 
 Bitcoin giải quyết bài toán chi tiêu gấp đôi (double-spending) mà không cần bên thứ ba tin cậy. Trước Bitcoin, các nỗ lực xây dựng tiền mặt số (digital cash) đều gặp một trong hai rào cản chính:
 1. Phụ thuộc vào một cơ quan vận hành tập trung (như e-gold, DigiCash) nên dễ bị đóng cửa hoặc kiểm soát.
@@ -989,7 +989,7 @@ Một số BIP nền tảng:
 
 | Bài báo | Năm | Tác giả | Đóng góp chính |
 |-------|------|-----------|--------------|
-| **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Whitepaper gốc đặt nền móng cho Bitcoin |
+| **"Bitcoin: A Peer-to-Peer Electronic Cash System"** | 2008 | Satoshi Nakamoto | Whitepaper gốc làm cơ sở cho Bitcoin |
 | **"Hashcash - A Denial of Service Counter-Measure"** | 2002 | Adam Back | Cơ chế Proof-of-Work tiền thân |
 | **"B-Money"** | 1998 | Wei Dai | Thiết kế khái niệm tiền mã hóa phân tán |
 | **"Bit Gold"** | 2005 | Nick Szabo | Ý tưởng tiền thân của Bitcoin |
@@ -1031,7 +1031,7 @@ Một số BIP nền tảng:
 
 ## 10. Tóm tắt và điểm chính
 
-**Khái niệm cốt lõi**:
+**Khái niệm chính**:
 1. Bitcoin là hệ thống tiền điện tử phi tập trung đầu tiên vận hành thành công trong thực tế.
 2. Giải quyết bài toán chi tiêu gấp đôi mà không cần bên trung gian tin cậy.
 3. Kết hợp đồng thuận Proof-of-Work với cơ chế khuyến khích kinh tế.
