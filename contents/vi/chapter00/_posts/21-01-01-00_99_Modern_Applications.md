@@ -54,7 +54,7 @@ Hãy tính nhanh hai phép nhân để thấy vì sao Ethereum *bắt buộc* ph
 
 Ba phần chính của Chapter 00 — đồng thuận phân tán, hàm băm/cây Merkle và chữ ký số — không hề bị thay thế; điều thay đổi là *hình thức triển khai thực tế* của chúng. Một block Ethereum sau nâng cấp Dencun không chỉ gồm phần đầu khối, danh sách giao dịch và Merkle root, mà còn mang theo **blob** (EIP-4844) để các nút cam kết và lưu trữ tạm thời. Một tài khoản cũng không còn chỉ là cặp khóa ECDSA trên `secp256k1`: EIP-7702 cho phép tài khoản sở hữu bên ngoài (EOA) *ủy quyền tạm thời* cho mã hợp đồng thông minh. Tương tự, chứng thực của trình xác thực (validator) không còn là từng chữ ký ECDSA riêng lẻ mà chuyển sang dùng **BLS12-381** trên beacon chain để gộp hàng nghìn chứng thực thành một chữ ký gọn nhẹ.
 
-Nếu các bài phần chính của Chapter 00 giới thiệu hàm băm như dấu vân tay số, cây Merkle như bằng chứng thành viên và chữ ký số như cơ chế ủy quyền, thì bài học này trình bày ba biến thể sản xuất của chính các ý tưởng đó: cam kết đa thức (Verkle / KZG), tính sẵn có dữ liệu tạm thời (blobs) và chữ ký có thể gộp (BLS).
+Nếu các bài chính của Chapter 00 giới thiệu hàm băm như dấu vân tay số, cây Merkle như bằng chứng thành viên và chữ ký số như cơ chế ủy quyền, thì bài học này trình bày ba biến thể sản xuất của chính các ý tưởng đó: cam kết đa thức (Verkle / KZG), tính sẵn có dữ liệu tạm thời (blobs) và chữ ký có thể gộp (BLS).
 
 ![Cấu trúc block Bitcoin — điểm xuất phát cho mọi “block” sau này](https://upload.wikimedia.org/wikipedia/commons/5/55/Bitcoin_Block_Data.svg)
 *Nguồn: [Wikimedia Commons — Bitcoin block data](https://commons.wikimedia.org/wiki/File:Bitcoin_Block_Data.svg)*

@@ -28,7 +28,7 @@ Kỳ tích mật mã đó chính là **Giao dịch Bảo mật (Confidential Tra
 
 ## 1. Tổng quan về khái niệm
 
-Các kỹ thuật bảo vệ quyền riêng tư nâng cao vượt xa cơ chế trộn giao dịch cơ bản và tính ẩn danh giả, triển khai các giao thức mật mã cho phép ẩn hoàn toàn số tiền, loại tài sản và danh tính các bên tham gia, trong khi vẫn giữ nguyên khả năng kiểm chứng các thuộc tính phần chính của blockchain như chống chi tiêu lặp và kiểm toán tổng cung. Những kỹ thuật này cũng hướng tới việc cân bằng giữa quyền riêng tư cá nhân và yêu cầu tuân thủ pháp lý thông qua cơ chế tiết lộ có chọn lọc (selective disclosure).
+Các kỹ thuật bảo vệ quyền riêng tư nâng cao vượt xa cơ chế trộn giao dịch cơ bản và tính ẩn danh giả, triển khai các giao thức mật mã cho phép ẩn hoàn toàn số tiền, loại tài sản và danh tính các bên tham gia, trong khi vẫn giữ nguyên khả năng kiểm chứng các thuộc tính chính của blockchain như chống chi tiêu lặp và kiểm toán tổng cung. Những kỹ thuật này cũng hướng tới việc cân bằng giữa quyền riêng tư cá nhân và yêu cầu tuân thủ pháp lý thông qua cơ chế tiết lộ có chọn lọc (selective disclosure).
 
 **Giao dịch bảo mật (Confidential Transactions)**, do **Adam Back** đề xuất và được triển khai trên **Monero** cũng như **Elements** (một sidechain của Bitcoin), ẩn giá trị giao dịch bằng **cam kết Pedersen (Pedersen commitments)**. Người quan sát chỉ thấy các giá trị đã được cam kết, trong khi bằng chứng mật mã đảm bảo tổng đầu vào bằng tổng đầu ra (không phát sinh lạm phát) mà không tiết lộ con số thực. Điều này khắc phục một điểm yếu lớn: ngay cả khi địa chỉ không thể liên kết với nhau, số tiền giao dịch vẫn có thể làm lộ thông tin về hoạt động kinh doanh, mức tài sản và thói quen chi tiêu.
 

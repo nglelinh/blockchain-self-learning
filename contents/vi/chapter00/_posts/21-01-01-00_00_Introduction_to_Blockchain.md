@@ -13,7 +13,7 @@ categories:
 
 Tháng 10 năm 2008, khi cuộc khủng hoảng tài chính toàn cầu đang làm lung lay niềm tin vào các ngân hàng lớn nhất thế giới, một bức thư điện tử ngắn xuất hiện trên danh sách thư của giới mật mã học. Tác giả ký tên **Satoshi Nakamoto** và đặt ra một câu hỏi tưởng như nghịch lý: *làm thế nào hai người xa lạ ở hai đầu Trái Đất có thể chuyển tiền điện tử trực tiếp cho nhau mà không cần bất kỳ ngân hàng, công ty thẻ tín dụng hay trọng tài trung tâm nào đứng giữa kiểm tra xem đồng tiền đó đã bị chi tiêu hai lần hay chưa?*
 
-Trước năm 2008, mọi hệ thống thanh toán số đều xoay quanh một quyển sổ cái nằm trong phòng máy chủ của một tổ chức trung gian. Đột phá của **blockchain** không phải là phát minh ra một định dạng cơ sở dữ liệu kỳ bí, mà là sự kết hợp tinh tế giữa **mật mã học**, **hệ phân tán** và **động lực kinh tế** để hàng nghìn máy tính không tin nhau cùng ghi và bảo vệ chung một quyển sổ cái bất biến. Bài học mở đầu này giúp bạn nhìn xuyên qua lớp từ khóa truyền thông để nắm đúng kiến trúc phần chính của sổ cái phân tán.
+Trước năm 2008, mọi hệ thống thanh toán số đều xoay quanh một quyển sổ cái nằm trong phòng máy chủ của một tổ chức trung gian. Đột phá của **blockchain** không phải là phát minh ra một định dạng cơ sở dữ liệu kỳ bí, mà là sự kết hợp tinh tế giữa **mật mã học**, **hệ phân tán** và **động lực kinh tế** để hàng nghìn máy tính không tin nhau cùng ghi và bảo vệ chung một quyển sổ cái bất biến. Bài học mở đầu này giúp bạn nhìn xuyên qua lớp từ khóa truyền thông để nắm đúng kiến trúc chính của sổ cái phân tán.
 
 ---
 

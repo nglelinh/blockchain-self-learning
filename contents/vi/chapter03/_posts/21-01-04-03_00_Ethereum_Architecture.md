@@ -681,7 +681,7 @@ def validate_block(block, parent_block, state):
 
 ### 3.5. Hàm chuyển đổi trạng thái
 
-**Hàm phần chính của Ethereum**:
+**Hàm chính của Ethereum**:
 
 ```python
 def apply_transaction(state, tx):

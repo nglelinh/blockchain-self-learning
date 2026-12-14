@@ -57,7 +57,7 @@ Hãy kiểm chứng hai con số quan trọng nhất của bài học chỉ bằ
 
 ## 1. Tổng quan về khái niệm
 
-Nếu xem blockchain như một công trình xây dựng, thì **hàm băm mật mã (cryptographic hash functions)** chính là các thành phần cơ bản tạo nên phần móng. Mọi cơ chế phần chính của blockchain — từ liên kết các block với nhau, xác minh giao dịch cho đến quá trình đào block mới — đều dựa trên hàm băm.
+Nếu xem blockchain như một công trình xây dựng, thì **hàm băm mật mã (cryptographic hash functions)** chính là các thành phần cơ bản tạo nên phần móng. Mọi cơ chế chính của blockchain — từ liên kết các block với nhau, xác minh giao dịch cho đến quá trình đào block mới — đều dựa trên hàm băm.
 
 Một **hàm băm (hash function)** là thuật toán toán học nhận đầu vào có độ dài bất kỳ và trả về đầu ra có độ dài cố định, gọi là **giá trị băm (hash)**, **bản tóm tắt (digest)** hoặc **dấu vân tay số (fingerprint)**. Chẳng hạn, SHA-256 (Secure Hash Algorithm 256-bit) — thuật toán băm được Bitcoin sử dụng — luôn cho ra kết quả dài 256 bit (32 byte), bất kể đầu vào chỉ dài 1 byte hay 1 gigabyte.
 

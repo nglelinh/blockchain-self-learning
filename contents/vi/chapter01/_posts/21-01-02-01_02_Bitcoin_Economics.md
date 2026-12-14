@@ -34,7 +34,7 @@ Phân tích của Satoshi giả định thợ đào chỉ chọn giữa "trung t
 
 ### Giải thích: tự tay chứng minh trần 21 triệu BTC và tính lạm phát sau Halving
 
-Hãy kiểm chứng các con số phần chính của chính sách tiền tệ Bitcoin chỉ bằng công thức cấp số nhân phổ thông:
+Hãy kiểm chứng các con số chính của chính sách tiền tệ Bitcoin chỉ bằng công thức cấp số nhân phổ thông:
 
 1. **Vì sao tổng cung Bitcoin hội tụ đúng về 21 triệu BTC?**
    - Mỗi kỷ nguyên (halving era) kéo dài đúng $$210\,000$$ khối ($$210\,000 \times 10\text{ phút} \approx 4\text{ năm}$$).
@@ -89,7 +89,7 @@ Bên cạnh kỹ thuật, thiết kế của Bitcoin vận dụng **lý thuyết
 3. **Người nắm giữ (Holders)**: Gắn lợi ích với tính khan hiếm và hiệu ứng mạng lưới.
 4. **Nhà phát triển (Developers)**: Đóng góp mã nguồn mở dựa trên uy tín và lợi ích dài hạn của hệ sinh thái.
 
-Mục tiêu phần chính của thiết kế là khiến **hành xử trung thực mang lại lợi ích cao hơn tấn công**, ngay cả đối với những tác nhân có nguồn lực lớn.
+Mục tiêu chính của thiết kế là khiến **hành xử trung thực mang lại lợi ích cao hơn tấn công**, ngay cả đối với những tác nhân có nguồn lực lớn.
 
 **Bối cảnh lịch sử — Thông điệp trong khối nguyên thủy**:
 
@@ -536,7 +536,7 @@ Hệ quả là tình trạng đầu tư dưới mức tối ưu cho bảo mật 
 
 ### 4.3. Điểm Schelling — Quy tắc đồng thuận xã hội
 
-Không có cơ quan trung tâm, làm sao các nút phối hợp thống nhất về các tham số phần chính của giao thức? Lý thuyết trò chơi gọi đó là **điểm hội tụ (Schelling Point)** — những quy ước mà mọi người tự động hướng tới ngay cả khi không trao đổi trực tiếp:
+Không có cơ quan trung tâm, làm sao các nút phối hợp thống nhất về các tham số chính của giao thức? Lý thuyết trò chơi gọi đó là **điểm hội tụ (Schelling Point)** — những quy ước mà mọi người tự động hướng tới ngay cả khi không trao đổi trực tiếp:
 1. Giới hạn tổng cung **21 triệu BTC**.
 2. Thời gian tạo khối trung bình **10 phút**.
 3. Kích thước khối nền **1 MB** (mở rộng qua SegWit).

@@ -36,7 +36,7 @@ Lịch sử của NFT bắt đầu từ khá sớm: năm 2012, **Colored Coins**
 
 Đến năm 2021, thị trường NFT tăng trưởng mạnh: nghệ sĩ **Beeple** bán một tác phẩm NFT với giá 69 triệu USD qua nhà đấu giá Christie's; bộ sưu tập **Bored Ape Yacht Club** thu hút sự chú ý rộng rãi; và ứng dụng NFT mở rộng sang trò chơi điện tử, âm nhạc, bất động sản, danh tính và chứng chỉ số.
 
-Vượt ra ngoài yếu tố đầu cơ hay sưu tầm nghệ thuật, đóng góp phần chính của NFT là **quyền sở hữu có thể lập trình (programmable ownership)**. Trong khi quyền sở hữu truyền thống cần hệ thống pháp lý, văn phòng đăng ký và trung gian xác nhận, quyền sở hữu NFT được thực thi bằng mã nguồn và mật mã học, hỗ trợ sở hữu phân mảnh, tự động chia tiền bản quyền khi bán lại và khả năng kết hợp giữa nhiều ứng dụng.
+Vượt ra ngoài yếu tố đầu cơ hay sưu tầm nghệ thuật, đóng góp chính của NFT là **quyền sở hữu có thể lập trình (programmable ownership)**. Trong khi quyền sở hữu truyền thống cần hệ thống pháp lý, văn phòng đăng ký và trung gian xác nhận, quyền sở hữu NFT được thực thi bằng mã nguồn và mật mã học, hỗ trợ sở hữu phân mảnh, tự động chia tiền bản quyền khi bán lại và khả năng kết hợp giữa nhiều ứng dụng.
 
 ---
 
@@ -56,7 +56,7 @@ Có thể hình dung NFT như một **giấy chứng nhận xác thực số (di
 
 Các chuẩn NFT trên Ethereum được định nghĩa thông qua hệ thống ERC (Ethereum Request for Comments). Chuẩn nền tảng nhất là **ERC-721**, do **William Entriken, Dieter Shirley, Jacob Evans và Nastassia Sachs** đề xuất năm 2018, quy định giao diện tối thiểu giúp hợp đồng NFT tương thích với ví, sàn giao dịch và các hợp đồng khác.
 
-Các hàm phần chính của ERC-721 gồm: `balanceOf` (số lượng NFT một địa chỉ sở hữu), `ownerOf` (chủ sở hữu của một `tokenId`), `transferFrom` (chuyển nhượng), `approve` (ủy quyền chuyển nhượng một token cụ thể) và `safeTransferFrom` (chuyển nhượng an toàn có kiểm tra khả năng tiếp nhận của hợp đồng đích). Mỗi token được định danh bằng giá trị `uint256` duy nhất.
+Các hàm chính của ERC-721 gồm: `balanceOf` (số lượng NFT một địa chỉ sở hữu), `ownerOf` (chủ sở hữu của một `tokenId`), `transferFrom` (chuyển nhượng), `approve` (ủy quyền chuyển nhượng một token cụ thể) và `safeTransferFrom` (chuyển nhượng an toàn có kiểm tra khả năng tiếp nhận của hợp đồng đích). Mỗi token được định danh bằng giá trị `uint256` duy nhất.
 
 Về **quản lý siêu dữ liệu (metadata)**, hợp đồng thường lưu một đường dẫn gốc (`baseURI`) kết hợp với `tokenId` trỏ tới tệp siêu dữ liệu lưu ngoài chuỗi (trên IPFS, Arweave hoặc máy chủ tập trung) vì lưu tệp lớn trực tiếp trên Ethereum rất tốn kém. Thực hành tốt khuyến nghị sử dụng lưu trữ phi tập trung định địa chỉ theo nội dung (như IPFS) để tăng tính bền vững.
 

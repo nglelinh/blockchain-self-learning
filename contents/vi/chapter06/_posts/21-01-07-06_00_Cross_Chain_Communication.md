@@ -13,7 +13,7 @@ categories:
 
 Mỗi blockchain hoạt động như một hòn đảo khép kín hoàn hảo: các nút Ethereum biết chính xác từng wei trên Ethereum, nhưng hoàn toàn mù tịt trước việc một giao dịch có thật sự đã được xác nhận trên Bitcoin hay Solana hay chưa. Bởi giữa hai blockchain độc lập không hề tồn tại máy chủ trung tâm, không có đồng hồ chung và không chia sẻ bộ nhớ!
 
-Làm thế nào để Chuỗi B tin tưởng một sự kiện vừa diễn ra trên Chuỗi A mà **không phải đặt niềm tin mù quáng vào một bên trung gian**? Đó chính là bài toán phần chính của **Giao tiếp Xuyên chuỗi (Cross-Chain Communication)** — cơ sở kỹ thuật của mọi cầu nối tài sản, trao đổi nguyên tử và kiến trúc đa chuỗi hiện đại.
+Làm thế nào để Chuỗi B tin tưởng một sự kiện vừa diễn ra trên Chuỗi A mà **không phải đặt niềm tin mù quáng vào một bên trung gian**? Đó chính là bài toán chính của **Giao tiếp Xuyên chuỗi (Cross-Chain Communication)** — cơ sở kỹ thuật của mọi cầu nối tài sản, trao đổi nguyên tử và kiến trúc đa chuỗi hiện đại.
 
 ---
 

@@ -60,7 +60,7 @@ Hãy kiểm tra trực tiếp hai phép tính kinh điển của Bitcoin bằng 
 
 ## 1. Tổng quan về khái niệm
 
-**Proof-of-Work (PoW)** là cơ chế đồng thuận phần chính của Bitcoin, cho phép hàng nghìn nút độc lập thống nhất về thứ tự giao dịch mà không cần tin cậy lẫn nhau. Ý tưởng nền tảng của PoW đã xuất hiện trước Bitcoin nhưng được Satoshi Nakamoto tích hợp theo một cách mới vào bài toán đồng thuận phân tán.
+**Proof-of-Work (PoW)** là cơ chế đồng thuận chính của Bitcoin, cho phép hàng nghìn nút độc lập thống nhất về thứ tự giao dịch mà không cần tin cậy lẫn nhau. Ý tưởng nền tảng của PoW đã xuất hiện trước Bitcoin nhưng được Satoshi Nakamoto tích hợp theo một cách mới vào bài toán đồng thuận phân tán.
 
 **Bối cảnh lịch sử**:
 

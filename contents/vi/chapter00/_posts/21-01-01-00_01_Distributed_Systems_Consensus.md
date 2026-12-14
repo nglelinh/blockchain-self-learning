@@ -60,7 +60,7 @@ Tại sao hệ thống chịu lỗi Byzantine lại cần đúng $$3f + 1$$ nút
 
 Để hiểu sâu cơ chế vận hành của blockchain, trước hết cần nắm vững **hệ thống phân tán (distributed systems)** — nền tảng lý thuyết mà blockchain được xây dựng trên đó. Một hệ thống phân tán là tập hợp các máy tính độc lập kết nối với nhau qua mạng, phối hợp để thực hiện một mục tiêu chung sao cho từ cách nhìn của người dùng cuối, toàn bộ hệ thống hoạt động như một thực thể thống nhất.
 
-Bài toán phần chính của hệ thống phân tán là **sự đồng thuận (consensus)**: làm thế nào để nhiều máy tính độc lập — vốn có thể gặp sự cố bất kỳ lúc nào, chịu độ trễ mạng hoặc thậm chí hành xử ác ý — vẫn có thể thống nhất về cùng một giá trị hay trạng thái duy nhất?
+Bài toán chính của hệ thống phân tán là **sự đồng thuận (consensus)**: làm thế nào để nhiều máy tính độc lập — vốn có thể gặp sự cố bất kỳ lúc nào, chịu độ trễ mạng hoặc thậm chí hành xử ác ý — vẫn có thể thống nhất về cùng một giá trị hay trạng thái duy nhất?
 
 Đây là một bài toán khó về mặt lý thuyết. Năm 1985, ba nhà khoa học máy tính **Fischer, Lynch và Paterson** đã chứng minh **Kết quả bất khả FLP (FLP Impossibility Result)**: trong một mạng bất đồng bộ (không có cận trên cho độ trễ truyền tin), chỉ cần tồn tại khả năng một nút gặp lỗi dừng (crash), sẽ không có bất kỳ thuật toán đồng thuận tất định (deterministic) nào đảm bảo luôn kết thúc trong thời gian hữu hạn. Kết quả này cho thấy đồng thuận tuyệt đối trong môi trường phân tán bất đồng bộ là bất khả thi.
 

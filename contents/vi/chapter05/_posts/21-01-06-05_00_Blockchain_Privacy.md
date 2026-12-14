@@ -53,7 +53,7 @@ Anonymous (Ideal):
 
 **Bài toán quyền riêng tư**:
 
-Tính minh bạch — một trong những đặc tính phần chính của blockchain — đồng thời cũng là thách thức lớn nhất đối với quyền riêng tư.
+Tính minh bạch — một trong những đặc tính chính của blockchain — đồng thời cũng là thách thức lớn nhất đối với quyền riêng tư.
 
 **Lợi ích của tính minh bạch**:
 - Bất kỳ ai cũng có thể xác minh giao dịch.
