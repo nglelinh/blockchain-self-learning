@@ -419,7 +419,7 @@ Giá trị băm đầu ra của Merkle–Damgård chính là trạng thái nội
 2. Tiếp tục nén thêm phần dữ liệu $$ m' $$.
 3. Thu được giá trị băm hợp lệ của $$ m \Vert  \text{padding}(m) \Vert  m' $$.
 
-**Kịch bản tấn công minh họa**:
+**Trường hợp tấn công minh họa**:
 ```
 Legitimate: secret || message → H(secret || message)
 Attacker sees: H(secret || message)

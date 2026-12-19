@@ -103,7 +103,7 @@ Nếu Charlie cố tình gian lận bằng cách sửa một giao dịch cũ đ�
 3. Tính lại toàn bộ con dấu của tất cả các trang đứng sau đó.
 4. Hoàn thành toàn bộ quá trình này nhanh hơn phần còn lại của ngôi làng (tức nắm giữ hơn 50% tổng năng lực tính toán).
 
-Trong thực tế, với hàng nghìn máy tính độc lập cùng tham gia, kịch bản này gần như không khả thi về mặt chi phí và tính toán.
+Trong thực tế, với hàng nghìn máy tính độc lập cùng tham gia, trường hợp này gần như không khả thi về mặt chi phí và tính toán.
 
 Một cách liên tưởng khác là xem blockchain như **một chuỗi khối vật lý**:
 - Mỗi khối chứa dữ liệu giao dịch.

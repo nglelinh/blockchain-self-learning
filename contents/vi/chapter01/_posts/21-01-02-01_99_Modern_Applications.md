@@ -35,7 +35,7 @@ Quy tắc **SegWit** gán trọng số 1 đơn vị cho mỗi byte dữ liệu `
 
 1. **Chi phí không gian khối của một Inscription 100 KB nhờ chiết khấu SegWit:**
    - Một khối Bitcoin có giới hạn cứng là $$4\,000\,000\text{ WU}$$ (weight units), tương đương $$1\,000\,000\text{ vByte}$$ (vì $$1\text{ vByte} = 4\text{ WU}$$).
-   - Mỗi byte dữ liệu giao dịch thường (non-witness) tốn **4 WU**, còn mỗi byte đặt trong vùng `witness` (như kịch bản Taproot của Inscription) chỉ tốn **1 WU** (chiết khấu 75%).
+   - Mỗi byte dữ liệu giao dịch thường (non-witness) tốn **4 WU**, còn mỗi byte đặt trong vùng `witness` (như trường hợp Taproot của Inscription) chỉ tốn **1 WU** (chiết khấu 75%).
    - Do đó, một ảnh 100 KB ($$100\,000\text{ byte}$$) nhúng trong `witness` chỉ chiếm $$\frac{100\,000}{4} = \mathbf{25\,000\text{ vByte}}$$ — tức chỉ khoảng $$2.5\%$$ dung lượng một khối, giúp chi phí lưu trữ dữ liệu giảm đúng 4 lần so với nhét vào phần giao dịch thường!
 2. **Sức mạnh logarit của trò chơi chia đôi trong BitVM:**
    - Giả sử một phép kiểm chứng bằng chứng không tiết lộ (ZK proof) ngoài chuỗi cần tới $$N = 2^{30} \approx 1.07\text{ tỷ}$$ cổng logic NAND. Chạy trực tiếp 1 tỷ cổng trên Bitcoin L1 là bất khả thi.

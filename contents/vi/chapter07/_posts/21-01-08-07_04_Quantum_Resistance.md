@@ -20,7 +20,7 @@ Nếu bài 05.04 giới thiệu các họ thuật toán hậu lượng tử (PQC
 ## Kiến thức cần nhớ: Chiến lược Kháng lượng tử cho Blockchain gồm bốn lớp phòng thủ nào?
 
 1. **Phân loại mức độ phơi nhiễm địa chỉ:** Phân biệt rạch ròi tài sản *rất dễ tổn thương* (địa chỉ P2PK cũ hoặc địa chỉ tái sử dụng đã lộ khóa công khai trên chuỗi) với tài sản *an toàn tạm thời* (địa chỉ P2PKH/Bech32 chưa từng chi tiêu, khóa công khai vẫn ẩn sau hàm băm SHA-256).
-2. **Giao thức di cư hai pha Commit–Reveal:** Chống kịch bản máy lượng tử cướp giao dịch ngay khi người dùng phát lệnh chuyển tiền sang ví hậu lượng tử mới trên mempool.
+2. **Giao thức di cư hai pha Commit–Reveal:** Chống trường hợp máy lượng tử cướp giao dịch ngay khi người dùng phát lệnh chuyển tiền sang ví hậu lượng tử mới trên mempool.
 3. **Tính linh hoạt mật mã nhờ Account Abstraction (Crypto-Agility):** Tách định danh ví khỏi thuật toán chữ ký ECDSA cứng nhắc để từng người dùng nâng cấp dần sang chữ ký lưới hoặc chữ ký hàm băm mà không cần hard fork cưỡng bức toàn mạng.
 4. **Bài toán quản trị tài sản ngủ đông:** Lựa chọn đạo đức – kỹ thuật đầy tranh cãi: *có nên đặt thời hạn đóng băng các ví cũ không di cư để ngăn máy lượng tử cướp hàng triệu BTC bán tháo ra thị trường không?*
 

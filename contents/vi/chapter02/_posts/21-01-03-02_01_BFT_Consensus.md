@@ -56,7 +56,7 @@ Hãy tính trực tiếp số gói tin cần truyền đi để chốt **đúng 
 
 **Bài toán các vị tướng Byzantine**:
 
-Bài toán được **Leslie Lamport, Robert Shostak và Marshall Pease** hình thức hóa vào năm 1982 qua kịch bản sau:
+Bài toán được **Leslie Lamport, Robert Shostak và Marshall Pease** hình thức hóa vào năm 1982 qua trường hợp sau:
 
 > Một nhóm tướng lĩnh Byzantine bao vây một thành phố và phải thống nhất quyết định tấn công hay rút lui. Họ liên lạc với nhau thông qua các sứ giả. Một số tướng có thể là kẻ phản bội và gửi những thông điệp mâu thuẫn nhau. Làm thế nào để các tướng trung thành vẫn đạt được cùng một quyết định?
 
@@ -128,7 +128,7 @@ General B  General C  General D
 Commander's order: "ATTACK at dawn!"
 ```
 
-**Kịch bản 1: Không có kẻ phản bội** ✓
+**Trường hợp 1: Không có kẻ phản bội** ✓
 ```
 A sends: ATTACK → B, C, D
 B receives: ATTACK, forwards to C, D
@@ -139,7 +139,7 @@ All see: 4 votes for ATTACK
 Decision: ATTACK unanimously
 ```
 
-**Kịch bản 2: Chỉ huy là kẻ phản bội** ✗
+**Trường hợp 2: Chỉ huy là kẻ phản bội** ✗
 ```
 A sends: ATTACK → B
 A sends: RETREAT → C
@@ -153,7 +153,7 @@ Without BFT protocol: Conflict! Some attack, some retreat
 With BFT protocol: Detect inconsistency, use backup plan
 ```
 
-**Kịch bản 3: Một cấp dưới là kẻ phản bội** ✗
+**Trường hợp 3: Một cấp dưới là kẻ phản bội** ✗
 ```
 A sends: ATTACK → B, C, D (honest)
 

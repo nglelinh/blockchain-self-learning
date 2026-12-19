@@ -32,7 +32,7 @@ Trong blockchain cổ điển, việc *truyền dữ liệu giao dịch* và *s�
 
 Tại sao chỉ hỏi đúng $$k = 20$$ hàng xóm ngẫu nhiên trong một mạng lưới $$n = 10\,000$$ nút lại đủ để cả mạng thống nhất gần như tuyệt đối? Hãy tự kiểm tra bằng phân phối nhị thức cơ bản:
 
-1. **Thiết lập kịch bản:** Mạng đang tranh luận giữa hai khối mâu thuẫn **Đỏ** và **Xanh**. Quy tắc Avalanche đặt cỡ mẫu $$k = 20$$ và ngưỡng đồng thuận cục bộ $$\alpha = 14$$ (tức phải có ít nhất $$14/20 = 70\%$$ mẫu trả lời cùng một màu thì nút mới nghiêng sang màu đó).
+1. **Thiết lập trường hợp:** Mạng đang tranh luận giữa hai khối mâu thuẫn **Đỏ** và **Xanh**. Quy tắc Avalanche đặt cỡ mẫu $$k = 20$$ và ngưỡng đồng thuận cục bộ $$\alpha = 14$$ (tức phải có ít nhất $$14/20 = 70\%$$ mẫu trả lời cùng một màu thì nút mới nghiêng sang màu đó).
 2. **Giả sử mạng vừa hơi nghiêng $$60\%$$ về Đỏ ($$p = 0.6$$) và $$40\%$$ về Xanh ($$1 - p = 0.4$$):**
    - Xác suất để một nút lấy mẫu 20 hàng xóm nhận được **$$\ge 14$$ phiếu Đỏ** là:
      $$

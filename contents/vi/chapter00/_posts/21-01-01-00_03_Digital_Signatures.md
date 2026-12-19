@@ -409,7 +409,7 @@ So sánh nhanh:
 **Quy tắc an toàn tuyệt đối**: KHÔNG BAO GIỜ dùng lại cùng một giá trị `nonce` $$ k $$ cho hai chữ ký khác nhau.
 </div>
 
-**Kịch bản tấn công**:
+**Trường hợp tấn công**:
 
 Giả sử kẻ tấn công thu được hai chữ ký tạo từ cùng một `nonce` $$ k $$:
 - Chữ ký 1: $$ (r, s_1) $$ cho thông điệp $$ m_1 $$.

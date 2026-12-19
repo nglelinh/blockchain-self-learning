@@ -166,7 +166,7 @@ $$
 - **Trường hợp 2**: Alice không nhận ETH trước thời điểm $$t_B$$. Hạn của Bob hết trước ($$t_B < t_A$$), nên Bob rút lại được ETH. Khi hạn $$t_A$$ kết thúc, Alice cũng rút lại được BTC. Cả hai bên đều được hoàn tiền.
 - **Trường hợp 3**: Alice cố gắng nhận ETH sau thời điểm $$t_B$$. Điều này bất khả thi vì hợp đồng cưỡng chế điều kiện thời hạn $$t_B$$.
 
-Kết quả: không tồn tại kịch bản một bên mất tiền trong khi bên kia chiếm được cả hai khoản tài sản.
+Kết quả: không tồn tại trường hợp một bên mất tiền trong khi bên kia chiếm được cả hai khoản tài sản.
 
 **Điều kiện tham số an toàn**:
 

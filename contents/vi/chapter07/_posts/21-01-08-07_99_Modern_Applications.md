@@ -88,7 +88,7 @@ Giả sử một Validator đang stake **$$100\text{ ETH}$$** trên Ethereum L1 
 
 ## 3. Cách nhìn triển khai
 
-Một kịch bản thực tế có thể kết nối trực tiếp nhiều bài học trong chương: một NFT theo chuẩn ERC-6551 nắm giữ USDC cùng khóa phiên (session key) theo ERC-4337; một dịch vụ AVS được bảo đảm bằng restaking cung cấp nguồn giá oracle; và giao dịch hoán đổi trong khối được các builder sắp xếp trước khi đấu giá cho proposer. Ở tầng quản trị, Optimism Collective (DAO quản trị Superchain) bỏ phiếu cho các nâng cấp bằng chứng lỗi (bài 04.99), cho thấy DAO đã mở rộng sang điều hành hạ tầng kỹ thuật chứ không chỉ quản lý ngân quỹ:
+Một trường hợp thực tế có thể kết nối trực tiếp nhiều bài học trong chương: một NFT theo chuẩn ERC-6551 nắm giữ USDC cùng khóa phiên (session key) theo ERC-4337; một dịch vụ AVS được bảo đảm bằng restaking cung cấp nguồn giá oracle; và giao dịch hoán đổi trong khối được các builder sắp xếp trước khi đấu giá cho proposer. Ở tầng quản trị, Optimism Collective (DAO quản trị Superchain) bỏ phiếu cho các nâng cấp bằng chứng lỗi (bài 04.99), cho thấy DAO đã mở rộng sang điều hành hạ tầng kỹ thuật chứ không chỉ quản lý ngân quỹ:
 
 ```text
 [ERC-721] --6551--> [TBA account] --holds--> assets / session keys

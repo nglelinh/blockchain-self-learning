@@ -41,7 +41,7 @@ Hãy tự tay đóng vai một nút đầy đủ (full node) Bitcoin xác minh m
    - *Đầu ra 1 (Output 0):* $$0.5000\text{ BTC}$$ khóa bằng mã băm khóa công khai của Bob.
    - *Đầu ra 2 (Output 1 — Tiền thừa):* $$0.8000 - 0.5000 - 0.0005 = \mathbf{0.2995\text{ BTC}}$$ gửi ngược về một địa chỉ mới của chính Alice!
    - *Phí thợ đào ẩn (Implicit Fee):* Bitcoin không có trường `fee` tường minh — phí chính là hiệu số $$\sum \text{Input} - \sum \text{Output} = 0.8000 - (0.5000 + 0.2995) = 0.0005\text{ BTC}$$. (Nếu một lập trình viên quên tạo đầu ra tiền thừa, toàn bộ $$0.3000\text{ BTC}$$ dư ra sẽ tự động trở thành phí thưởng cho thợ đào!)
-2. **Chạy tay máy ảo ngăn xếp cho kịch bản P2PKH (Pay-to-Public-Key-Hash):**
+2. **Chạy tay máy ảo ngăn xếp cho trường hợp P2PKH (Pay-to-Public-Key-Hash):**
    - Mã mở khóa của Alice: `<Sig> <PubKey>`.
    - Mã khóa của UTXO cũ: `OP_DUP OP_HASH160 <PubKeyHash_Alice> OP_EQUALVERIFY OP_CHECKSIG`.
    - Ghép lại và chạy từng lệnh từ trái sang phải trên ngăn xếp (Stack):
@@ -146,7 +146,7 @@ Alice muốn gửi 1 BTC cho Bob:
 ```
 
 **Bảo mật dựa trên công sức tính toán**:
-Để gian lận sửa đổi lịch sử, kẻ tấn công phải viết lại block chứa giao dịch mục tiêu, viết lại toàn bộ các block đứng sau do chúng liên kết bằng hàm băm, và làm việc đó nhanh hơn tổng sức mạnh tính toán của toàn bộ mạng lưới trung thực. Với quy mô hàng nghìn thợ đào toàn cầu, kịch bản này gần như bất khả thi.
+Để gian lận sửa đổi lịch sử, kẻ tấn công phải viết lại block chứa giao dịch mục tiêu, viết lại toàn bộ các block đứng sau do chúng liên kết bằng hàm băm, và làm việc đó nhanh hơn tổng sức mạnh tính toán của toàn bộ mạng lưới trung thực. Với quy mô hàng nghìn thợ đào toàn cầu, trường hợp này gần như bất khả thi.
 
 ### 2.3. Mô hình UTXO — "Các đồng phỉnh tiền mặt số"
 

@@ -43,7 +43,7 @@ Mọi giao thức phân tán đều phụ thuộc vào giả thiết về thời
 Tại sao hệ thống chịu lỗi Byzantine lại cần đúng $$3f + 1$$ nút (ví dụ 4 nút để chịu 1 kẻ phản bội, 7 nút để chịu 2 kẻ phản bội) mà không thể là $$3f$$? Hãy kiểm tra tận tay trong 3 bước ngắn:
 
 1. **Vì sao $$n = 3,\ f = 1$$ thất bại (3 vị tướng với 1 kẻ phản bội)?** Giả sử có 3 nút $$A, B, C$$. Vì mạng có thể có 1 nút sập nguồn, giao thức bắt buộc phải cho phép $$A$$ chốt quyết định khi chỉ nghe được 2 phiếu ($$A$$ và 1 nút nữa).
-   - *Kịch bản 1:* $$C$$ là kẻ phản bội. $$C$$ nói với $$A$$ là "Tấn công" (cùng với $$A$$ được 2 phiếu → $$A$$ chốt **Tấn công**), đồng thời $$C$$ nói với $$B$$ là "Rút lui" (cùng với $$B$$ được 2 phiếu → $$B$$ chốt **Rút lui**)!
+   - *Trường hợp 1:* $$C$$ là kẻ phản bội. $$C$$ nói với $$A$$ là "Tấn công" (cùng với $$A$$ được 2 phiếu → $$A$$ chốt **Tấn công**), đồng thời $$C$$ nói với $$B$$ là "Rút lui" (cùng với $$B$$ được 2 phiếu → $$B$$ chốt **Rút lui**)!
    - Hai nút trung thực $$A$$ và $$B$$ chốt hai kết quả trái ngược nhau — **Safety bị phá vỡ hoàn toàn!**
 2. **Nguyên lý giao nhau của tập đại biểu (Quorum Intersection) với $$n = 3f + 1$$:** Giả sử ta có $$n = 3f + 1$$ nút và quy định một quyết định chỉ được chốt khi gom đủ tập đại biểu (quorum) cỡ $$Q = 2f + 1$$ phiếu.
    - *Liveness:* Ngay cả khi toàn bộ $$f$$ nút lỗi im lặng hoàn toàn, vẫn còn $$n - f = 2f + 1 = Q$$ nút trung thực đủ để chốt khối!
@@ -86,19 +86,19 @@ Vì vậy, đồng thuận trong blockchain không chỉ là vấn đề kỹ th
 
 Giả sử bạn và 9 người bạn đang ở 10 thành phố khác nhau, cùng muốn thống nhất địa điểm ăn trưa cho ngày mai và chỉ có thể liên lạc qua tin nhắn văn bản:
 
-**Kịch bản 1: Tập trung (có người điều phối)**
+**Trường hợp 1: Tập trung (có người điều phối)**
 - Alice làm người điều phối và quyết định: "Ăn Pizza!"
 - Mọi người làm theo quyết định của Alice.
 - ✅ Đơn giản và nhanh chóng.
 - ❌ Nếu điện thoại của Alice hết pin hoặc bị chiếm quyền điều khiển, cả nhóm mất khả năng thống nhất.
 
-**Kịch bản 2: Bỏ phiếu phân tán (không có người điều phối)**
+**Trường hợp 2: Bỏ phiếu phân tán (không có người điều phối)**
 - Mỗi người gửi phiếu bầu của mình tới tất cả những người còn lại.
 - Từng người tự đếm phiếu và chọn phương án nhận được nhiều phiếu nhất.
 - ✅ Loại bỏ điểm lỗi đơn (no single point of failure).
 - ❌ Tin nhắn có thể bị trễ hoặc thất lạc; Bob có thể nhận phiếu theo thứ tự khác với Charlie, dẫn đến khó đảm bảo tất cả mọi người cùng ra một kết quả.
 
-**Kịch bản 3: Bỏ phiếu trong môi trường Byzantine (có người phá hoại)**
+**Trường hợp 3: Bỏ phiếu trong môi trường Byzantine (có người phá hoại)**
 - Eve là kẻ gian lận: cô gửi "Pizza" cho một nửa nhóm và "Sushi" cho nửa còn lại.
 - Một nửa nhóm kết luận đa số chọn Pizza, nửa kia kết luận đa số chọn Sushi.
 - Quyết định bị chia rẽ khiến hệ thống thất bại.

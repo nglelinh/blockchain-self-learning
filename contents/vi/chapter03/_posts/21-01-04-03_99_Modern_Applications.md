@@ -85,7 +85,7 @@ Uniswap v4 (tài liệu tại [docs.uniswap.org/contracts/v4](https://docs.unisw
 
 ### 2.4. Foundry, Solidity via-IR và custom errors
 
-Foundry (do Paradigm phát triển, phổ biến từ 2022) cho phép viết kiểm thử trực tiếp bằng Solidity, hỗ trợ fuzzing (`forge test --fuzz-runs`), chạy mạng cục bộ (`anvil`) và kịch bản triển khai (`script`). Từ Solidity 0.8.x, `custom errors` và quy trình biên dịch **via-IR** (dần trở nên phổ biến từ 0.8.13 trở đi) thay đổi khâu sinh mã (codegen) mà không làm đổi ngữ nghĩa ngôn ngữ trong bài 03.02. Người học vẫn cần nắm vững sự khác biệt giữa storage và memory, nhưng thực hành với `forge` thay vì `truffle migrate`.
+Foundry (do Paradigm phát triển, phổ biến từ 2022) cho phép viết kiểm thử trực tiếp bằng Solidity, hỗ trợ fuzzing (`forge test --fuzz-runs`), chạy mạng cục bộ (`anvil`) và trường hợp triển khai (`script`). Từ Solidity 0.8.x, `custom errors` và quy trình biên dịch **via-IR** (dần trở nên phổ biến từ 0.8.13 trở đi) thay đổi khâu sinh mã (codegen) mà không làm đổi ngữ nghĩa ngôn ngữ trong bài 03.02. Người học vẫn cần nắm vững sự khác biệt giữa storage và memory, nhưng thực hành với `forge` thay vì `truffle migrate`.
 
 Bản nâng cấp Pectra còn bổ sung [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537) (precompile BLS12-381) trên tầng thực thi, hỗ trợ phép ghép cặp (pairing) cho account abstraction, light client và bộ xác minh ZK, kết nối trực tiếp EVM với đường cong mật mã của Beacon Chain.
 

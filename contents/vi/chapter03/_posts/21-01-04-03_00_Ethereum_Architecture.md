@@ -126,7 +126,7 @@ Ethereum mở rộng nguyên lý này: mọi quy tắc có thể biểu diễn b
 | Khía cạnh | Bitcoin | Ethereum |
 |--------|---------|----------|
 | **Mục đích** | Tiền tệ kỹ thuật số | Nền tảng lập trình ứng dụng |
-| **Ngôn ngữ kịch bản** | Hạn chế (Script) | Đầy đủ Turing (Solidity) |
+| **Ngôn ngữ trường hợp** | Hạn chế (Script) | Đầy đủ Turing (Solidity) |
 | **Mô hình trạng thái** | Mô hình UTXO | Mô hình tài khoản (Account) |
 | **Thời gian tạo khối** | ~10 phút | ~12 giây |
 | **Cơ chế đồng thuận** | PoW (SHA-256) | PoS (Gasper) |
