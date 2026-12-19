@@ -5,7 +5,7 @@ chapter: home
 order: 2
 ---
 
-# Tổng quan 8 chương (40 bài học)
+## Tổng quan 8 chương (40 bài học)
 
 Khóa học gồm **8 chương** (Chương 00 đến 07, 40 bài giảng tiếng Việt), đi từ nền tảng hệ phân tán và mật mã học đến kiến trúc Layer-1, Layer-2, Zero-Knowledge Proofs và tương tác đa chuỗi.
 
