@@ -75,6 +75,8 @@ exclude:
   - "2026"
   - README.md
   - DEPLOYMENT.md
+  - CHANGELOG.md
+  - CLEANUP_SUMMARY.md
 
 include:
   - _routes.json
