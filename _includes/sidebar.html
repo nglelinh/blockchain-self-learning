@@ -12,6 +12,9 @@
   <nav class="sidebar-nav">
     {% assign current_lang = page.lang | default: site.default_lang %}
     <a class="sidebar-nav-item{% if page.title == 'Home' %} active{% endif %}" href="{{ '/' | absolute_url }}">{{ site.t[current_lang].home }}</a>
+    <a class="sidebar-nav-item{% if page.url contains '/explore/' %} active{% endif %}" href="{{ '/explore/' | relative_url }}{% if current_lang == 'en' %}?lang=en{% endif %}">
+      <span class="sidebar-nav-label">{% if current_lang == 'en' %}Interactive Explorer{% else %}Khám phá tương tác{% endif %}</span>
+    </a>
 
     {% comment %}
       Chapter pages stay the top-level entries. Each chapter's lessons are
