@@ -1,7 +1,26 @@
 (function () {
   "use strict";
-  const THEME_KEY = "explore-theme";
   const root = document.documentElement;
+
+  function detectThemeKey() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.endsWith("-explore-theme")) return k;
+      }
+    } catch (_) {}
+    return "explore-theme";
+  }
+
+  const THEME_KEY = detectThemeKey();
+
+  function getSavedTheme() {
+    try {
+      const v = localStorage.getItem(THEME_KEY) || localStorage.getItem("explore-theme");
+      if (v === "dark" || v === "light") return v;
+    } catch (_) {}
+    return "light";
+  }
 
   function applyTheme(theme) {
     if (theme === "dark") root.setAttribute("data-theme", "dark");
@@ -10,11 +29,7 @@
     if (btn) btn.textContent = theme === "dark" ? "☀ Sáng" : "☾ Tối";
   }
 
-  let saved = "light";
-  try {
-    saved = localStorage.getItem(THEME_KEY) || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch (_) {}
-  applyTheme(saved);
+  applyTheme(getSavedTheme());
 
   function mountTopbar() {
     if (document.getElementById("course-lab-topbar")) return;
@@ -26,7 +41,7 @@
       '<div class="course-lab-topbar-left">' +
         '<a class="course-lab-btn" href="../../">← Trang chủ</a>' +
         '<a class="course-lab-btn" href="../">☰ Khám phá</a>' +
-        '<span class="course-lab-title"></span>' +
+        '<span class="course-lab-brand"><span class="course-lab-dot" aria-hidden="true"></span><span class="course-lab-title"></span></span>' +
       '</div>' +
       '<div class="course-lab-topbar-right">' +
         '<button id="course-lab-theme" class="course-lab-btn" type="button" aria-label="Đổi giao diện sáng hoặc tối"></button>' +
@@ -34,11 +49,15 @@
     bar.querySelector(".course-lab-title").textContent = title;
     document.body.insertBefore(bar, document.body.firstChild);
     applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
     const themeBtn = document.getElementById("course-lab-theme");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        try {
+          localStorage.setItem(THEME_KEY, next);
+          localStorage.setItem("explore-theme", next);
+        } catch (_) {}
         applyTheme(next);
       });
     }
