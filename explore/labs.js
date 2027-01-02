@@ -4,6 +4,39 @@
   const GROUPS = [
   {
     "title": {
+      "vi": "Phòng thí nghiệm tích hợp (5)",
+      "en": "Built-in Interactive Labs (5)"
+    },
+    "items": [
+      {
+        "vi": "Nền tảng Blockchain & Băm khối",
+        "en": "Blockchain Fundamentals",
+        "url": "./labs/blockchain-fundamentals.html"
+      },
+      {
+        "vi": "Smart Contract & Cơ chế Đồng thuận",
+        "en": "Smart Contracts & Consensus",
+        "url": "./labs/smart-contracts-consensus.html"
+      },
+      {
+        "vi": "Toán học DeFi: AMM & Thanh khoản",
+        "en": "DeFi Mathematics: AMMs & Liquidity",
+        "url": "./labs/defi-mathematics.html"
+      },
+      {
+        "vi": "NFT & Kinh tế học Token",
+        "en": "NFT & Token Economics",
+        "url": "./labs/nft-token-economics.html"
+      },
+      {
+        "vi": "Bằng chứng Không tiết lộ (ZKP)",
+        "en": "Zero-Knowledge Proofs (ZKP)",
+        "url": "./labs/zero-knowledge-proofs.html"
+      }
+    ]
+  },
+  {
+    "title": {
       "vi": "CS Visual Lab & Open Source",
       "en": "CS Visual Lab & Open Source"
     },
@@ -27,11 +60,6 @@
         "vi": "blockchain-visualizer (P2P)",
         "en": "blockchain-visualizer (P2P)",
         "url": "https://github.com/atjn/blockchain-visualizer"
-      },
-      {
-        "vi": "Interactive Math — Blockchain",
-        "en": "Interactive Math — Blockchain",
-        "url": "https://github.com/nglelinh/interactive_math/tree/main/blockchain"
       }
     ]
   }
