@@ -1,0 +1,1679 @@
+/*
+ * Unified Course Lab Shell (synced with /explore/ Light & Dark themes)
+ * Derived from interactive_math wired-theme.css with #site-nav removed.
+ */
+:root {
+  --wired-bg: #eef3f7;
+  --wired-bg-deep: #e2e8f0;
+  --wired-sidebar: #f8fafc;
+  --wired-card: #ffffff;
+  --wired-card-soft: rgba(255, 255, 255, 0.96);
+  --wired-code-bg: #f1f5f9;
+  --wired-line: #cbd5e1;
+  --wired-line-soft: #e2e8f0;
+  --wired-navy: #0f172a;
+  --wired-navy-2: #1e293b;
+  --wired-ink: #1e293b;
+  --wired-muted: #475569;
+  --wired-faint: #64748b;
+  --wired-teal: #047857;
+  --wired-teal-deep: #065f46;
+  --wired-teal-soft: rgba(16, 185, 129, 0.12);
+  --wired-copper: #d97706;
+  --wired-copper-soft: rgba(217, 119, 6, 0.12);
+  --wired-green: #059669;
+  --wired-green-soft: rgba(5, 150, 105, 0.12);
+  --wired-crimson: #dc2626;
+  --wired-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wired-serif: Georgia, "Times New Roman", serif;
+  --wired-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --wired-bg: #05090e;
+  --wired-bg-deep: #0b121a;
+  --wired-sidebar: #0f1720;
+  --wired-card: #0f1720;
+  --wired-card-soft: rgba(15, 23, 32, 0.96);
+  --wired-code-bg: #16212e;
+  --wired-line: #263547;
+  --wired-line-soft: #1d2a3a;
+  --wired-navy: #f1f5f9;
+  --wired-navy-2: #e2e8f0;
+  --wired-ink: #cbd5e1;
+  --wired-muted: #94a3b8;
+  --wired-faint: #64748b;
+  --wired-teal: #34d399;
+  --wired-teal-deep: #10b981;
+  --wired-teal-soft: rgba(52, 211, 153, 0.14);
+  --wired-copper: #fbbf24;
+  --wired-copper-soft: rgba(251, 191, 36, 0.14);
+  --wired-green: #34d399;
+  --wired-green-soft: rgba(52, 211, 153, 0.14);
+  --wired-crimson: #f87171;
+}
+
+.course-lab-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 1.1rem;
+  margin: -20px -24px 20px;
+  background: var(--wired-card);
+  border-bottom: 1px solid var(--wired-line-soft);
+  font-family: var(--wired-sans);
+}
+.course-lab-topbar-left,
+.course-lab-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.course-lab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--wired-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.34rem 0.68rem;
+  border-radius: 8px;
+  border: 1px solid var(--wired-line);
+  background: var(--wired-card);
+  color: var(--wired-navy);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.course-lab-btn:hover {
+  border-color: var(--wired-teal);
+  color: var(--wired-teal);
+  background: var(--wired-teal-soft);
+}
+.course-lab-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--wired-navy);
+  margin-left: 0.25rem;
+}
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(226, 232, 240, 0.06) 1.2px, transparent 1.2px) !important;
+  background-size: 20px 20px !important;
+}
+
+/* ── 1. Base Canvas, Overflow Safety & Blueprint Paper ────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  background-color: var(--wired-bg) !important;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--wired-bg) !important;
+  background-image:
+    radial-gradient(120% 90% at 45% 25%, rgba(255, 250, 240, 0.55), transparent 62%),
+    linear-gradient(90deg, rgba(206, 192, 173, 0.24) 1px, transparent 1px),
+    linear-gradient(rgba(206, 192, 173, 0.24) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 28px 28px, 28px 28px !important;
+  background-attachment: fixed !important;
+  color: var(--wired-ink) !important;
+  font-family: var(--wired-sans) !important;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 20px 24px 48px !important;
+  max-width: 100%;
+  min-height: 100vh;
+  height: auto !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  transition: padding-left 0.22s ease;
+}
+
+@media (min-width: 1180px) {
+  body.wired-has-sidebar {
+/* ── 3. Unified Typography (Fourier Standard + Wired Palette) ─── */
+h1, h2, h3, h4,
+.theory-header h1,
+.section-title,
+.lesson-title,
+.demo-title {
+  font-family: var(--wired-cond) !important;
+  color: var(--wired-navy) !important;
+  -webkit-text-fill-color: var(--wired-navy) !important;
+  background: none !important;
+  letter-spacing: 0.01em;
+  text-shadow: none !important;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem) !important;
+  line-height: 1.18 !important;
+  font-weight: 700 !important;
+  text-align: center;
+  margin: 0 0 22px !important;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem) !important;
+  line-height: 1.28 !important;
+  font-weight: 700 !important;
+}
+
+h3, .demo-title {
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+}
+
+p, li, label, td, th,
+.theory-section p,
+.theory-box p,
+.property-card p,
+.step-card p,
+.control-group label,
+.controls label,
+.controls-panel label {
+  color: var(--wired-ink) !important;
+  overflow-wrap: break-word;
+}
+
+.control-group label,
+.controls label,
+.controls-panel label {
+  font-weight: 600;
+  color: var(--wired-navy) !important;
+}
+
+.value-display,
+.metric-value {
+  font-family: var(--wired-mono) !important;
+  color: var(--wired-teal-deep) !important;
+  font-weight: 600 !important;
+}
+
+a {
+  color: var(--wired-teal-deep);
+}
+
+code, pre, .formula, .math-display, .vector-info, .info-value {
+  font-family: var(--wired-mono);
+}
+
+pre,
+.formula,
+.math-display,
+.formula-box,
+mjx-container[display="true"] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+img, svg, canvas, video, iframe, .js-plotly-plot {
+  max-width: 100% !important;
+}
+
+/* ── 4. Frameless Open Containers & Standard Callouts ─────────── */
+.container,
+.main-container,
+.theory-content,
+.matrix-panel,
+.interactive-demo,
+#container,
+.app-container,
+.tab-content {
+  background: transparent !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  max-width: 1400px !important;
+  width: 100% !important;
+  height: auto !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Standard Lesson Tab Bar (ALL variants unified to fourier_transform_lesson) */
+.lesson-nav,
+.nav-container,
+.toggle-buttons,
+.tabs,
+.tab-bar {
+  position: relative !important;
+  top: auto !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  margin: 0 auto 26px !important;
+  background: rgba(233, 220, 202, 0.52) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-radius: 10px !important;
+  backdrop-filter: none !important;
+  max-width: 1400px;
+}
+
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  gap: 8px !important;
+}
+
+.nav-button,
+.nav-tab,
+.toggle-btn,
+.toggle-button,
+.tab,
+.tab-btn,
+.tab-button,
+.btn,
+button:not(.wired-toggle):not(.wired-chapter-btn) {
+  font-family: var(--wired-cond) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  background: var(--wired-card) !important;
+  color: var(--wired-navy) !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-button:hover,
+.nav-tab:hover,
+.toggle-btn:hover,
+.toggle-button:hover,
+.tab:hover,
+.tab-btn:hover,
+.tab-button:hover,
+.btn:hover,
+button:not(.wired-toggle):not(.wired-chapter-btn):hover {
+  background: var(--wired-bg-deep) !important;
+  border-color: var(--wired-teal) !important;
+  color: var(--wired-teal-deep) !important;
+  transform: none !important;
+}
+
+.nav-button.active,
+.nav-tab.active,
+.toggle-btn.active,
+.toggle-button.active,
+.tab.active,
+.tab-btn.active,
+.tab-button.active,
+button.active:not(.wired-toggle):not(.wired-chapter-btn) {
+  background: var(--wired-teal) !important;
+  border-color: var(--wired-teal-deep) !important;
+  color: #ffffff !important;
+}
+
+/* Open Editorial Sections */
+.section,
+.lesson-section {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 8px 0 !important;
+}
+
+.theory-section,
+.info-panel,
+.video-tham-khao,
+.reel-video-section {
+  background: transparent !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-top: 1px solid var(--wired-line-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 20px 0 !important;
+  margin: 20px 0 !important;
+  max-width: 100%;
+}
+
+/* Family A: Definition / Theory / Concept Callouts (Teal Left Accent) */
+.theory-box,
+.definition,
+.definition-box,
+.concept-box,
+.info-box,
+.math-explanation,
+.complexity-info,
+.complexity-box,
+.highlight-box {
+  background: rgba(249, 242, 229, 0.80) !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-left: 4px solid var(--wired-teal) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 18px 20px !important;
+  margin: 16px 0 !important;
+  max-width: 100%;
+}
+
+/* Family B: Theorem / Key Concept / Algorithm Callouts (Copper Left Accent) */
+.theorem,
+.theorem-box,
+.key-concept,
+.algorithm-box,
+.algorithm-steps,
+.warning {
+  background: rgba(249, 242, 229, 0.80) !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-left: 4px solid var(--wired-copper) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 18px 20px !important;
+  margin: 16px 0 !important;
+  max-width: 100%;
+}
+
+/* Family C: Formula / Equation / Math Environment Blocks (Navy Left Accent) */
+.formula-box,
+.formula-container,
+.equation-box,
+.math-formula,
+.math-environment,
+.math-display {
+  background: var(--wired-code-bg) !important;
+  color: var(--wired-navy) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-left: 4px solid var(--wired-navy) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 16px 20px !important;
+  margin: 16px 0 !important;
+  max-width: 100%;
+}
+
+.formula-container .math-environment {
+  background: transparent !important;
+  border: none !important;
+  padding: 8px 0 !important;
+  margin: 4px 0 !important;
+}
+
+.formula-title {
+  font-family: var(--wired-cond) !important;
+  font-weight: 700 !important;
+  color: var(--wired-navy) !important;
+  font-size: 1.05rem !important;
+  margin-bottom: 6px !important;
+}
+
+.formula-description {
+  color: var(--wired-muted) !important;
+  font-size: 0.92rem !important;
+  margin-top: 6px !important;
+}
+
+/* Family D: Example / Result / Interactive Output Callouts (Green Left Accent) */
+.example,
+.example-box,
+.result-panel,
+.results-panel,
+.vector-info,
+.active-explorable,
+.info {
+  background: rgba(249, 242, 229, 0.80) !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-left: 4px solid var(--wired-green) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 16px 20px !important;
+  margin: 16px 0 !important;
+  max-width: 100%;
+}
+
+/* Family E: Unified Cards & Step Items */
+.step-card,
+.step,
+.concept-card,
+.application-card,
+.app-card,
+.property-card,
+.stat-card,
+.metric-card,
+.metric-item,
+.comparison-card,
+.lesson-card,
+.illustration-card,
+.topic-card,
+.component-item {
+  background: rgba(249, 242, 229, 0.84) !important;
+  color: var(--wired-ink) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 16px 18px !important;
+  max-width: 100%;
+}
+
+.lesson-card:hover,
+.illustration-card:hover,
+.topic-card:hover {
+  border-color: var(--wired-teal) !important;
+  background: var(--wired-card) !important;
+}
+
+/* Right Inspector Control Panel */
+.controls,
+.controls-panel,
+.control-panel,
+.wired-right-panel {
+  background: var(--wired-card-soft) !important;
+  color: var(--wired-ink) !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  max-width: 100%;
+}
+
+.control-group,
+.control-section,
+.parameter-control {
+  background: transparent !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wired-line-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
+  margin: 0 !important;
+}
+
+.control-group:last-child,
+.control-section:last-child,
+.parameter-control:last-child {
+  border-bottom: none !important;
+}
+
+/* Sliders, Inputs & Canvas Framing */
+input[type="range"] {
+  accent-color: var(--wired-teal) !important;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  background: #ffffff !important;
+  color: var(--wired-navy) !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 7px !important;
+  font-family: var(--wired-mono);
+  max-width: 100%;
+}
+
+.visualization-area {
+  background: rgba(249, 242, 229, 0.65) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+
+canvas {
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 10px !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.video-tham-khao a {
+  color: var(--wired-teal-deep) !important;
+}
+
+/* ── 5. Unified 2-Column Standard Layout (Stage Left + Controls Right) ─ */
+.wired-stage-main {
+  min-width: 0;
+}
+
+.wired-3d-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(290px, 28vw, 360px) !important;
+  gap: 22px !important;
+  align-items: start !important;
+  width: 100% !important;
+  max-width: 1400px;
+  margin: 0 auto 24px !important;
+}
+
+.wired-3d-viewport {
+  position: relative !important;
+  width: 100% !important;
+  height: clamp(460px, 72vh, 680px) !important;
+  background: #141824 !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.wired-3d-viewport > canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.wired-3d-shell > .wired-right-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  position: sticky !important;
+  top: 18px !important;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 16px !important;
+}
+
+.wired-3d-shell #controls,
+.wired-3d-shell #info {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.wired-3d-shell #info {
+  border-top: 1px solid var(--wired-line-soft) !important;
+  padding-top: 12px !important;
+  font-size: 0.92rem;
+}
+
+#container:has(> #canvas-container):has(> #info) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(290px, 28vw, 360px) !important;
+  gap: 22px !important;
+  align-items: start !important;
+  min-height: 70vh !important;
+  margin: 0 auto 24px !important;
+}
+
+#container > #canvas-container {
+  order: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#container > #info {
+  order: 2 !important;
+  position: sticky !important;
+  top: 18px !important;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background: var(--wired-card-soft) !important;
+  color: var(--wired-ink) !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+}
+
+.info-panel,
+.info-panel-3d,
+.gradient-info,
+.camera-controls {
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 10px 0 !important;
+}
+
+@media (min-width: 900px) {
+  .content-layout,
+  .wired-stage-split {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 28vw, 360px) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100% !important;
+    margin: 18px 0 !important;
+  }
+
+  .content-layout > .visualization-area,
+  .wired-stage-split > .wired-stage-main,
+  .wired-stage-split > .canvas-container {
+    order: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .content-layout > .controls-panel,
+  .wired-stage-split > .wired-right-panel {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: sticky !important;
+    top: 18px !important;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 16px !important;
+  }
+
+  .interactive-container:has(> .controls),
+  .interactive-container:has(> .controls-panel),
+  .interactive-container:has(> .control-panel),
+  .main-content:has(> .canvas-container):has(> .controls),
+  .main-content:has(> .canvas-container):has(> .controls-panel),
+  .workspace:has(> .canvas-container):has(> .controls) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 22px !important;
+  }
+
+  .interactive-container > .canvas-container,
+  .main-content > .canvas-container,
+  .workspace > .canvas-container {
+    order: 1 !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  .interactive-container > .controls,
+  .interactive-container > .controls-panel,
+  .interactive-container > .control-panel,
+  .main-content:has(> .canvas-container) > .controls,
+  .main-content:has(> .canvas-container) > .controls-panel,
+  .workspace:has(> .canvas-container) > .controls {
+    order: 2 !important;
+    flex: 0 0 clamp(290px, 28vw, 360px) !important;
+    width: clamp(290px, 28vw, 360px) !important;
+    max-width: 360px !important;
+    position: sticky !important;
+    top: 18px !important;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    padding: 16px !important;
+  }
+}
+
+/* ── 6. Mobile & Portrait Tablet (< 900px): Clean 1-Column Stack ─ */
+@media (max-width: 899px) {
+  .section {
+    padding: 12px 0 !important;
+    min-height: auto !important;
+  }
+
+  .content-layout,
+  .wired-stage-split,
+  .wired-3d-shell,
+  #container:has(> #canvas-container):has(> #info),
+  .interactive-container,
+  .main-content,
+  .demo-container,
+  .workspace,
+  .split-container,
+  .visualization-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+
+  .wired-3d-viewport {
+    height: 52vh !important;
+    min-height: 320px !important;
+  }
+
+  .canvas-container,
+  .wired-stage-main,
+  .visualization-area {
+    width: 100% !important;
+    padding: 10px !important;
+    min-width: 0 !important;
+  }
+
+  .wired-right-panel,
+  .controls,
+  .controls-panel,
+  .control-panel,
+  #container > #info,
+  .info-panel,
+  .results-panel,
+  .sidebar:not(#site-nav) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    position: static !important;
+    max-height: none !important;
+    padding: 14px !important;
+  }
+
+  .step-container,
+  .grid,
+  .content-grid,
+  .properties-grid,
+  .property-grid,
+  .lessons-grid,
+  .illustration-grid,
+  .illustrations-grid,
+  .cards-grid,
+  .topics-grid,
+  .controls-grid,
+  .demo-grid,
+  .two-column,
+  .three-column,
+  .comparison-grid,
+  .stats-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .nav-tab,
+  .nav-button {
+    padding: 8px 12px !important;
+    font-size: 13.5px !important;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── 7. Course-Wide Design System Standard (8px Grid, 16px Base, 24px Indent, Frameless Sections) ─ */
+body {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+
+p {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+ul, ol {
+  padding-left: 24px !important;
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+}
+
+li {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 6px !important;
+}
+
+b, strong {
+  font-size: inherit !important;
+  color: var(--wired-navy) !important;
+  font-weight: 600 !important;
+}
+
+i, em {
+  font-size: inherit !important;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3.1vw, 2.45rem) !important;
+  margin: 0 0 20px !important;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.1vw, 1.65rem) !important;
+  border-bottom: 1px solid var(--wired-line-soft) !important;
+  padding-bottom: 8px !important;
+  margin: 28px 0 14px !important;
+}
+
+h3 {
+  font-size: 1.125rem !important;
+  margin: 20px 0 8px !important;
+}
+
+h4 {
+  font-size: 1rem !important;
+  margin: 16px 0 6px !important;
+}
+
+.section,
+.lesson-section,
+.theory {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 0 !important;
+  max-width: 1360px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.container,
+.main-container,
+.theory-content,
+.lesson-nav,
+.nav-container,
+.toggle-buttons {
+  max-width: 1360px !important;
+}
+
+.nav-button,
+.nav-tab,
+.toggle-btn,
+.toggle-button,
+.tab,
+.tab-btn,
+.tab-button {
+  font-size: 14px !important;
+  padding: 8px 16px !important;
+  margin: 0 !important;
+  text-transform: none !important;
+}
+
+.value-display {
+  font-size: 0.92rem !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  color: var(--wired-teal-deep) !important;
+}
+
+.math-inline {
+  background: var(--wired-code-bg) !important;
+  color: var(--wired-navy) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-radius: 5px !important;
+  padding: 2px 6px !important;
+  font-family: var(--wired-mono) !important;
+  font-size: 0.9em !important;
+}
+
+.control-group label,
+.controls label,
+.controls-panel label,
+.control-panel label {
+  font-size: 0.94rem !important;
+  margin-bottom: 6px !important;
+}
+
+/* Neutralize legacy inline rainbow/dark boxes inside lesson sections */
+.section div[style*="rgba(0, 123, 255"],
+.section div[style*="rgba(40, 167, 69"],
+.section div[style*="rgba(220, 53, 69"],
+.section div[style*="rgba(255, 255, 0"],
+.section div[style*="rgba(76, 175, 80"],
+.container div[style*="rgba(0, 123, 255"],
+.container div[style*="rgba(40, 167, 69"],
+.container div[style*="rgba(220, 53, 69"] {
+  background: rgba(249, 242, 229, 0.80) !important;
+  border: none !important;
+  border-left: 4px solid var(--wired-teal) !important;
+  border-radius: 8px !important;
+  padding: 16px 20px !important;
+  color: var(--wired-ink) !important;
+}
+
+/* Pedagogical Font Separation: Source Serif 4 for reading prose, Be Vietnam Pro for UI/controls/headings */
+#site-nav,
+.controls,
+.controls-panel,
+.control-panel,
+.wired-right-panel,
+.lesson-nav,
+.nav-container,
+.toggle-buttons,
+button,
+select,
+label {
+  font-family: var(--wired-cond) !important;
+}
+
+/* Non-blocking Toast Notifications (replaces legacy alert()) */
+#wired-toast-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(420px, calc(100vw - 36px));
+}
+.wired-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--wired-card);
+  color: var(--wired-navy);
+  border: 1px solid var(--wired-line);
+  border-left: 4px solid var(--wired-teal);
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(24, 33, 61, 0.14);
+  font-family: var(--wired-cond);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.wired-toast-body { flex: 1; }
+.wired-toast-close {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 4px !important;
+  color: var(--wired-muted) !important;
+  cursor: pointer;
+  font-size: 14px !important;
+}
+
+/* ── 8. Universal Legacy Class & Inline-Style Normalizer (125-page sweep) ─ */
+.header,
+.theory-header,
+.interactive-section,
+.visualization-container {
+  background: transparent !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.inline-formula,
+.main-formula,
+.code-block,
+.parameter-display,
+.function-info {
+  background: var(--wired-code-bg) !important;
+  color: var(--wired-navy) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-radius: 7px !important;
+  font-family: var(--wired-mono) !important;
+  padding: 10px 14px !important;
+}
+
+.epsilon-delta,
+.instructions,
+.example-card,
+.function-card {
+  background: rgba(249, 242, 229, 0.82) !important;
+  color: var(--wired-ink) !important;
+  border: none !important;
+  border-left: 4px solid var(--wired-teal) !important;
+  border-radius: 8px !important;
+  padding: 16px 20px !important;
+  margin: 14px 0 !important;
+  box-shadow: none !important;
+}
+
+.comparison-table,
+table {
+  background: var(--wired-card) !important;
+  color: var(--wired-ink) !important;
+  border-collapse: collapse;
+  border: 1px solid var(--wired-line-soft) !important;
+}
+
+.comparison-table th,
+table th {
+  background: var(--wired-bg-deep) !important;
+  color: var(--wired-navy) !important;
+  border-bottom: 1.5px solid var(--wired-line) !important;
+}
+
+.comparison-table td,
+table td {
+  border-bottom: 1px solid var(--wired-line-soft) !important;
+}
+
+.back-link {
+  color: var(--wired-teal-deep) !important;
+  background: transparent !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 7px !important;
+  padding: 6px 12px !important;
+  text-decoration: none !important;
+  font-family: var(--wired-cond) !important;
+  font-weight: 600 !important;
+}
+
+/* Neutralize hardcoded inline gradient / dark / translucent boxes across all legacy pages */
+div[style*="linear-gradient"]:not(.progress-fill):not(.bar):not(.legend-color),
+section[style*="linear-gradient"],
+div[style*="rgba(255, 255, 255, 0.1)"],
+div[style*="rgba(255,255,255,0.1)"],
+div[style*="rgba(255, 215, 0"],
+div[style*="rgba(255,215,0"],
+div[style*="rgba(0, 0, 0, 0.3)"],
+div[style*="rgba(0,0,0,0.3)"],
+div[style*="rgba(0, 0, 0, 0.2)"],
+div[style*="rgba(0,0,0,0.2)"] {
+  background: rgba(249, 242, 229, 0.80) !important;
+  color: var(--wired-ink) !important;
+  border: 1px solid var(--wired-line-soft) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Neutralize unreadable inline white / gold / neon cyan text on warm cream background */
+ul[style*="color: #fff"],
+ul[style*="color: #ffffff"],
+ul[style*="color: white"],
+p[style*="color: #fff"],
+p[style*="color: #ffffff"],
+p[style*="color: white"],
+p[style*="color: #81c784"],
+span[style*="color: #fff"],
+span[style*="color: #ffffff"],
+div[style*="color: #fff"]:not(.wired-lesson):not(.active),
+div[style*="color: #ffffff"]:not(.wired-lesson):not(.active) {
+  color: var(--wired-ink) !important;
+}
+
+h2[style*="color:"],
+h3[style*="color:"],
+h4[style*="color:"] {
+  color: var(--wired-navy) !important;
+  text-shadow: none !important;
+}
+
+@media (max-width: 899px) {
+  div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── WiredKit Shared Interactive Library Components (.wk-*) ───── */
+.wk-global-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--wired-line-soft);
+}
+
+.wk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--wired-cond) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--wired-navy) !important;
+  background: var(--wired-card) !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 7px !important;
+  padding: 6px 12px !important;
+  cursor: pointer;
+  line-height: 1.2;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wk-btn:hover:not(:disabled) {
+  background: #f1e6d4 !important;
+  border-color: var(--wired-teal) !important;
+}
+
+.wk-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wk-btn-mini {
+  font-size: 12px !important;
+  padding: 5px 9px !important;
+}
+
+.wk-btn-icon {
+  min-width: 34px;
+  padding: 6px 8px !important;
+}
+
+.wk-btn-primary,
+.wk-btn.is-active {
+  background: var(--wired-teal) !important;
+  color: #ffffff !important;
+  border-color: var(--wired-teal-deep) !important;
+}
+
+.wk-btn-primary:hover:not(:disabled),
+.wk-btn.is-active:hover:not(:disabled) {
+  background: var(--wired-teal-deep) !important;
+}
+
+.wk-btn-pill {
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  font-size: 12.5px !important;
+}
+
+/* Step Scrubber */
+.wk-scrubber {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--wired-card);
+  border: 1px solid var(--wired-line);
+  border-radius: 10px;
+}
+
+.wk-scrubber-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wk-scrubber-range {
+  flex: 1 1 160px;
+  min-width: 120px;
+  accent-color: var(--wired-teal);
+  cursor: pointer;
+}
+
+.wk-scrubber-count {
+  font-family: var(--wired-mono);
+  font-size: 12.5px;
+  color: var(--wired-navy);
+  white-space: nowrap;
+}
+
+.wk-speed-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.wk-scrubber-caption {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--wired-line-soft);
+  font-size: 14px;
+  color: var(--wired-ink);
+}
+
+/* Micro-Challenge Bar */
+.wk-challenge {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: rgba(249, 242, 229, 0.92);
+  border: 1px solid var(--wired-line);
+  border-left: 4px solid var(--wired-copper);
+  border-radius: 9px;
+}
+
+.wk-challenge.is-passed {
+  border-left-color: var(--wired-teal);
+  background: rgba(232, 246, 244, 0.72);
+}
+
+.wk-challenge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.wk-badge {
+  font-family: var(--wired-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--wired-copper);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.wk-challenge.is-passed .wk-badge {
+  background: var(--wired-teal-deep);
+}
+
+.wk-challenge-title {
+  font-family: var(--wired-cond);
+  font-size: 14.5px;
+  color: var(--wired-navy);
+}
+
+.wk-challenge-status {
+  font-family: var(--wired-mono);
+  font-size: 12px;
+  color: var(--wired-muted);
+  margin-left: auto;
+}
+
+.wk-challenge.is-passed .wk-challenge-status {
+  color: var(--wired-teal-deep);
+  font-weight: 600;
+}
+
+.wk-challenge-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.wk-challenge-prompt {
+  margin: 4px 0 0 !important;
+  font-size: 14.5px;
+  color: var(--wired-ink);
+}
+
+.wk-challenge-hint {
+  margin: 8px 0 0 !important;
+  font-size: 13.5px;
+  color: var(--wired-copper);
+}
+
+.wk-challenge-insight {
+  margin: 8px 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid rgba(26, 163, 161, 0.25);
+  font-size: 13.5px;
+  color: var(--wired-navy);
+}
+
+/* Presets Bar */
+.wk-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+
+.wk-presets-label {
+  font-family: var(--wired-cond);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wired-muted);
+  margin-right: 2px;
+}
+
+/* Interactive Drag Hint Pill */
+.wk-drag-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--wired-cond);
+  font-size: 12.5px;
+  color: var(--wired-teal-deep);
+  background: rgba(26, 163, 161, 0.1);
+  border: 1px solid rgba(26, 163, 161, 0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+
+/* ── Mobile & Touch Viewport Hardening (360px–899px, all 126 pages) ── */
+mjx-container[display="true"] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 0;
+}
+
+pre {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+video {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media (max-width: 899px) {
+  body.wired-has-sidebar {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-top: 68px !important;
+    padding-bottom: 40px !important;
+  }
+
+  /* Collapse all legacy multi-column grids to single column */
+  .demo-grid,
+  .three-column,
+  .content-grid,
+  .content-wrapper,
+  .comparison-grid,
+  .grid-layout,
+  .grid-container,
+  .applications-grid,
+  .main-layout,
+  .concept-grid,
+  .lessons-grid,
+  .illustrations-grid,
+  .topics-grid,
+  .matrix-container,
+  .transformation-grid,
+  .foundation-grid,
+  .method-comparison,
+  .dual-view,
+  .info-grid,
+  .application-grid,
+  .convex-examples,
+  .series-cards,
+  .function-grid,
+  .challenge-response,
+  .pedagogy-grid,
+  .two-column,
+  .cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .demo-grid > *,
+  .content-grid > *,
+  .wired-stage-split > *,
+  .wired-stage-main,
+  .wired-right-panel,
+  .container,
+  .section {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Responsive 2D canvases (preserve aspect ratio) & touch-scrollable 3D viewports */
+  canvas:not(.wired-3d-viewport canvas):not([data-wk-hidpi="1"]) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  svg:not(#site-nav svg) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .wired-3d-viewport {
+    height: clamp(280px, 48vh, 400px) !important;
+    min-height: 260px !important;
+  }
+
+  /* Horizontal scroll safety for wide tables & linked-list stages */
+  table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #interactiveList,
+  .linked-list-container,
+  .array-container {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Touch-friendly range sliders & buttons */
+  input[type="range"] {
+    min-height: 34px;
+    touch-action: pan-y;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .wk-btn,
+  .tab-button,
+  .nav-tab,
+  .tabs button {
+    min-height: 38px !important;
+  }
+
+  .tabs,
+  .nav-tabs,
+  .button-group,
+  .control-buttons {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  /* WiredKit mobile ergonomics */
+  .wk-scrubber {
+    padding: 10px 11px;
+  }
+
+  .wk-scrubber-row {
+    gap: 6px;
+  }
+
+  .wk-scrubber-range {
+    flex: 1 1 100%;
+    order: 10;
+  }
+
+  .wk-speed-group {
+    margin-left: auto;
+  }
+
+  .wk-challenge {
+    padding: 11px 12px;
+  }
+
+  .wk-challenge-status {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .wk-global-bar .wk-btn {
+    flex: 1 1 auto;
+  }
+
+  .wk-drag-hint {
+    display: flex;
+    border-radius: 8px;
+    line-height: 1.4;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 599px) {
+  h1 {
+    font-size: clamp(1.4rem, 6vw, 1.9rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  h2 {
+    font-size: clamp(1.15rem, 4.8vw, 1.45rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .container {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+
+  video {
+    max-height: 72vh;
+  }
+}
+
+/* ── WiredKit Stage Zoom & Pan Camera HUD (.wk-vp-*) ─────────── */
+.wk-vp-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.wk-vp-frame.is-pan-mode,
+.wk-vp-frame.is-pan-mode canvas,
+.wk-vp-frame.is-pan-mode svg {
+  cursor: grab !important;
+  touch-action: none !important;
+}
+
+.wk-vp-frame.is-panning,
+.wk-vp-frame.is-panning canvas,
+.wk-vp-frame.is-panning svg {
+  cursor: grabbing !important;
+}
+
+.wk-vp-stage {
+  transform-origin: 0 0;
+  will-change: transform;
+  width: 100%;
+}
+
+.wk-cam-hud {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgba(249, 242, 229, 0.92);
+  border: 1px solid var(--wired-line);
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(24, 33, 61, 0.14);
+  backdrop-filter: blur(4px);
+}
+
+.wk-cam-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px !important;
+  font-family: var(--wired-mono) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--wired-navy) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+  line-height: 1;
+  box-shadow: none !important;
+}
+
+.wk-cam-btn:hover {
+  background: rgba(26, 163, 161, 0.14) !important;
+  border-color: var(--wired-line) !important;
+}
+
+.wk-cam-btn.is-active {
+  background: var(--wired-teal) !important;
+  color: #ffffff !important;
+  border-color: var(--wired-teal-deep) !important;
+}
+
+@media (max-width: 899px) {
+  .wk-cam-hud {
+    right: 6px;
+    bottom: 6px;
+    padding: 3px 5px;
+  }
+
+  .wk-cam-btn {
+    min-width: 34px;
+    height: 34px;
+    font-size: 13px !important;
+  }
+}
+
+/* ── WiredKit Auto-Tab Split (Interactive vs Theory, all non-tabbed lessons) ─ */
+.wk-autotab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wired-line);
+}
+
+.wk-autotab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--wired-cond) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  padding: 9px 18px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--wired-line) !important;
+  background: var(--wired-card) !important;
+  color: var(--wired-navy) !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.wk-autotab-btn:hover {
+  background: #f0e4d0 !important;
+  border-color: var(--wired-teal) !important;
+}
+
+.wk-autotab-btn.is-active {
+  background: var(--wired-teal) !important;
+  color: #ffffff !important;
+  border-color: var(--wired-teal-deep) !important;
+}
+
+.wk-autotab-hidden {
+  display: none !important;
+}
+
+@media (max-width: 599px) {
+  .wk-autotab-bar {
+    gap: 8px;
+  }
+  .wk-autotab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 13.5px !important;
+    padding: 9px 12px !important;
+  }
+}
