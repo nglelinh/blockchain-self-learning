@@ -17,7 +17,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "merkle-chain", 66, 212, 104, 92, { label: "Merkle Chain", targetId: "merkle-blocks", go: go });
     K.block(svg, "key-pair", 188, 212, 104, 92, { label: "ECDSA Wallet", targetId: "merkle-blocks", go: go });
     K.block(svg, "lock-crypto", 94, 344, 170, 108, { label: "SHA-256", targetId: "merkle-blocks", go: go });
-    K.mathPill(svg, 179, 498, 224, "Merkle Proof: O(log n)", { accent: "#10b981" });
+    K.mathPill(svg, 67, 498, 224, "Merkle Proof: O(log n)", { accent: "#10b981" });
     const c2 = K.card(svg, 343, 102, 274, 466, {
       accent: "#2563eb",
       badge: L === "en" ? "PILLAR 2 \u00b7 CONSENSUS" : "TR\u1ee4 C\u1ed8T 2 \u00b7 \u0110\u1ed2NG THU\u1eacN",
@@ -29,7 +29,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "graph-network", 367, 212, 104, 92, { label: "P2P Gossip", targetId: "consensus", go: go });
     K.block(svg, "hash-table", 489, 212, 104, 92, { label: "PoW Mining", targetId: "consensus", go: go });
     K.block(svg, "cloud-network", 395, 344, 170, 108, { label: "Validators", targetId: "consensus", go: go });
-    K.mathPill(svg, 480, 498, 224, "BFT: n \u2265 3f + 1", { accent: "#2563eb" });
+    K.mathPill(svg, 368, 498, 224, "BFT: n \u2265 3f + 1", { accent: "#2563eb" });
     const c3 = K.card(svg, 644, 102, 274, 466, {
       accent: "#7c3aed",
       badge: L === "en" ? "PILLAR 3 \u00b7 EXECUTION" : "TR\u1ee4 C\u1ed8T 3 \u00b7 \u1ee8NG D\u1ee4NG",
@@ -41,7 +41,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "automata-fsm", 668, 212, 104, 92, { label: "EVM Machine", targetId: "smart-contracts", go: go });
     K.block(svg, "container-pod", 790, 212, 104, 92, { label: "L2 Rollup", targetId: "smart-contracts", go: go });
     K.block(svg, "lock-crypto", 696, 344, 170, 108, { label: "ZK Proof", targetId: "smart-contracts", go: go });
-    K.mathPill(svg, 781, 498, 224, "ZK Proof: verify O(1)", { accent: "#7c3aed" });
+    K.mathPill(svg, 669, 498, 224, "ZK Proof: verify O(1)", { accent: "#7c3aed" });
     K.connector(svg, [[316, 330], [343, 330]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[617, 330], [644, 330]], { arrow: true, flow: true, color: "#2563eb" });
     const steps = [
@@ -95,7 +95,7 @@ window.EXPLORE_SCENES = {};
       formula: "Verify(pk, tx, \u03c3)"
     });
     K.block(svg, "key-pair", 102, 256, 140, 118, { label: "Signature" });
-    K.mathPill(svg, 172, 428, 208, "Ownership proof", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Ownership proof", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -104,7 +104,7 @@ window.EXPLORE_SCENES = {};
       formula: "H(L || R)"
     });
     K.block(svg, "binary-tree", 410, 256, 140, 118, { label: "Merkle Root" });
-    K.mathPill(svg, 480, 428, 208, "O(log N) proof", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "O(log N) proof", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -113,10 +113,10 @@ window.EXPLORE_SCENES = {};
       formula: "prev = H_{k-1}"
     });
     K.block(svg, "merkle-chain", 718, 256, 140, 118, { label: "Block k" });
-    K.mathPill(svg, 788, 428, 208, "Tamper-evident", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Tamper-evident", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Change 1 tx \u2192 Merkle root & all future hashes break", { accent: "#10b981" });
+    K.mathPill(svg, 200, 540, 560, "Change 1 tx \u2192 Merkle root & all future hashes break", { accent: "#10b981" });
     const steps = [
       {
             "ch": "01",
@@ -168,7 +168,7 @@ window.EXPLORE_SCENES = {};
       formula: "O(log N) hops"
     });
     K.block(svg, "graph-network", 102, 256, 140, 118, { label: "Mempool" });
-    K.mathPill(svg, 172, 428, 208, "Decentralized net", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Decentralized net", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -177,7 +177,7 @@ window.EXPLORE_SCENES = {};
       formula: "H < Target / Stake"
     });
     K.block(svg, "hash-table", 410, 256, 140, 118, { label: "PoW / PoS" });
-    K.mathPill(svg, 480, 428, 208, "Sybil defense", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Sybil defense", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -186,10 +186,10 @@ window.EXPLORE_SCENES = {};
       formula: "3f + 1 safety"
     });
     K.block(svg, "cloud-network", 718, 256, 140, 118, { label: "Finalized" });
-    K.mathPill(svg, 788, 428, 208, "No double-spend", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "No double-spend", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "PoW: Longest chain \u00b7 PoS: 2/3 stake finality", { accent: "#2563eb" });
+    K.mathPill(svg, 200, 540, 560, "PoW: Longest chain \u00b7 PoS: 2/3 stake finality", { accent: "#2563eb" });
     const steps = [
       {
             "ch": "02",
@@ -241,7 +241,7 @@ window.EXPLORE_SCENES = {};
       formula: "S' = \u03b4(S, tx)"
     });
     K.block(svg, "automata-fsm", 102, 256, 140, 118, { label: "EVM" });
-    K.mathPill(svg, 172, 428, 208, "Deterministic", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Deterministic", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -250,7 +250,7 @@ window.EXPLORE_SCENES = {};
       formula: "N txs \u2192 1 batch"
     });
     K.block(svg, "container-pod", 410, 256, 140, 118, { label: "Rollup" });
-    K.mathPill(svg, 480, 428, 208, "High TPS", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "High TPS", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -259,10 +259,10 @@ window.EXPLORE_SCENES = {};
       formula: "Verify(\u03c0) = true"
     });
     K.block(svg, "lock-crypto", 718, 256, 140, 118, { label: "ZK / Proof" });
-    K.mathPill(svg, 788, 428, 208, "L1 security", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "L1 security", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Rollups: execute off-chain, settle proof on L1", { accent: "#7c3aed" });
+    K.mathPill(svg, 200, 540, 560, "Rollups: execute off-chain, settle proof on L1", { accent: "#7c3aed" });
     const steps = [
       {
             "ch": "03",
