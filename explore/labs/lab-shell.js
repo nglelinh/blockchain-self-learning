@@ -1,71 +1,117 @@
+/* Unified /explore/ 2-Pane Lab Shell — Theme Sync + Step Controller */
 (function () {
-  "use strict";
-  const root = document.documentElement;
-
-  function detectThemeKey() {
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.endsWith("-explore-theme")) return k;
-      }
-    } catch (_) {}
-    return "explore-theme";
-  }
-
-  const THEME_KEY = detectThemeKey();
+  var body = document.body;
+  var themeKey = (body && body.getAttribute('data-theme-key')) || 'blockchain-explore-theme';
 
   function getSavedTheme() {
     try {
-      const v = localStorage.getItem(THEME_KEY) || localStorage.getItem("explore-theme");
-      if (v === "dark" || v === "light") return v;
-    } catch (_) {}
-    return "light";
+      var v = localStorage.getItem(themeKey);
+      if (v === 'dark' || v === 'light') return v;
+    } catch (e) {}
+    return 'light';
   }
 
-  function applyTheme(theme) {
-    if (theme === "dark") root.setAttribute("data-theme", "dark");
-    else root.removeAttribute("data-theme");
-    const btn = document.getElementById("course-lab-theme");
-    if (btn) btn.textContent = theme === "dark" ? "☀ Sáng" : "☾ Tối";
+  function applyTheme(t) {
+    if (t === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    var btn = document.getElementById('lab-theme-toggle');
+    if (btn) btn.textContent = t === 'dark' ? '☀ Sáng' : '☾ Tối';
+    try { localStorage.setItem(themeKey, t); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('lab-theme-change', { detail: { theme: t } }));
   }
 
-  applyTheme(getSavedTheme());
-
-  function mountTopbar() {
-    if (document.getElementById("course-lab-topbar")) return;
-    const bar = document.createElement("header");
-    bar.id = "course-lab-topbar";
-    bar.className = "course-lab-topbar";
-    const title = (document.title || "Interactive Lab").replace(/^[^\w\u00C0-\u024F\u1E00-\u1EFF]+/, "").trim();
-    bar.innerHTML =
-      '<div class="course-lab-topbar-left">' +
-        '<a class="course-lab-btn" href="../../">← Trang chủ</a>' +
-        '<a class="course-lab-btn" href="../">☰ Khám phá</a>' +
-        '<span class="course-lab-brand"><span class="course-lab-dot" aria-hidden="true"></span><span class="course-lab-title"></span></span>' +
-      '</div>' +
-      '<div class="course-lab-topbar-right">' +
-        '<button id="course-lab-theme" class="course-lab-btn" type="button" aria-label="Đổi giao diện sáng hoặc tối"></button>' +
-      '</div>';
-    bar.querySelector(".course-lab-title").textContent = title;
-    document.body.insertBefore(bar, document.body.firstChild);
-    applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
-
-    const themeBtn = document.getElementById("course-lab-theme");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", function () {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        try {
-          localStorage.setItem(THEME_KEY, next);
-          localStorage.setItem("explore-theme", next);
-        } catch (_) {}
-        applyTheme(next);
+  function initTheme() {
+    applyTheme(getSavedTheme());
+    var btn = document.getElementById('lab-theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountTopbar);
+  function initStepper() {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chipbar .chip[data-step-target]'));
+    var stagePanels = Array.prototype.slice.call(document.querySelectorAll('.lab-step-panel[data-lab-step]'));
+    var infoPanels = Array.prototype.slice.call(document.querySelectorAll('.lab-info-panel[data-lab-info]'));
+    if (!stagePanels.length) return;
+
+    var total = stagePanels.length;
+    var badge = document.getElementById('lab-step-badge');
+    var summary = document.getElementById('lab-step-summary');
+    var hint = document.getElementById('lab-step-hint');
+    var prevBtn = document.getElementById('lab-prev-btn');
+    var nextBtn = document.getElementById('lab-next-btn');
+    var stageBody = document.querySelector('.stage-body');
+    var infoPane = document.querySelector('.info-pane');
+    var current = 1;
+
+    function goTo(stepNum, skipHash) {
+      stepNum = Math.max(1, Math.min(total, Number(stepNum) || 1));
+      current = stepNum;
+
+      stagePanels.forEach(function (el) {
+        el.classList.toggle('is-active', Number(el.getAttribute('data-lab-step')) === stepNum);
+      });
+      infoPanels.forEach(function (el) {
+        el.classList.toggle('is-active', Number(el.getAttribute('data-lab-info')) === stepNum);
+      });
+      chips.forEach(function (ch) {
+        var active = Number(ch.getAttribute('data-step-target')) === stepNum;
+        ch.classList.toggle('active', active);
+        ch.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      var activePanel = stagePanels.find(function (el) {
+        return Number(el.getAttribute('data-lab-step')) === stepNum;
+      });
+      if (badge) badge.textContent = 'BƯỚC ' + stepNum + '/' + total;
+      if (summary && activePanel) summary.textContent = activePanel.getAttribute('data-step-summary') || '';
+      if (hint) hint.textContent = 'Bước ' + stepNum + ' / ' + total + ' · Dùng phím ← / → để chuyển bước';
+      if (prevBtn) prevBtn.disabled = stepNum <= 1;
+      if (nextBtn) nextBtn.disabled = stepNum >= total;
+
+      if (stageBody) stageBody.scrollTop = 0;
+      if (infoPane) infoPane.scrollTop = 0;
+
+      if (!skipHash && window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, '', '#step=' + stepNum); } catch (e) {}
+      }
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise().catch(function () {});
+      }
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () { goTo(ch.getAttribute('data-step-target')); });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') goTo(current + 1);
+      else if (e.key === 'ArrowLeft') goTo(current - 1);
+    });
+
+    var hashMatch = (window.location.hash || '').match(/step=(\d+)/);
+    goTo(hashMatch ? Number(hashMatch[1]) : 1, true);
+  }
+
+  function boot() {
+    initTheme();
+    initStepper();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    mountTopbar();
+    boot();
   }
 })();
